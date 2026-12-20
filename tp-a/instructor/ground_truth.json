@@ -1,0 +1,146 @@
+{
+  "counts": {
+    "api_audit": 33,
+    "auth": 21,
+    "data_access": 63,
+    "network_flows": 69
+  },
+  "key_events": {
+    "benign_failed_logins": [
+      "AUT-0003",
+      "AUT-0004",
+      "AUT-0005"
+    ],
+    "benign_login_ok": [
+      "AUT-0006"
+    ],
+    "benign_scan": [
+      "NET-0014",
+      "NET-0015",
+      "NET-0016",
+      "NET-0017",
+      "NET-0019",
+      "NET-0020",
+      "NET-0021",
+      "NET-0023",
+      "NET-0025",
+      "NET-0026"
+    ],
+    "inc_auth_ok": [
+      "AUT-0014"
+    ],
+    "inc_auth_return": [
+      "AUT-0020"
+    ],
+    "inc_cfg_read_in_scope": [
+      "API-0017"
+    ],
+    "inc_cfg_read_out_of_scope": [
+      "API-0015",
+      "API-0016"
+    ],
+    "inc_data_phase1": [
+      "DAT-0026",
+      "DAT-0027",
+      "DAT-0028",
+      "DAT-0030",
+      "DAT-0031",
+      "DAT-0032",
+      "DAT-0033",
+      "DAT-0034",
+      "DAT-0035",
+      "DAT-0036"
+    ],
+    "inc_data_phase3": [
+      "DAT-0041",
+      "DAT-0042",
+      "DAT-0043",
+      "DAT-0044",
+      "DAT-0045",
+      "DAT-0047",
+      "DAT-0048",
+      "DAT-0049"
+    ],
+    "inc_denied": [
+      "API-0021",
+      "API-0022",
+      "API-0023"
+    ],
+    "inc_enum_config": [
+      "API-0014"
+    ],
+    "inc_enum_storage": [
+      "API-0018",
+      "API-0019",
+      "API-0020"
+    ],
+    "inc_flow_api": [
+      "NET-0034",
+      "NET-0035",
+      "NET-0036",
+      "NET-0052",
+      "NET-0063"
+    ],
+    "inc_flow_gap": [
+      "NET-0046",
+      "NET-0047",
+      "NET-0049"
+    ],
+    "inc_flow_phase1": [
+      "NET-0038",
+      "NET-0040",
+      "NET-0041",
+      "NET-0042"
+    ],
+    "inc_flow_phase3": [
+      "NET-0050",
+      "NET-0051"
+    ],
+    "inc_late_enum": [
+      "API-0026"
+    ],
+    "inc_log_gap": [
+      "DAT-0040"
+    ],
+    "inc_probe_fail": [
+      "AUT-0013"
+    ],
+    "inc_return_api": [
+      "API-0031",
+      "API-0032"
+    ],
+    "legit_admin_config_read": [
+      "API-0005"
+    ],
+    "legit_admin_config_write": [
+      "API-0011"
+    ],
+    "legit_batch_auth": [
+      "AUT-0002",
+      "AUT-0007",
+      "AUT-0010",
+      "AUT-0012",
+      "AUT-0015",
+      "AUT-0017",
+      "AUT-0018",
+      "AUT-0021"
+    ],
+    "legit_reporting_read": [
+      "DAT-0017",
+      "DAT-0019"
+    ]
+  },
+  "meta": {
+    "attacker_ip": "203.0.113.77",
+    "attacker_tokens": [
+      "tok-1739efa6",
+      "tok-b4955e33"
+    ],
+    "credential_id": "ak-fict-batch-01"
+  },
+  "seed": 20261209,
+  "window": [
+    "2026-12-09T08:00:00Z",
+    "2026-12-09T12:00:00Z"
+  ]
+}
