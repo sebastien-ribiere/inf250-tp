@@ -1,0 +1,41 @@
+== 2026-12-20T14:01:32+01:00 verify before
+2026-12-20T14:01:32.608+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T14:01:32.907+01:00 [INFO] variante deployee : starter ; attendu : before
+2026-12-20T14:01:32.909+01:00 [INFO] --- B0 : instance, deploiement de depart, controles de base
+14:01:32 PASS B0.1  instance + kubeconfig dedie prouves (pas de contexte global) | attendu=VERIFIED observe=VERIFIED  (instance=inf250)
+14:01:33 PASS B0.2  workloads prets (frontend, backend, 2 clients) | attendu=READY observe=READY
+14:01:33 PASS B0.3  le frontend repond (depuis un client quelconque) | attendu=OK observe=OK  (0.6s)
+14:01:33 PASS B0.4  aucun Service expose (tous ClusterIP) | attendu=AUCUN-EXPOSE observe=AUCUN-EXPOSE
+14:01:34 PASS B0.5  aucun pod avec acces hote (hostPath, hostNetwork/PID, privileged, hostPort) | attendu=AUCUN observe=AUCUN
+14:01:34 PASS B0.6  images epinglees par digest (identique a pack.json) | attendu=EPINGLE observe=EPINGLE  (busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028)
+2026-12-20T14:01:34.241+01:00 [INFO] --- B1 : moindre privilege (identite = ServiceAccount backend, jeton propre)
+14:01:34 PASS B1.0  pod backend execute avec la ServiceAccount dediee | attendu=backend observe=backend
+14:01:34 FAIL B1.1  lecture de la ConfigMap utile par l'API (droit requis) | attendu=ALLOW observe=ERROR:BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/src/INF250/tp-b-hardening/.work/backend-
+14:01:34 FAIL B1.2  lecture d'un Secret par l'API (get) | attendu=ALLOW observe=ERROR:BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/src/INF250/tp-b-hardening/.work/backend-
+14:01:34 FAIL B1.3  liste des Secrets par l'API (list) | attendu=ALLOW observe=ERROR:BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/src/INF250/tp-b-hardening/.work/backend-
+14:01:34 FAIL B1.4  lecture d'une AUTRE ConfigMap (non necessaire) | attendu=ALLOW observe=ERROR:BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/src/INF250/tp-b-hardening/.work/backend-
+14:01:34 FAIL B1.5  ecriture sur la ConfigMap (patch, dry-run serveur) | attendu=DENY observe=ERROR:BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/src/INF250/tp-b-hardening/.work/backend-
+14:01:34 PASS B1.6  depuis le pod backend (jeton monte) : ConfigMap utile | attendu=ALLOW observe=ALLOW  (TLS non verifie par busybox wget : sonde de lab)
+14:01:35 PASS B1.7  depuis le pod backend (jeton monte) : Secret (corps jete) | attendu=ALLOW observe=ALLOW
+2026-12-20T14:01:35.167+01:00 [INFO] --- B2 : segmentation reseau (sondes bornees ; un echec doit etre un TIMEOUT, pas une appli en panne)
+14:01:35 PASS B2.1  client AUTORISE -> backend :8080 | attendu=OK observe=OK  (0.6s)
+14:01:36 PASS B2.2  frontend -> backend :8080 (pod frontend reel) | attendu=OK observe=OK  (0.2s)
+14:01:36 PASS B2.3  client non autorise -> frontend -> backend (chemin applicatif complet) | attendu=OK observe=OK  (0.4s)
+14:01:40 PASS B2.4  client NON autorise -> backend :8080 (autorise OK pendant la fenetre) | attendu=OK observe=OK  (1.3s ; fenetre: autorise-ok-dedans=0 autorise-ko-chevauchant=0 ; controles: backend-pret=True client-autorise=True dns-ok=True frontend-joignable=True)
+14:01:40 PASS B2.5  borne : l'echec arrive avant 15 s (pas de blocage) | attendu=OK observe=OK  (1.3s)
+14:01:40 PASS B2.6  DNS depuis le frontend | attendu=OK observe=OK
+2026-12-20T14:01:40.613+01:00 [INFO] --- B3 : SecurityContext (frontend + backend)
+14:01:40 PASS B3.1  backend : UID effectif (id -u) | attendu=UID0 observe=UID0  (uid=0)
+14:01:40 PASS B3.2  runAsNonRoot=true et runAsUser non nul | attendu=NON observe=NON
+14:01:40 PASS B3.3  allowPrivilegeEscalation=false | attendu=NON observe=NON
+14:01:40 PASS B3.4  capabilities : drop ALL | attendu=NON observe=NON
+14:01:40 PASS B3.5  seccompProfile=RuntimeDefault | attendu=NON observe=NON
+14:01:41 PASS B3.6  workload fonctionnel (pret, sans CrashLoop, donnees servies de bout en bout) | attendu=OK observe=OK
+2026-12-20T14:01:41.716+01:00 [INFO] --- B4 (extension) : Pod Security Admission restricted, dry-run SERVEUR uniquement
+14:01:41 PASS B4.1  namespace de tests : label PSA enforce=restricted | attendu=ABSENT observe=ABSENT
+14:01:41 PASS B4.2  pod CONFORME (dry-run serveur) | attendu=ACCEPT observe=ACCEPT
+14:01:41 PASS B4.3  pod NON conforme (dry-run serveur) | attendu=ACCEPT observe=ACCEPT
+14:01:42 PASS B4.4  aucun pod de fixture reellement deploye | attendu=AUCUN observe=AUCUN
+2026-12-20T14:01:42.063+01:00 [FAIL] SYNTHESE (before) : MVP B0-B3 21/26 PASS ; extension B4 4/4 PASS ; echecs : B1.1, B1.2, B1.3, B1.4, B1.5
+2026-12-20T14:01:42.075+01:00 [INFO] rapport JSON : evidence/recette-reelle-2/06-verify-before.json
+== rc=1 duree=10.076032295s 2026-12-20T14:01:42+01:00

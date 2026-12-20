@@ -1,0 +1,24 @@
+== 2026-12-20T10:03:50+01:00 snapshot APRES
+-- ~/.kube/config
+db5c46ff73f4fb075e3015a165be820a8f24a840fd4f2905012ae141719afadb  /home/seb/.kube/config
+-- docker profils
+pcl-recette-linux|Up 3 hours|4e60ab48730e
+chaos-lab-m03|Exited (130) 2 weeks ago|de23f70f9840
+chaos-lab-m02|Exited (137) 2 weeks ago|5b80e9836077
+chaos-lab|Exited (130) 2 weeks ago|577b4d9e49ff
+-- docker inspect pcl-recette-linux
+4e60ab48730e188da60a862477ad61fac3a0489d8c6ddc8995b615062d59c754 started=2026-12-20T06:23:20.136130468Z restarts=0 status=running
+-- minikube profils
+│      PROFILE      │ DRIVER │  RUNTIME   │      IP      │ VERSION │ STATUS  │ NODES │ ACTIVE PROFILE │ ACTIVE KUBECONTEXT
+│ chaos-lab         │ docker │ containerd │ 192.168.67.2 │ v1.34.0 │ Stopped │ 3     │                │                   
+│ opsboard-lab      │ docker │ containerd │ 192.168.49.2 │ v1.37.0 │         │ 2     │                │ *                 
+│ pcl-recette-linux │ docker │ containerd │ 192.168.76.2 │ v1.34.0 │ OK      │ 1     │                │                   
+-- socle clone (tracked tree + HEAD)
+1a89797346a9c21337324fa838ecb510d1fa957d
+49e1587f6c3a2225a46b87a4f943f2484d1ff5e0
+instances restantes dans .work/instances = 0
+-- INFAL112 hash arbre
+f330e8bb8be1dd951d3a68076e9d5619882c678f84e2bb051b4f0ad798d00fdf  -
+466
+-- processus lab/recette
+processus lab.ps1 restants=1

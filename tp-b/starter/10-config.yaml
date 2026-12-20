@@ -1,0 +1,43 @@
+# Donnees 100 % fictives. Le Secret est factice : il ne protege rien, mais on s'entraine a ne jamais afficher sa valeur.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nereide-backend-config          # la ConfigMap "utile" : le backend a le droit de la lire
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi}
+data:
+  LOG_LEVEL: info
+  PAGE_SIZE: "20"
+  SOURCE: donnees-fictives
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nereide-frontend-site           # ConfigMap du frontend : le backend n'a PAS besoin de la lire
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi}
+data:
+  index.html: |
+    <!doctype html>
+    <html><head><meta charset="utf-8"><title>Nereide - suivi de commandes</title></head>
+    <body><h1>Nereide - suivi de commandes (TP fictif)</h1>
+    <p>Frontend OK. Donnees : <a href="/cgi-bin/orders">/cgi-bin/orders</a></p></body></html>
+  orders.cgi: |
+    #!/bin/sh
+    # CGI du frontend : interroge le backend (communication reelle frontend -> backend).
+    if out=$(timeout 6 /bin/wget -T 3 -q -O - http://backend.nereide-app.svc.cluster.local:8080/orders.json 2>/dev/null); then
+      printf 'Content-Type: application/json\r\n\r\n%s\n' "$out"
+    else
+      printf 'Status: 502 Bad Gateway\r\nContent-Type: text/plain\r\n\r\nbackend injoignable\n'
+    fi
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: nereide-fake-credentials        # Secret FACTICE, jamais affiche par les scripts
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi}
+  annotations: {inf250.cesi/fictif: "true"}
+type: Opaque
+stringData:
+  API_KEY: FAKE-NOT-A-REAL-SECRET-0000

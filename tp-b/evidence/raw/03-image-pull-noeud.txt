@@ -1,0 +1,11 @@
+== 2026-12-20T08:51:58+01:00 image deja presente dans le noeud inf250 ?
+docker.io/library/busybox                 <none>                    5b0da975d434f       6829467b9c16a       2.22MB
+== telechargement chronometre dans le noeud (crictl pull, registre Docker Hub)
+Image is up to date for sha256:6829467b9c16a1c6e24da47133fdfd63f0a297a39d39e3d642c3454b2d03ceb2
+duree_pull_s=1.024888755
+docker.io/library/busybox                 <none>                    5b0da975d434f       6829467b9c16a       2.22MB
+== 2026-12-20T08:52:04+01:00 suppression de l'image dans NOTRE noeud inf250 uniquement, puis pull froid chronometre
+Deleted: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+Image is up to date for sha256:6829467b9c16a1c6e24da47133fdfd63f0a297a39d39e3d642c3454b2d03ceb2
+duree_pull_froid_s=2.635850740
+docker.io/library/busybox                 <none>                    5b0da975d434f       6829467b9c16a       2.22MB

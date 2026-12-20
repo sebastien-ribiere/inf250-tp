@@ -1,0 +1,4 @@
+DESTROY_START 2026-12-20T14:07:11+01:00
+2026-12-20T14:07:11 [inf250] [INFO] === destroy: removing instance 'inf250' ===
+2026-12-20T14:07:30 [inf250] [OK] Instance 'inf250' destroyed and instance state directory removed.
+DESTROY_EXIT 0 duree=19s

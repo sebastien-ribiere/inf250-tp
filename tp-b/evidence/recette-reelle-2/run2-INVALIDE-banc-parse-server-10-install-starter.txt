@@ -1,0 +1,24 @@
+== 2026-12-20T14:03:23+01:00 install starter
+2026-12-20T14:03:24.334+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T14:03:24.673+01:00 [INFO] creation exclusive des namespaces (installId 08cd5093-1dd7-4b33-9066-54434145a2aa)
+2026-12-20T14:03:25.348+01:00 [INFO] application des manifestes de starter/ (hors namespaces)
+configmap/nereide-backend-config created
+configmap/nereide-frontend-site created
+secret/nereide-fake-credentials created
+serviceaccount/backend created
+role.rbac.authorization.k8s.io/backend-reader created
+rolebinding.rbac.authorization.k8s.io/backend-reader created
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+deployment.apps/client-allowed created
+deployment.apps/client-denied created
+Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+Waiting for deployment "client-allowed" rollout to finish: 0 of 1 updated replicas are available...
+deployment "client-allowed" successfully rolled out
+deployment "client-denied" successfully rolled out
+2026-12-20T14:03:29.457+01:00 [OK] pack 'tp-b-hardening' (starter) deploye sur 'inf250' en 4.8 s.
+== rc=0 duree=5.710980941s 2026-12-20T14:03:29+01:00

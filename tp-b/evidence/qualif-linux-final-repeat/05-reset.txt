@@ -1,0 +1,34 @@
+=== 05-reset debut 2026-12-20T08:59:10.7547835+01:00
+2026-12-20T08:59:11.001+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:59:11.237+01:00 [INFO] inventaire de 'nereide-app' avant suppression :
+    deployment.apps/backend
+    deployment.apps/client-allowed
+    deployment.apps/client-denied
+    deployment.apps/frontend
+    service/backend
+    service/frontend
+    configmap/kube-root-ca.crt
+    configmap/nereide-backend-config
+    configmap/nereide-frontend-site
+    secret/nereide-fake-credentials
+    serviceaccount/backend
+    serviceaccount/default
+    role.rbac.authorization.k8s.io/backend-reader
+    rolebinding.rbac.authorization.k8s.io/backend-reader
+    networkpolicy.networking.k8s.io/backend-ingress-frontend-only
+    networkpolicy.networking.k8s.io/frontend-egress-backend-and-dns
+    pod/backend-554b6559d8-df6ff
+    pod/backend-877b5dbb-4j5hv
+    pod/client-allowed-7c97cc5bb6-m82cd
+    pod/client-denied-955f65bd6-nkkdx
+    pod/frontend-65c84ff89d-7n9tw
+    pod/frontend-75b4fc9984-v6qbx
+2026-12-20T08:59:11.325+01:00 [INFO] inventaire de 'nereide-tests' avant suppression :
+    configmap/kube-root-ca.crt
+    serviceaccount/default
+2026-12-20T08:59:11.326+01:00 [INFO] suppression du namespace 'nereide-app' (propriete prouvee)
+namespace "nereide-app" deleted
+2026-12-20T08:59:53.981+01:00 [INFO] suppression du namespace 'nereide-tests' (propriete prouvee)
+namespace "nereide-tests" deleted
+2026-12-20T08:59:59.379+01:00 [OK] reset termine : namespaces du pack absents ; instance 'inf250' conservee (aucun destroy).
+=== 05-reset fin rc=0 duree=48.6s 2026-12-20T08:59:59.3793968+01:00

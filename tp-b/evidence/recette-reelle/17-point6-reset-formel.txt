@@ -1,0 +1,73 @@
+== 2026-12-20T10:02:08+01:00 ETAT AVANT reset
+nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=25 hashUID=3f0acab60a870b8f
+nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+widget.tiers.example.com/tiers-widget
+deployment.apps/tiers-dep
+service/tiers-svc
+configmap/kube-root-ca.crt
+configmap/tiers-cm
+secret/tiers-secret
+serviceaccount/default
+serviceaccount/tiers-sa
+== 2026-12-20T10:02:09+01:00 reset.ps1
+2026-12-20T10:02:09.590+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T10:02:14.408+01:00 [INFO] inventaire complet de 'nereide-app' (UID 43efff41-d130-4e81-a394-444c440051fa) avant suppression : 77 objet(s)
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    configmaps/nereide-backend-config [etiquette]
+    configmaps/nereide-frontend-site [etiquette]
+    pods/backend-877b5dbb-fk4mk [etiquette]
+    pods/client-allowed-7c97cc5bb6-675f9 [etiquette]
+    pods/client-denied-955f65bd6-h2jdx [etiquette]
+    pods/frontend-75b4fc9984-ntx4l [etiquette]
+    secrets/nereide-fake-credentials [etiquette]
+    serviceaccounts/backend [etiquette]
+    serviceaccounts/default [systeme]
+    services/backend [etiquette]
+    services/frontend [etiquette]
+    deployments.apps/backend [etiquette]
+    deployments.apps/client-allowed [etiquette]
+    deployments.apps/client-denied [etiquette]
+    deployments.apps/frontend [etiquette]
+    replicasets.apps/backend-877b5dbb [etiquette]
+    replicasets.apps/client-allowed-7c97cc5bb6 [etiquette]
+    replicasets.apps/client-denied-955f65bd6 [etiquette]
+    replicasets.apps/frontend-75b4fc9984 [etiquette]
+    networkpolicies.networking.k8s.io/backend-ingress-frontend-only [etiquette]
+    networkpolicies.networking.k8s.io/frontend-egress-backend-and-dns [etiquette]
+    rolebindings.rbac.authorization.k8s.io/backend-reader [etiquette]
+    roles.rbac.authorization.k8s.io/backend-reader [etiquette]
+2026-12-20T10:02:14.414+01:00 [INFO] inventaire complet de 'nereide-tests' (UID e54797d6-27c5-41ad-ae38-5b1e295982e9) avant suppression : 3 objet(s)
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    serviceaccounts/default [systeme]
+2026-12-20T10:02:14.535+01:00 [INFO] suppression du namespace 'nereide-app' (UID 43efff41-d130-4e81-a394-444c440051fa, precondition serveur)
+2026-12-20T10:02:57.601+01:00 [INFO] suppression du namespace 'nereide-tests' (UID e54797d6-27c5-41ad-ae38-5b1e295982e9, precondition serveur)
+2026-12-20T10:03:03.368+01:00 [OK] reset termine : namespaces du pack supprimes (par UID) ; instance 'inf250' conservee (aucun destroy).
+== rc=0 duree=54.351772882s 2026-12-20T10:03:03+01:00
+== ETAT APRES reset
+nereide-app uid=ABSENT objets=0 hashUID=e3b0c44298fc1c14
+nereide-tests uid=ABSENT objets=0 hashUID=e3b0c44298fc1c14
+tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+widget.tiers.example.com/tiers-widget
+deployment.apps/tiers-dep
+service/tiers-svc
+configmap/kube-root-ca.crt
+configmap/tiers-cm
+secret/tiers-secret
+serviceaccount/default
+serviceaccount/tiers-sa
+NAME              STATUS   AGE    LABELS
+argocd            Active   10m    kubernetes.io/metadata.name=argocd
+default           Active   10m    kubernetes.io/metadata.name=default
+git-source        Active   10m    app.kubernetes.io/part-of=private-cloud-lab,kubernetes.io/metadata.name=git-source
+kube-node-lease   Active   10m    kubernetes.io/metadata.name=kube-node-lease
+kube-public       Active   10m    kubernetes.io/metadata.name=kube-public
+kube-system       Active   10m    kubernetes.io/metadata.name=kube-system
+tiers-demo        Active   9m1s   kubernetes.io/metadata.name=tiers-demo
+NAME                         READY   STATUS    RESTARTS   AGE
+tiers-dep-6f764f9dcb-p7nbz   1/1     Running   0          9m1s
+namespaces nereide restants = 0

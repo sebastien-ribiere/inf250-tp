@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""DOUBLE de kubectl pour les tests du pack INF250 TP B. Aucun acces reseau, aucun vrai cluster : l'etat est un fichier JSON
+($FAKE_STATE). Il ne reproduit que les appels utilises par les scripts du pack et journalise CHAQUE appel (argv, kubeconfig,
+contexte, caractere mutant) afin que les tests prouvent l'absence de mutation lors d'un refus."""
+import fcntl, json, os, re, sys, time, uuid
+
+STATE = os.environ.get("FAKE_STATE")
+if not STATE:
+    sys.stderr.write("double kubectl : FAKE_STATE absent\n"); sys.exit(97)
+DIGEST = "busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
+KINDS = ["configmaps", "endpoints", "events", "persistentvolumeclaims", "pods", "resourcequotas", "secrets", "serviceaccounts",
+         "services", "limitranges", "deployments.apps", "replicasets.apps", "statefulsets.apps", "roles.rbac.authorization.k8s.io",
+         "rolebindings.rbac.authorization.k8s.io", "networkpolicies.networking.k8s.io", "endpointslices.discovery.k8s.io",
+         "events.events.k8s.io", "ingresses.networking.k8s.io"]
+
+
+class Lock:
+    def __enter__(self):
+        self.f = open(STATE + ".lock", "w"); fcntl.flock(self.f, fcntl.LOCK_EX); return self
+    def __exit__(self, *a):
+        fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close()
+
+def load():
+    with open(STATE) as f: return json.load(f)
+def save(s):
+    tmp = STATE + ".tmp%d" % os.getpid()
+    with open(tmp, "w") as f: json.dump(s, f)
+    os.replace(tmp, STATE)
+
+def out(txt=""):
+    sys.stdout.write(txt if txt.endswith("\n") or not txt else txt + "\n")
+def fail(msg, code=1):
+    sys.stderr.write(msg + "\n"); sys.exit(code)
+
+argv = sys.argv[1:]
+kubeconfig = context = None
+rest = []; i = 0
+while i < len(argv):
+    if argv[i] == "--kubeconfig": kubeconfig = argv[i + 1]; i += 2
+    elif argv[i] == "--context": context = argv[i + 1]; i += 2
+    else: rest.append(argv[i]); i += 1
+args = rest
+dry = any(a.startswith("--dry-run") for a in args)
+verb = next((a for a in args if a in ("get", "create", "apply", "delete", "annotate", "label", "patch", "scale", "replace", "rollout", "exec", "config", "api-resources")), "")
+mutating = verb in ("create", "apply", "delete", "annotate", "label", "scale", "replace", "patch") and not dry and not (verb == "create" and "token" in args)
+
+with Lock():
+    st = load()
+    st.setdefault("calls", []).append({"argv": argv, "kubeconfig": kubeconfig, "context": context, "mutating": mutating, "at": time.time()})
+    save(st)
+st = None
+
+identity_backend = bool(kubeconfig and kubeconfig.endswith("backend-identity.kubeconfig"))
+if kubeconfig is None:
+    with Lock():
+        s = load(); s["default_kubeconfig_used"] = True; save(s)
+    fail("double kubectl : aucun --kubeconfig (le vrai kubectl utiliserait ~/.kube/config)", 98)
+
+def ns_json(name, n):
+    md = {"name": name, "uid": n["uid"], "labels": n.get("labels", {}), "annotations": n.get("annotations", {}), "creationTimestamp": "2026-12-20T00:00:00Z"}
+    if n.get("deleting"): md["deletionTimestamp"] = "2026-12-20T00:00:01Z"
+    return {"apiVersion": "v1", "kind": "Namespace", "metadata": md}
+
+def role_of(pod):
+    for r in ("client-allowed", "client-denied", "frontend", "backend"):
+        if pod.startswith(r + "-"): return r
+    return None
+
+def pods(s, ns):
+    if ns != "nereide-app" or not s.get("variant") or ns not in s["namespaces"]: return []
+    sol = s["variant"] == "solution"
+    items = []
+    for r in ("backend", "frontend", "client-allowed", "client-denied"):
+        hard = sol or r.startswith("client")
+        ctr = {"name": r, "image": DIGEST}
+        pod_sc = None
+        if hard:
+            ctr["securityContext"] = {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}}
+            pod_sc = {"runAsNonRoot": True, "runAsUser": 10001, "runAsGroup": 10001, "seccompProfile": {"type": "RuntimeDefault"}}
+        spec = {"serviceAccountName": "backend" if r == "backend" else "default", "containers": [ctr], "volumes": [{"name": "www", "emptyDir": {}}]}
+        if pod_sc: spec["securityContext"] = pod_sc
+        items.append({"metadata": {"name": r + "-7c97cc5bb6-abcde", "uid": str(uuid.uuid5(uuid.NAMESPACE_URL, "pod/" + r)), "labels": {"app.kubernetes.io/name": r, "inf250.cesi/pack": "tp-b-hardening"}},
+                      "spec": spec, "status": {"phase": "Running", "conditions": [{"type": "Ready", "status": "True"}], "containerStatuses": [{"restartCount": 0}]}})
+    return items
+
+def listing(s, ns, res):
+    """objets d'un type dans un namespace (etat + objets deployes par apply)."""
+    items = [o for o in s.get("objects", {}).get(ns, []) if o["res"] == res]
+    if ns == "nereide-app" and s.get("variant"):
+        base = {"configmaps": ["nereide-backend-config", "nereide-frontend-site"], "secrets": ["nereide-fake-credentials"],
+                "serviceaccounts": ["backend"], "services": ["backend", "frontend"],
+                "deployments.apps": ["backend", "frontend", "client-allowed", "client-denied"],
+                "roles.rbac.authorization.k8s.io": ["backend-reader"], "rolebindings.rbac.authorization.k8s.io": ["backend-reader"]}
+        if s["variant"] == "solution": base["networkpolicies.networking.k8s.io"] = ["backend-ingress-frontend-only", "frontend-egress-backend-and-dns"]
+        for nm in base.get(res, []): items.append({"res": res, "name": nm, "labels": {"inf250.cesi/pack": "tp-b-hardening"}})
+        if res == "pods": items += [{"res": "pods", "name": p["metadata"]["name"], "labels": p["metadata"]["labels"]} for p in pods(s, ns)]
+    if res == "configmaps" and ns in s["namespaces"] and not s["namespaces"][ns].get("no_root_ca"):
+        items.append({"res": res, "name": "kube-root-ca.crt", "labels": {}})
+    if res == "serviceaccounts" and ns in s["namespaces"]: items.append({"res": res, "name": "default", "labels": {}})
+    return items
+
+def obj_json(o, ns="x"):
+    uid = o.get("uid") or str(uuid.uuid5(uuid.NAMESPACE_URL, "%s/%s/%s" % (ns, o["res"], o["name"])))
+    md = {"name": o["name"], "uid": uid, "labels": o.get("labels", {})}
+    if o.get("owners"): md["ownerReferences"] = [{"uid": u, "kind": "X", "name": "x", "controller": True} for u in o["owners"]]
+    d = {"metadata": md}
+    if "data" in o: d["data"] = o["data"]
+    if o.get("involved") is not None:
+        io = {"uid": o["involved"].get("uid", ""), "namespace": o["involved"].get("namespace", ""), "kind": "Pod"}
+        d["regarding" if o["res"] == "events.events.k8s.io" else "involvedObject"] = io
+    return d
+
+cmd = args
+def jp(flag):
+    return next((a for a in cmd if a.startswith("-o") and a != "-o"), None)
+
+# ------------------------------------------------------------------ identite backend (jeton propre de la SA)
+if identity_backend:
+    s = load(); sol = s.get("variant") == "solution"
+    def forbidden(what): fail('Error from server (Forbidden): %s is forbidden: User "system:serviceaccount:nereide-app:backend" cannot do this' % what)
+    if cmd[0] == "patch": forbidden("configmaps")
+    if cmd[0] == "get" and cmd[1] == "configmap":
+        if cmd[2] == "nereide-backend-config": out("configmap/nereide-backend-config"); sys.exit(0)
+        if sol: forbidden("configmaps")
+        out("configmap/" + cmd[2]); sys.exit(0)
+    if cmd[0] == "get" and cmd[1] in ("secret", "secrets"):
+        if sol: forbidden("secrets")
+        out("secret/nereide-fake-credentials"); sys.exit(0)
+    fail("double : commande identite backend non geree : %r" % cmd, 99)
+
+# ------------------------------------------------------------------ cluster (compte admin du kubeconfig dedie)
+s = load(); fl = s.get("flags", {})
+nsname = None
+if cmd and cmd[0] == "-n": nsname = cmd[1]; cmd = cmd[2:]
+elif "-n" in cmd: k = cmd.index("-n"); nsname = cmd[k + 1]; cmd = cmd[:k] + cmd[k + 2:]
+
+def need_ns(n):
+    if n not in s["namespaces"]: fail('Error from server (NotFound): namespaces "%s" not found' % n)
+
+if cmd[0] == "config":
+    if cmd[1:3] == ["view", "--raw"] and "json" in cmd:
+        ctxs = [{"name": "inf250", "context": {"cluster": "inf250", "user": "inf250"}}]
+        cl = [{"name": "inf250", "cluster": {"server": "https://192.0.2.10:8443"}}]
+        us = [{"name": "inf250", "user": {}}]
+        if fl.get("kubeconfig_second_context"):
+            ctxs.append({"name": "autre", "context": {"cluster": "inf250", "user": "inf250"}})
+        out(json.dumps({"apiVersion": "v1", "kind": "Config", "contexts": ctxs, "clusters": cl, "users": us, "current-context": fl.get("current_context", "inf250")})); sys.exit(0)
+    jpath = next((a for a in cmd if a.startswith("jsonpath=") or a.startswith("-o")), "")
+    if "certificate-authority-data" in " ".join(cmd): out(""); sys.exit(0)
+    if "certificate-authority}" in " ".join(cmd): out("/fake/ca.crt"); sys.exit(0)
+    if ".server}" in " ".join(cmd): out("https://192.0.2.10:8443"); sys.exit(0)
+    fail("double : config non gere %r" % cmd, 99)
+
+if cmd[0] == "get" and cmd[1] == "nodes":
+    if fl.get("api_down"): fail("Unable to connect to the server: dial tcp: connection refused")
+    for n in s.get("nodes", ["inf250"]): out("node/" + n)
+    sys.exit(0)
+
+if cmd[0] == "get" and cmd[1] == "configmap" and cmd[2] == "pcl-instance-ownership":
+    if "kube-system-marker-missing" in fl: fail('Error from server (NotFound): configmaps "pcl-instance-ownership" not found')
+    out(json.dumps({"metadata": {"name": "pcl-instance-ownership", "uid": "marker-uid"},
+                    "data": {"instanceName": "inf250", "instanceUid": s.get("marker_instance_uid", s["instanceUid"])}})); sys.exit(0)
+
+if cmd[0] == "get" and cmd[1] == "namespace":
+    name = cmd[2]
+    if fl.get("fail_get_namespace") == name: fail("Error from server (InternalError): etcd timeout")
+    if name == "kube-system":
+        if fl.get("fail_get_kubeuid"): fail("Error from server (Timeout): request did not complete within requested timeout")
+        out(s["kubeUid"]); sys.exit(0)
+    n = s["namespaces"].get(name)
+    joined = " ".join(cmd)
+    if n is None:
+        if "--ignore-not-found" in cmd: sys.exit(0)
+        fail('Error from server (NotFound): namespaces "%s" not found' % name)
+    if "jsonpath={.metadata.uid}" in joined: out(n["uid"]); sys.exit(0)
+    if "pod-security" in joined:
+        out(n.get("labels", {}).get("pod-security.kubernetes.io/enforce", "")); sys.exit(0)
+    out(json.dumps(ns_json(name, n))); sys.exit(0)
+
+if cmd[0] == "get" and cmd[1] == "configmap" and cmd[2] == "inf250-pack-ownership":
+    if fl.get("fail_get_marker") == nsname: fail("Error from server (InternalError): etcd timeout")
+    m = next((o for o in s.get("objects", {}).get(nsname, []) if o["res"] == "configmaps" and o["name"] == "inf250-pack-ownership"), None)
+    if m is None:
+        if "--ignore-not-found" in cmd: sys.exit(0)
+        fail("NotFound")
+    out(json.dumps(obj_json(m, nsname))); sys.exit(0)
+
+if cmd[0] == "create" and "--dry-run=client" in cmd:
+    txt = open(next(a for a in cmd if a.endswith(".yaml"))).read()
+    items = []
+    for doc in txt.split("\n---"):
+        m = re.search(r"^  name: (\S+)", doc, re.M)
+        if not m: continue
+        labels = {"inf250.cesi/pack": "tp-b-hardening", "inf250.cesi/role": "app" if m.group(1) == "nereide-app" else "tests"}
+        if re.search(r"^\s*pod-security\.kubernetes\.io/enforce: restricted", doc, re.M): labels["pod-security.kubernetes.io/enforce"] = "restricted"
+        items.append({"apiVersion": "v1", "kind": "Namespace", "metadata": {"name": m.group(1), "labels": labels, "creationTimestamp": None}, "status": {}})
+    # Format REEL de `kubectl create --dry-run=client -o json` sur un manifeste multi-documents : un objet JSON indente par ressource,
+    # imprimes a la suite (flux), SANS enveloppe List.
+    if fl.get("dry_run_extra_kind"): items.append({"apiVersion": "v1", "kind": "ConfigMap", "metadata": {"name": "intrus", "namespace": "nereide-app"}, "data": {}})
+    if fl.get("dry_run_bad_name"): items[1]["metadata"]["name"] = "kube-system"
+    if fl.get("dry_run_garbage"): out("{\"apiVersion\": \"v1\", \"kind\": \"Namespace\", \"metadata\": {\"name\": \"nereide-app\""); sys.exit(0)
+    if fl.get("dry_run_list"): out(json.dumps({"apiVersion": "v1", "kind": "List", "items": items})); sys.exit(0)
+    for it in items: sys.stdout.write(json.dumps(it, indent=4) + "\n")
+    sys.exit(0)
+
+if cmd[0] == "create" and cmd[1] == "token":
+    out("fake-sa-token-not-a-secret"); sys.exit(0)
+
+if cmd[0] == "create" and "-f" in cmd and "-" in cmd:
+    doc = json.loads(sys.stdin.read())
+    with Lock():
+        s = load(); fl = s.get("flags", {})
+        if doc["kind"] == "Namespace":
+            name = doc["metadata"]["name"]
+            if name in s["namespaces"]: fail('Error from server (AlreadyExists): namespaces "%s" already exists' % name)
+            n = {"uid": str(uuid.uuid4()), "labels": doc["metadata"].get("labels", {}), "annotations": doc["metadata"].get("annotations", {})}
+            s["namespaces"][name] = n; save(s); out(json.dumps(ns_json(name, n))); sys.exit(0)
+        if doc["kind"] == "ConfigMap":
+            ns = doc["metadata"]["namespace"]
+            if fl.get("fail_marker_create") == ns: fail("Error from server (Forbidden): marker refused")
+            s.setdefault("objects", {}).setdefault(ns, []).append({"res": "configmaps", "name": doc["metadata"]["name"], "labels": doc["metadata"].get("labels", {}), "data": doc["data"]})
+            save(s); out("configmap/%s created" % doc["metadata"]["name"]); sys.exit(0)
+    fail("double : create non gere", 99)
+
+if cmd[0] == "apply" and "--dry-run=server" in cmd:
+    pod = next(a for a in cmd if a.endswith(".yaml"))
+    n = s["namespaces"].get("nereide-tests", {})
+    restricted = n.get("labels", {}).get("pod-security.kubernetes.io/enforce") == "restricted"
+    if "non-conforme" in pod and restricted:
+        fail('Error from server (Forbidden): pods "b4-non-conforme" is forbidden: violates PodSecurity "restricted:v1.34": privileged (container "c" must not set securityContext.privileged=true)')
+    out("pod/created (server dry run)"); sys.exit(0)
+
+if cmd[0] == "apply":
+    path = next(a for a in cmd if a.endswith(".yaml"))
+    with Lock():
+        s = load(); fl = s.get("flags", {})
+        if fl.get("fail_apply_on") and fl["fail_apply_on"] in path: fail("Error from server: apply refused (double)")
+        if path.endswith("00-namespaces.yaml"):
+            txt = open(path).read()
+            for nm in ("nereide-app", "nereide-tests"):
+                if nm in s["namespaces"] and nm == "nereide-tests":
+                    lab = s["namespaces"][nm].setdefault("labels", {})
+                    if re.search(r"^\s*pod-security\.kubernetes\.io/enforce: restricted", txt, re.M): lab["pod-security.kubernetes.io/enforce"] = "restricted"
+                    else: lab.pop("pod-security.kubernetes.io/enforce", None)
+            save(s); out("namespace/nereide-app configured"); sys.exit(0)
+        s["variant"] = "starter" if "/starter/" in path else "solution"
+        save(s); out("applied " + os.path.basename(path)); sys.exit(0)
+
+if cmd[0] == "annotate":
+    name = cmd[2]
+    with Lock():
+        s = load()
+        for kv in cmd[3:]:
+            if "=" in kv and not kv.startswith("-"):
+                k, v = kv.split("=", 1); s["namespaces"][name].setdefault("annotations", {})[k] = v
+        save(s); out("namespace/%s annotated" % name); sys.exit(0)
+
+if cmd[0] == "rollout":
+    out("deployment \"%s\" successfully rolled out" % cmd[2].split("/")[1]); sys.exit(0)
+
+if cmd[0] == "delete" and "--raw" in cmd:
+    uri = cmd[cmd.index("--raw") + 1]; name = uri.rsplit("/", 1)[1]
+    body = json.loads(sys.stdin.read() or "{}")
+    with Lock():
+        s = load(); fl = s.get("flags", {})
+        if name in fl.get("race_recreate", []):          # course : l'objet est recree entre la verification et la suppression
+            s["namespaces"][name]["uid"] = str(uuid.uuid4()); s["namespaces"][name]["annotations"] = {}; s["namespaces"][name]["labels"] = {}
+            fl["race_recreate"].remove(name); s["raced"] = s.get("raced", []) + [name]
+        n = s["namespaces"].get(name)
+        if n is None: save(s); fail('Error from server (NotFound): namespaces "%s" not found' % name)
+        want = body.get("preconditions", {}).get("uid")
+        if not want or want != n["uid"]:
+            save(s); fail('Error from server (Conflict): Precondition failed: UID in precondition: %s, UID in object meta: %s' % (want, n["uid"]))
+        if fl.get("fail_delete") == name: save(s); fail("Error from server (InternalError): delete failed")
+        if fl.get("stuck_terminating") == name: n["deleting"] = True
+        else:
+            del s["namespaces"][name]; s.get("objects", {}).pop(name, None)
+            if name == "nereide-app": s["variant"] = None
+        s.setdefault("deleted_uids", []).append(want); save(s)
+    out('namespace "%s" deleted' % name); sys.exit(0)
+
+if cmd[0] == "api-resources":
+    if fl.get("fail_api_resources"): fail("error: unable to retrieve the complete list of server APIs")
+    for k in KINDS: out(k)
+    sys.exit(0)
+
+if cmd[0] == "get" and cmd[1] in KINDS and cmd[1] != "pods" and nsname and "-o" in cmd and cmd[cmd.index("-o") + 1] == "json" and "-l" not in cmd:
+    if cmd[1] in fl.get("fail_get_kind", []): fail("Error from server (Forbidden): cannot list %s" % cmd[1])
+    need_ns(nsname)
+    out(json.dumps({"items": [obj_json(o, nsname) for o in listing(s, nsname, cmd[1])]})); sys.exit(0)
+
+# ---- appels de verify.ps1
+if cmd[0] == "get" and cmd[1] == "services":
+    out(json.dumps({"items": [{"metadata": {"name": n}, "spec": {"type": "ClusterIP"}} for n in ("backend", "frontend")] if s.get("variant") else []})); sys.exit(0)
+if cmd[0] == "get" and cmd[1] == "pods" and "-o" in cmd and cmd[cmd.index("-o") + 1] == "name":
+    out(""); sys.exit(0)
+if cmd[0] == "get" and cmd[1] == "pods":
+    items = pods(s, nsname) + [obj_json(o, nsname) for o in s.get("objects", {}).get(nsname, []) if o["res"] == "pods"]
+    if "-l" in cmd:
+        want = cmd[cmd.index("-l") + 1].split("=", 1)[1]
+        items = [p for p in items if p["metadata"].get("labels", {}).get("app.kubernetes.io/name") == want]
+    out(json.dumps({"items": items})); sys.exit(0)
+if cmd[0] == "get" and cmd[1] == "deployments":
+    items = []
+    if nsname == "nereide-app" and s.get("variant"):
+        for p in pods(s, nsname): items.append({"metadata": {"name": p["metadata"]["labels"]["app.kubernetes.io/name"]}, "spec": {"template": {"spec": {"containers": p["spec"]["containers"]}}}})
+    out(json.dumps({"items": items})); sys.exit(0)
+if cmd[0] == "get" and cmd[1] == "deployment":
+    ready = 0 if fl.get("backend_down") and cmd[2] == "backend" else 1
+    if "jsonpath={.status.readyReplicas}" in " ".join(cmd): out(str(ready)); sys.exit(0)
+    out(json.dumps({"status": {"readyReplicas": ready}})); sys.exit(0)
+
+if cmd[0] == "exec":
+    pod = cmd[1]; role = role_of(pod); rest = cmd[cmd.index("--") + 1:]
+    sol = s.get("variant") == "solution"
+    if rest[:1] == ["id"]: out("10001" if sol else "0"); sys.exit(0)
+    if rest[:1] == ["nslookup"]: out("Server: 10.96.0.10\nAddress: 10.96.0.10:53\n\nName: x\nAddress: 10.0.0.1"); sys.exit(0)
+    if rest[:2] == ["sh", "-c"]:
+        if "/namespaces/nereide-app/secrets/" in rest[2] and sol: fail("wget: server returned error: HTTP/1.1 403 Forbidden")
+        sys.exit(0)
+    if "wget" in rest:
+        url = rest[-1]
+        with Lock():
+            s = load(); now = time.time()
+            if role == "client-denied" and "backend" in url and sol:
+                s["denied_started_at"] = now; s["denied_ended_at"] = 0; save(s)
+        if "backend" in url:
+            if role == "client-denied" and sol and not fl.get("policy_absent"):
+                time.sleep(float(fl.get("denied_timeout_s", 3.2)))
+                with Lock():
+                    s2 = load(); s2["denied_ended_at"] = time.time(); save(s2)
+                fail("command terminated with exit code 143", 143)
+            if role == "client-allowed" and fl.get("flap_allowed_during_denied") and s.get("denied_started_at", 0) > s.get("denied_ended_at", 0) and sol:
+                time.sleep(0.3); fail("command terminated with exit code 143", 143)
+            time.sleep(float(fl.get("allowed_probe_s", 0.35)))
+            out('{"service":"nereide-backend","status":"ok"}'); sys.exit(0)
+        time.sleep(0.2)
+        if "cgi-bin/orders" in url: out('{"service":"nereide-backend","orders":[{"id":"NRD-1001"}]}'); sys.exit(0)
+        out("<html><h1>Nereide - suivi de commandes</h1></html>"); sys.exit(0)
+    fail("double : exec non gere %r" % rest, 99)
+
+fail("double kubectl : commande non geree : %r" % args, 99)

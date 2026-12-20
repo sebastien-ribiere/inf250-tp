@@ -1,0 +1,13 @@
+2026-12-20T08:59:59.910+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T09:00:00.026+01:00 [PASS] PASS refus attendu : install avec le kubeconfig GLOBAL
+2026-12-20T09:00:00.032+01:00 [PASS] PASS refus attendu : reset avec le kubeconfig GLOBAL
+2026-12-20T09:00:00.033+01:00 [PASS] PASS refus attendu : install visant l'instance protegee 'chaos-lab'
+2026-12-20T09:00:00.034+01:00 [PASS] PASS refus attendu : install visant l'instance protegee 'opsboard-lab'
+2026-12-20T09:00:00.036+01:00 [PASS] PASS refus attendu : install visant l'instance protegee 'pcl-recette-linux'
+2026-12-20T09:00:00.037+01:00 [PASS] PASS refus attendu : install visant l'instance protegee 'pcl'
+2026-12-20T09:00:00.050+01:00 [PASS] PASS refus attendu : instance differente du dossier du kubeconfig
+2026-12-20T09:00:00.051+01:00 [PASS] PASS refus attendu : reset sans confirmation identique
+2026-12-20T09:00:00.524+01:00 [PASS] PASS refus attendu : install avec un namespace existant sans propriete prouvee
+2026-12-20T09:00:00.860+01:00 [PASS] PASS refus attendu : reset avec un namespace sans propriete prouvee
+2026-12-20T09:00:00.950+01:00 [PASS] PASS rien n'a ete cree ni supprime par les refus
+2026-12-20T09:00:04.470+01:00 [OK] refus : 11 PASS / 0 FAIL

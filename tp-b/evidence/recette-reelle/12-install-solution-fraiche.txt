@@ -1,0 +1,26 @@
+== 2026-12-20T10:00:28+01:00 install solution (installation fraiche apres reset)
+2026-12-20T10:00:28.984+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T10:00:29.252+01:00 [INFO] creation exclusive des namespaces (installId 09a32661-ee5e-4cc5-824f-90b6ae0fc37f)
+2026-12-20T10:00:29.902+01:00 [INFO] application des manifestes de solution/ (hors namespaces)
+configmap/nereide-backend-config created
+configmap/nereide-frontend-site created
+secret/nereide-fake-credentials created
+serviceaccount/backend created
+role.rbac.authorization.k8s.io/backend-reader created
+rolebinding.rbac.authorization.k8s.io/backend-reader created
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+deployment.apps/client-allowed created
+deployment.apps/client-denied created
+networkpolicy.networking.k8s.io/backend-ingress-frontend-only created
+networkpolicy.networking.k8s.io/frontend-egress-backend-and-dns created
+Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+Waiting for deployment "client-allowed" rollout to finish: 0 of 1 updated replicas are available...
+deployment "client-allowed" successfully rolled out
+deployment "client-denied" successfully rolled out
+2026-12-20T10:00:33.569+01:00 [OK] pack 'tp-b-hardening' (solution) deploye sur 'inf250' en 4.3 s.
+== rc=0 duree=5.154520795s 2026-12-20T10:00:33+01:00

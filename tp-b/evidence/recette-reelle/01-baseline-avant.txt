@@ -1,0 +1,40 @@
+== 2026-12-20T09:51:42+01:00 snapshot AVANT
+-- ~/.kube/config
+db5c46ff73f4fb075e3015a165be820a8f24a840fd4f2905012ae141719afadb  /home/seb/.kube/config
+-- docker profils
+pcl-recette-linux|Up 2 hours|4e60ab48730e
+chaos-lab-m03|Exited (130) 2 weeks ago|de23f70f9840
+chaos-lab-m02|Exited (137) 2 weeks ago|5b80e9836077
+chaos-lab|Exited (130) 2 weeks ago|577b4d9e49ff
+-- docker inspect pcl-recette-linux
+4e60ab48730e188da60a862477ad61fac3a0489d8c6ddc8995b615062d59c754 started=2026-12-20T06:23:20.136130468Z restarts=0 status=running
+-- minikube profils
+E1220 09:51:42.847456 2396750 status.go:178] status error: host: state: unknown state "opsboard-lab": docker container inspect opsboard-lab --format={{.State.Status}}: exit status 1
+stdout:
+
+
+stderr:
+Error response from daemon: No such container: opsboard-lab
+E1220 09:51:42.847479 2396750 profile_list.go:125] error getting statuses: host: state: unknown state "opsboard-lab": docker container inspect opsboard-lab --format={{.State.Status}}: exit status 1
+stdout:
+
+
+stderr:
+Error response from daemon: No such container: opsboard-lab
+E1220 09:51:43.150124 2396750 status.go:457] kubeconfig endpoint: get endpoint: "pcl-recette-linux" does not appear in /home/seb/.kube/config
+┌───────────────────┬────────┬────────────┬──────────────┬─────────┬─────────┬───────┬────────────────┬────────────────────┐
+│      PROFILE      │ DRIVER │  RUNTIME   │      IP      │ VERSION │ STATUS  │ NODES │ ACTIVE PROFILE │ ACTIVE KUBECONTEXT │
+├───────────────────┼────────┼────────────┼──────────────┼─────────┼─────────┼───────┼────────────────┼────────────────────┤
+│ chaos-lab         │ docker │ containerd │ 192.168.67.2 │ v1.34.0 │ Stopped │ 3     │                │                    │
+│ [31mopsboard-lab[0m      │ [31mdocker[0m │ [31mcontainerd[0m │ [31m192.168.49.2[0m │ [31mv1.37.0[0m │ [31m[0m        │ [31m2[0m     │ [31m[0m               │ [31m*[0m                  │
+│ [32mpcl-recette-linux[0m │ [32mdocker[0m │ [32mcontainerd[0m │ [32m192.168.76.2[0m │ [32mv1.34.0[0m │ [32mOK[0m      │ [32m1[0m     │ [32m[0m               │ [32m[0m                   │
+└───────────────────┴────────┴────────────┴──────────────┴─────────┴─────────┴───────┴────────────────┴────────────────────┘
+-- socle clone (tracked tree + HEAD)
+1a89797346a9c21337324fa838ecb510d1fa957d
+49e1587f6c3a2225a46b87a4f943f2484d1ff5e0
+-- INFAL112 hash arbre
+f330e8bb8be1dd951d3a68076e9d5619882c678f84e2bb051b4f0ad798d00fdf  -
+466
+-- INFAL112 git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git

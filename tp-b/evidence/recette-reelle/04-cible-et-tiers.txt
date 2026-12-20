@@ -1,0 +1,80 @@
+== 2026-12-20T09:54:02+01:00 cible
+{
+  "schemaVersion": 2,
+  "managedBy": "private-cloud-lab",
+  "instanceName": "inf250",
+  "instanceUid": "6ec17b9a-7a96-4f1a-8426-d14813db08fc",
+  "profile": "minimal",
+  "nodes": 1,
+  "kubernetesVersion": "v1.34.0",
+  "ports": {
+    "ArgoCd": 12643,
+    "Litmus": 13291,
+    "ExampleApp": 12280,
+    "Registry": 9250,
+    "Gateway": 12288
+  },
+  "createdAtUtc": "2026-12-20T08:51:58.5342632Z",
+  "ownership": {
+    "state": "owned",
+    "runtimeDriver": "docker",
+    "creationStartedAtUtc": "2026-12-20T08:51:58.5370447Z",
+    "containerId": "7775f7eb98afe9d11d6d2e9e5bba24f0fd2b2d4788397403e66af81fbff2d927",
+    "kubeSystemUid": "4f22688b-fe18-4c2a-a547-e336dc30fdc2",
+    "provenAtUtc": "2026-12-20T08:52:17.8817208Z"
+  }
+}
+
+600 /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig
+CURRENT   NAME     CLUSTER   AUTHINFO   NAMESPACE
+*         inf250   inf250    inf250     default
+NAME     STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION      CONTAINER-RUNTIME
+inf250   Ready    control-plane   110s   v1.34.0   192.168.85.2   <none>        Debian GNU/Linux 12 (bookworm)   6.8.0-155-generic   containerd://2.3.4
+NAME              STATUS   AGE    LABELS
+argocd            Active   67s    kubernetes.io/metadata.name=argocd
+default           Active   110s   kubernetes.io/metadata.name=default
+git-source        Active   69s    app.kubernetes.io/part-of=private-cloud-lab,kubernetes.io/metadata.name=git-source
+kube-node-lease   Active   110s   kubernetes.io/metadata.name=kube-node-lease
+kube-public       Active   110s   kubernetes.io/metadata.name=kube-public
+kube-system       Active   110s   kubernetes.io/metadata.name=kube-system
+kube-system uid=4f22688b-fe18-4c2a-a547-e336dc30fdc2
+Warning: version difference between client (1.36) and server (1.34) exceeds the supported minor version skew of +/-1
+Client Version: v1.36.0
+Kustomize Version: v5.8.1
+Server Version: v1.34.0
+== 2026-12-20T09:54:03+01:00 creation tiers factices
+namespace/tiers-demo created
+configmap/tiers-cm created
+secret/tiers-secret created
+serviceaccount/tiers-sa created
+deployment.apps/tiers-dep created
+service/tiers-svc exposed
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com created
+widget.tiers.example.com/tiers-widget created
+Waiting for deployment "tiers-dep" rollout to finish: 0 of 1 updated replicas are available...
+deployment "tiers-dep" successfully rolled out
+NAME                             READY   STATUS    RESTARTS   AGE   LABELS
+pod/tiers-dep-6f764f9dcb-p7nbz   1/1     Running   0          4s    app=tiers-dep,pod-template-hash=6f764f9dcb
+
+NAME                TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   LABELS
+service/tiers-svc   ClusterIP   10.109.60.97   <none>        80/TCP    4s    app=tiers-dep
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   LABELS
+deployment.apps/tiers-dep   1/1     1            1           4s    app=tiers-dep
+
+NAME                                   DESIRED   CURRENT   READY   AGE   LABELS
+replicaset.apps/tiers-dep-6f764f9dcb   1         1         1       4s    app=tiers-dep,pod-template-hash=6f764f9dcb
+
+NAME                         DATA   AGE   LABELS
+configmap/kube-root-ca.crt   1      4s    <none>
+configmap/tiers-cm           1      4s    <none>
+
+NAME                  TYPE     DATA   AGE   LABELS
+secret/tiers-secret   Opaque   1      4s    <none>
+
+NAME                      SECRETS   AGE   LABELS
+serviceaccount/default    0         4s    <none>
+serviceaccount/tiers-sa   0         4s    <none>
+
+NAME                                    AGE   LABELS
+widget.tiers.example.com/tiers-widget   1s    <none>

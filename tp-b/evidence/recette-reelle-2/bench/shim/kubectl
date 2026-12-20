@@ -1,0 +1,27 @@
+#!/bin/bash
+# BANC DE RECETTE : shim kubectl. Echoue si --kubeconfig n'est pas EXPLICITE et egal au kubeconfig prive canonique,
+# ou si --context n'est pas l'instance. KUBECONFIG de l'environnement est neutralise. Journalise chaque appel.
+REAL=${BENCH_REAL_KUBECTL:?BENCH_REAL_KUBECTL manquant}; CANON=${BENCH_KUBECONFIG:?BENCH_KUBECONFIG manquant}; CTXWANT=${BENCH_CONTEXT:-inf250}; LOG=${BENCH_KLOG:?BENCH_KLOG manquant}
+kc=""; cx=""; a=("$@")
+for ((i=0;i<${#a[@]};i++)); do
+  case "${a[i]}" in
+    --kubeconfig) kc="${a[i+1]}";; --kubeconfig=*) kc="${a[i]#*=}";;
+    --context) cx="${a[i+1]}";; --context=*) cx="${a[i]#*=}";;
+  esac
+done
+short="${a[*]:0:7}"; short="${short:0:140}"
+refuse() { printf '%s REFUS(%s) %s | %s\n' "$(date -Is)" "$1" "$2" "$short" >> "$LOG"; echo "BANC REFUS[$1]: $2" >&2; exit "$3"; }
+[ -n "$kc" ] || refuse KUBECONFIG_ABSENT "kubectl sans --kubeconfig explicite (le contexte global est interdit)" 97
+if [ "$kc" = "$CANON" ]; then
+  [ "$cx" = "$CTXWANT" ] || refuse CONTEXT_ABSENT_OU_ERRONE "--context '$cx' attendu '$CTXWANT'" 99
+elif [ "$kc" = "${BENCH_IDENTITY_KUBECONFIG:-/nonexistent}" ]; then
+  # kubeconfig prive d'identite metier (jeton du ServiceAccount backend) genere par verify.ps1 : chemin exact autorise,
+  # et son serveur doit etre IDENTIQUE a celui du kubeconfig canonique (impossible de viser un autre cluster).
+  srv() { grep -m1 -oE "server: *'?[^',} ]+" "$1" 2>/dev/null | sed -E "s/server: *'?//"; }; s1=$(srv "$kc"); s2=$(srv "$CANON")
+  [ -n "$s1" ] && [ "$s1" = "$s2" ] || refuse IDENTITE_SERVEUR_DIFFERENT "serveur du kubeconfig d'identite ($s1) != canonique ($s2)" 100
+else
+  refuse KUBECONFIG_NON_CANONIQUE "kubeconfig '$kc' different du kubeconfig prive canonique" 98
+fi
+env -u KUBECONFIG "$REAL" "$@"; rc=$?
+printf '%s OK(rc=%s) kubeconfig=canonique context=%s | %s\n' "$(date -Is)" "$rc" "$cx" "$short" >> "$LOG"
+exit $rc

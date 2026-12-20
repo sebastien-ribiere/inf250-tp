@@ -1,0 +1,204 @@
+== 2026-12-20T09:55:31+01:00 P5 filiation reelle (ownerReferences, UID)
+--- nereide-app
+KIND            NAME                              UID                                    OWNER-KIND   OWNER-NAME                  OWNER-UID                              PACKLABEL
+Deployment      backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   <none>       <none>                      <none>                                 tp-b-hardening
+Deployment      client-allowed                    99911841-868e-406e-826e-11ef41772e7a   <none>       <none>                      <none>                                 tp-b-hardening
+Deployment      client-denied                     1cafd8d2-f5d4-487d-9969-32380450f5b4   <none>       <none>                      <none>                                 tp-b-hardening
+Deployment      frontend                          6ef5ed33-5e00-4f1a-aa28-b48777abb325   <none>       <none>                      <none>                                 tp-b-hardening
+ReplicaSet      backend-554b6559d8                59c9585a-d057-417c-9123-7bcfdcfc8c9a   Deployment   backend                     e8b69752-a5e0-4b49-a3a8-f0d330d07938   tp-b-hardening
+ReplicaSet      backend-877b5dbb                  97245f6c-7eba-4d70-8605-a95ead53f880   Deployment   backend                     e8b69752-a5e0-4b49-a3a8-f0d330d07938   tp-b-hardening
+ReplicaSet      client-allowed-7c97cc5bb6         f0fa8919-f3b6-4f3e-b303-c345918a8403   Deployment   client-allowed              99911841-868e-406e-826e-11ef41772e7a   tp-b-hardening
+ReplicaSet      client-denied-955f65bd6           2b368abd-c8df-4e97-b2f7-bfb43fe1a11b   Deployment   client-denied               1cafd8d2-f5d4-487d-9969-32380450f5b4   tp-b-hardening
+ReplicaSet      frontend-65c84ff89d               d38a689b-fd5f-4b11-bc42-abdecbb2f221   Deployment   frontend                    6ef5ed33-5e00-4f1a-aa28-b48777abb325   tp-b-hardening
+ReplicaSet      frontend-75b4fc9984               b0da9287-0063-4f05-80f7-47efc38b4c38   Deployment   frontend                    6ef5ed33-5e00-4f1a-aa28-b48777abb325   tp-b-hardening
+Pod             backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   ReplicaSet   backend-877b5dbb            97245f6c-7eba-4d70-8605-a95ead53f880   tp-b-hardening
+Pod             client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   ReplicaSet   client-allowed-7c97cc5bb6   f0fa8919-f3b6-4f3e-b303-c345918a8403   tp-b-hardening
+Pod             client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   ReplicaSet   client-denied-955f65bd6     2b368abd-c8df-4e97-b2f7-bfb43fe1a11b   tp-b-hardening
+Pod             frontend-65c84ff89d-47dkn         7f38cb46-a095-45e6-9b27-d5e2feab8881   ReplicaSet   frontend-65c84ff89d         d38a689b-fd5f-4b11-bc42-abdecbb2f221   tp-b-hardening
+Pod             frontend-75b4fc9984-2cpn8         9266d95c-c12c-4561-8d05-9204699cd69f   ReplicaSet   frontend-75b4fc9984         b0da9287-0063-4f05-80f7-47efc38b4c38   tp-b-hardening
+EndpointSlice   backend-tphlx                     670caf20-4efa-49e8-a564-e698e359ee8f   Service      backend                     f8ec8706-3e53-45e1-9c9b-622f911c7a23   tp-b-hardening
+EndpointSlice   frontend-z2pr2                    f544a1bc-cd14-4d81-9273-52fe4d70938e   Service      frontend                    fe7082f7-ad21-4e38-a8af-080934a84f6a   tp-b-hardening
+--- nereide-tests
+KIND   NAME   UID   OWNER-KIND   OWNER-NAME   OWNER-UID   PACKLABEL
+== champs reels des evenements (core v1 : involvedObject ; events.k8s.io : regarding), sans corps de secret
+--- events (core) nereide-app
+NAME                                               INV-KIND     INV-NAME                          INV-UID                                INV-NS        REGARDING   REASON
+backend-554b6559d8-7m8n7.18f2ea5a1543c1b6          Pod          backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app   <none>      Scheduled
+backend-554b6559d8-7m8n7.18f2ea5a49586f11          Pod          backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app   <none>      Pulled
+backend-554b6559d8-7m8n7.18f2ea5a4a03086d          Pod          backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app   <none>      Created
+backend-554b6559d8-7m8n7.18f2ea5a4ea2fa60          Pod          backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app   <none>      Started
+backend-554b6559d8-7m8n7.18f2ea5ff874d145          Pod          backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app   <none>      Killing
+backend-554b6559d8.18f2ea5a14e247e4                ReplicaSet   backend-554b6559d8                59c9585a-d057-417c-9123-7bcfdcfc8c9a   nereide-app   <none>      SuccessfulCreate
+backend-554b6559d8.18f2ea5ff83d77b4                ReplicaSet   backend-554b6559d8                59c9585a-d057-417c-9123-7bcfdcfc8c9a   nereide-app   <none>      SuccessfulDelete
+backend-877b5dbb-tl2xw.18f2ea5f9ed5f501            Pod          backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app   <none>      Scheduled
+backend-877b5dbb-tl2xw.18f2ea5fcb7f8888            Pod          backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app   <none>      Pulled
+backend-877b5dbb-tl2xw.18f2ea5fcc12b0db            Pod          backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app   <none>      Created
+backend-877b5dbb-tl2xw.18f2ea5fe207cc8b            Pod          backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app   <none>      Started
+backend-877b5dbb.18f2ea5f9eb3da14                  ReplicaSet   backend-877b5dbb                  97245f6c-7eba-4d70-8605-a95ead53f880   nereide-app   <none>      SuccessfulCreate
+backend.18f2ea5a14a6bd45                           Deployment   backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   nereide-app   <none>      ScalingReplicaSet
+backend.18f2ea5f9e4d531a                           Deployment   backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   nereide-app   <none>      ScalingReplicaSet
+backend.18f2ea5ff78b370a                           Deployment   backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   nereide-app   <none>      ScalingReplicaSet
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5a1ff15b5e   Pod          client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app   <none>      Scheduled
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5a650504dc   Pod          client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app   <none>      Pulled
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5a66f5d976   Pod          client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app   <none>      Created
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5abebd25ae   Pod          client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app   <none>      Started
+client-allowed-7c97cc5bb6.18f2ea5a1fa273b3         ReplicaSet   client-allowed-7c97cc5bb6         f0fa8919-f3b6-4f3e-b303-c345918a8403   nereide-app   <none>      SuccessfulCreate
+client-allowed.18f2ea5a1f5693e1                    Deployment   client-allowed                    99911841-868e-406e-826e-11ef41772e7a   nereide-app   <none>      ScalingReplicaSet
+client-denied-955f65bd6-d6wg6.18f2ea5a212ca3f7     Pod          client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   nereide-app   <none>      Scheduled
+client-denied-955f65bd6-d6wg6.18f2ea5a5f8328c5     Pod          client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   nereide-app   <none>      Pulled
+client-denied-955f65bd6-d6wg6.18f2ea5a61014da5     Pod          client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   nereide-app   <none>      Created
+--- events.events.k8s.io nereide-app
+NAME                                               REGARDING-KIND   REGARDING-NAME                    REGARDING-UID                          REGARDING-NS   INVOLVED   REASON
+backend-554b6559d8-7m8n7.18f2ea5a1543c1b6          Pod              backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app    <none>     Scheduled
+backend-554b6559d8-7m8n7.18f2ea5a49586f11          Pod              backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app    <none>     Pulled
+backend-554b6559d8-7m8n7.18f2ea5a4a03086d          Pod              backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app    <none>     Created
+backend-554b6559d8-7m8n7.18f2ea5a4ea2fa60          Pod              backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app    <none>     Started
+backend-554b6559d8-7m8n7.18f2ea5ff874d145          Pod              backend-554b6559d8-7m8n7          7a9e96d3-7a5b-40cf-bfa0-1c77170b7fe2   nereide-app    <none>     Killing
+backend-554b6559d8.18f2ea5a14e247e4                ReplicaSet       backend-554b6559d8                59c9585a-d057-417c-9123-7bcfdcfc8c9a   nereide-app    <none>     SuccessfulCreate
+backend-554b6559d8.18f2ea5ff83d77b4                ReplicaSet       backend-554b6559d8                59c9585a-d057-417c-9123-7bcfdcfc8c9a   nereide-app    <none>     SuccessfulDelete
+backend-877b5dbb-tl2xw.18f2ea5f9ed5f501            Pod              backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app    <none>     Scheduled
+backend-877b5dbb-tl2xw.18f2ea5fcb7f8888            Pod              backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app    <none>     Pulled
+backend-877b5dbb-tl2xw.18f2ea5fcc12b0db            Pod              backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app    <none>     Created
+backend-877b5dbb-tl2xw.18f2ea5fe207cc8b            Pod              backend-877b5dbb-tl2xw            1b604fbd-b026-420c-a08e-8f324f6be4c1   nereide-app    <none>     Started
+backend-877b5dbb.18f2ea5f9eb3da14                  ReplicaSet       backend-877b5dbb                  97245f6c-7eba-4d70-8605-a95ead53f880   nereide-app    <none>     SuccessfulCreate
+backend.18f2ea5a14a6bd45                           Deployment       backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   nereide-app    <none>     ScalingReplicaSet
+backend.18f2ea5f9e4d531a                           Deployment       backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   nereide-app    <none>     ScalingReplicaSet
+backend.18f2ea5ff78b370a                           Deployment       backend                           e8b69752-a5e0-4b49-a3a8-f0d330d07938   nereide-app    <none>     ScalingReplicaSet
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5a1ff15b5e   Pod              client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app    <none>     Scheduled
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5a650504dc   Pod              client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app    <none>     Pulled
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5a66f5d976   Pod              client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app    <none>     Created
+client-allowed-7c97cc5bb6-vnrdt.18f2ea5abebd25ae   Pod              client-allowed-7c97cc5bb6-vnrdt   404680d0-31bd-4bc8-a815-09233665b23b   nereide-app    <none>     Started
+client-allowed-7c97cc5bb6.18f2ea5a1fa273b3         ReplicaSet       client-allowed-7c97cc5bb6         f0fa8919-f3b6-4f3e-b303-c345918a8403   nereide-app    <none>     SuccessfulCreate
+client-allowed.18f2ea5a1f5693e1                    Deployment       client-allowed                    99911841-868e-406e-826e-11ef41772e7a   nereide-app    <none>     ScalingReplicaSet
+client-denied-955f65bd6-d6wg6.18f2ea5a212ca3f7     Pod              client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   nereide-app    <none>     Scheduled
+client-denied-955f65bd6-d6wg6.18f2ea5a5f8328c5     Pod              client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   nereide-app    <none>     Pulled
+client-denied-955f65bd6-d6wg6.18f2ea5a61014da5     Pod              client-denied-955f65bd6-d6wg6     1545e9d2-c212-412b-976c-538167826f43   nereide-app    <none>     Created
+--- champs bruts d'un evenement (premier) : cles de premier niveau
+core keys: ['apiVersion', 'count', 'eventTime', 'firstTimestamp', 'involvedObject', 'kind', 'lastTimestamp', 'message', 'metadata', 'reason', 'reportingComponent', 'reportingInstance', 'source', 'type']
+involvedObject keys: ['apiVersion', 'kind', 'name', 'namespace', 'resourceVersion', 'uid']
+events.k8s.io keys: ['apiVersion', 'deprecatedCount', 'deprecatedFirstTimestamp', 'deprecatedLastTimestamp', 'deprecatedSource', 'eventTime', 'kind', 'metadata', 'note', 'reason', 'regarding', 'reportingController', 'type']
+regarding keys: ['apiVersion', 'kind', 'name', 'namespace', 'resourceVersion', 'uid']
+== 2026-12-20T09:55:31+01:00 Get-PackInventory LIVE (lecture seule)
+2026-12-20T09:55:32.187+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+--- nereide-app : 115 objets
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    configmaps/nereide-backend-config [etiquette]
+    configmaps/nereide-frontend-site [etiquette]
+    endpoints/backend [etiquette]
+    endpoints/frontend [etiquette]
+    events/backend-554b6559d8-7m8n7.18f2ea5a1543c1b6 [evenement]
+    events/backend-554b6559d8-7m8n7.18f2ea5a49586f11 [evenement]
+    events/backend-554b6559d8-7m8n7.18f2ea5a4a03086d [evenement]
+    events/backend-554b6559d8-7m8n7.18f2ea5a4ea2fa60 [evenement]
+    events/backend-554b6559d8-7m8n7.18f2ea5ff874d145 [evenement]
+    events/backend-554b6559d8.18f2ea5a14e247e4 [evenement]
+    events/backend-554b6559d8.18f2ea5ff83d77b4 [evenement]
+    events/backend-877b5dbb-tl2xw.18f2ea5f9ed5f501 [evenement]
+    events/backend-877b5dbb-tl2xw.18f2ea5fcb7f8888 [evenement]
+    events/backend-877b5dbb-tl2xw.18f2ea5fcc12b0db [evenement]
+    events/backend-877b5dbb-tl2xw.18f2ea5fe207cc8b [evenement]
+    events/backend-877b5dbb.18f2ea5f9eb3da14 [evenement]
+    events/backend.18f2ea5a14a6bd45 [evenement]
+    events/backend.18f2ea5f9e4d531a [evenement]
+    events/backend.18f2ea5ff78b370a [evenement]
+    events/client-allowed-7c97cc5bb6-vnrdt.18f2ea5a1ff15b5e [evenement]
+    events/client-allowed-7c97cc5bb6-vnrdt.18f2ea5a650504dc [evenement]
+    events/client-allowed-7c97cc5bb6-vnrdt.18f2ea5a66f5d976 [evenement]
+    events/client-allowed-7c97cc5bb6-vnrdt.18f2ea5abebd25ae [evenement]
+    events/client-allowed-7c97cc5bb6.18f2ea5a1fa273b3 [evenement]
+    events/client-allowed.18f2ea5a1f5693e1 [evenement]
+    events/client-denied-955f65bd6-d6wg6.18f2ea5a212ca3f7 [evenement]
+    events/client-denied-955f65bd6-d6wg6.18f2ea5a5f8328c5 [evenement]
+    events/client-denied-955f65bd6-d6wg6.18f2ea5a61014da5 [evenement]
+    events/client-denied-955f65bd6-d6wg6.18f2ea5aad4dfc09 [evenement]
+    events/client-denied-955f65bd6.18f2ea5a2097a341 [evenement]
+    events/client-denied.18f2ea5a20129dd0 [evenement]
+    events/frontend-65c84ff89d-47dkn.18f2ea5a1aed7b19 [evenement]
+    events/frontend-65c84ff89d-47dkn.18f2ea5a4d769407 [evenement]
+    events/frontend-65c84ff89d-47dkn.18f2ea5a4e16d86a [evenement]
+    events/frontend-65c84ff89d-47dkn.18f2ea5a58efe920 [evenement]
+    events/frontend-65c84ff89d-47dkn.18f2ea6032914554 [evenement]
+    events/frontend-65c84ff89d.18f2ea5a1ac5ae60 [evenement]
+    events/frontend-65c84ff89d.18f2ea603273ab76 [evenement]
+    events/frontend-75b4fc9984-2cpn8.18f2ea5faa80f2e9 [evenement]
+    events/frontend-75b4fc9984-2cpn8.18f2ea5fd0fed81d [evenement]
+    events/frontend-75b4fc9984-2cpn8.18f2ea5fd1a6eef4 [evenement]
+    events/frontend-75b4fc9984-2cpn8.18f2ea5ffb92d66a [evenement]
+    events/frontend-75b4fc9984.18f2ea5faa4dd7ea [evenement]
+    events/frontend.18f2ea5a1a9ab376 [evenement]
+    events/frontend.18f2ea5faa1aa36c [evenement]
+    events/frontend.18f2ea603245a4de [evenement]
+    pods/backend-877b5dbb-tl2xw [etiquette]
+    pods/client-allowed-7c97cc5bb6-vnrdt [etiquette]
+    pods/client-denied-955f65bd6-d6wg6 [etiquette]
+    pods/frontend-75b4fc9984-2cpn8 [etiquette]
+    secrets/nereide-fake-credentials [etiquette]
+    serviceaccounts/backend [etiquette]
+    serviceaccounts/default [systeme]
+    services/backend [etiquette]
+    services/frontend [etiquette]
+    deployments.apps/backend [etiquette]
+    deployments.apps/client-allowed [etiquette]
+    deployments.apps/client-denied [etiquette]
+    deployments.apps/frontend [etiquette]
+    replicasets.apps/backend-554b6559d8 [etiquette]
+    replicasets.apps/backend-877b5dbb [etiquette]
+    replicasets.apps/client-allowed-7c97cc5bb6 [etiquette]
+    replicasets.apps/client-denied-955f65bd6 [etiquette]
+    replicasets.apps/frontend-65c84ff89d [etiquette]
+    replicasets.apps/frontend-75b4fc9984 [etiquette]
+    endpointslices.discovery.k8s.io/backend-tphlx [etiquette]
+    endpointslices.discovery.k8s.io/frontend-z2pr2 [etiquette]
+    events.events.k8s.io/backend-554b6559d8-7m8n7.18f2ea5a1543c1b6 [evenement]
+    events.events.k8s.io/backend-554b6559d8-7m8n7.18f2ea5a49586f11 [evenement]
+    events.events.k8s.io/backend-554b6559d8-7m8n7.18f2ea5a4a03086d [evenement]
+    events.events.k8s.io/backend-554b6559d8-7m8n7.18f2ea5a4ea2fa60 [evenement]
+    events.events.k8s.io/backend-554b6559d8-7m8n7.18f2ea5ff874d145 [evenement]
+    events.events.k8s.io/backend-554b6559d8.18f2ea5a14e247e4 [evenement]
+    events.events.k8s.io/backend-554b6559d8.18f2ea5ff83d77b4 [evenement]
+    events.events.k8s.io/backend-877b5dbb-tl2xw.18f2ea5f9ed5f501 [evenement]
+    events.events.k8s.io/backend-877b5dbb-tl2xw.18f2ea5fcb7f8888 [evenement]
+    events.events.k8s.io/backend-877b5dbb-tl2xw.18f2ea5fcc12b0db [evenement]
+    events.events.k8s.io/backend-877b5dbb-tl2xw.18f2ea5fe207cc8b [evenement]
+    events.events.k8s.io/backend-877b5dbb.18f2ea5f9eb3da14 [evenement]
+    events.events.k8s.io/backend.18f2ea5a14a6bd45 [evenement]
+    events.events.k8s.io/backend.18f2ea5f9e4d531a [evenement]
+    events.events.k8s.io/backend.18f2ea5ff78b370a [evenement]
+    events.events.k8s.io/client-allowed-7c97cc5bb6-vnrdt.18f2ea5a1ff15b5e [evenement]
+    events.events.k8s.io/client-allowed-7c97cc5bb6-vnrdt.18f2ea5a650504dc [evenement]
+    events.events.k8s.io/client-allowed-7c97cc5bb6-vnrdt.18f2ea5a66f5d976 [evenement]
+    events.events.k8s.io/client-allowed-7c97cc5bb6-vnrdt.18f2ea5abebd25ae [evenement]
+    events.events.k8s.io/client-allowed-7c97cc5bb6.18f2ea5a1fa273b3 [evenement]
+    events.events.k8s.io/client-allowed.18f2ea5a1f5693e1 [evenement]
+    events.events.k8s.io/client-denied-955f65bd6-d6wg6.18f2ea5a212ca3f7 [evenement]
+    events.events.k8s.io/client-denied-955f65bd6-d6wg6.18f2ea5a5f8328c5 [evenement]
+    events.events.k8s.io/client-denied-955f65bd6-d6wg6.18f2ea5a61014da5 [evenement]
+    events.events.k8s.io/client-denied-955f65bd6-d6wg6.18f2ea5aad4dfc09 [evenement]
+    events.events.k8s.io/client-denied-955f65bd6.18f2ea5a2097a341 [evenement]
+    events.events.k8s.io/client-denied.18f2ea5a20129dd0 [evenement]
+    events.events.k8s.io/frontend-65c84ff89d-47dkn.18f2ea5a1aed7b19 [evenement]
+    events.events.k8s.io/frontend-65c84ff89d-47dkn.18f2ea5a4d769407 [evenement]
+    events.events.k8s.io/frontend-65c84ff89d-47dkn.18f2ea5a4e16d86a [evenement]
+    events.events.k8s.io/frontend-65c84ff89d-47dkn.18f2ea5a58efe920 [evenement]
+    events.events.k8s.io/frontend-65c84ff89d-47dkn.18f2ea6032914554 [evenement]
+    events.events.k8s.io/frontend-65c84ff89d.18f2ea5a1ac5ae60 [evenement]
+    events.events.k8s.io/frontend-65c84ff89d.18f2ea603273ab76 [evenement]
+    events.events.k8s.io/frontend-75b4fc9984-2cpn8.18f2ea5faa80f2e9 [evenement]
+    events.events.k8s.io/frontend-75b4fc9984-2cpn8.18f2ea5fd0fed81d [evenement]
+    events.events.k8s.io/frontend-75b4fc9984-2cpn8.18f2ea5fd1a6eef4 [evenement]
+    events.events.k8s.io/frontend-75b4fc9984-2cpn8.18f2ea5ffb92d66a [evenement]
+    events.events.k8s.io/frontend-75b4fc9984.18f2ea5faa4dd7ea [evenement]
+    events.events.k8s.io/frontend.18f2ea5a1a9ab376 [evenement]
+    events.events.k8s.io/frontend.18f2ea5faa1aa36c [evenement]
+    events.events.k8s.io/frontend.18f2ea603245a4de [evenement]
+    networkpolicies.networking.k8s.io/backend-ingress-frontend-only [etiquette]
+    networkpolicies.networking.k8s.io/frontend-egress-backend-and-dns [etiquette]
+    rolebindings.rbac.authorization.k8s.io/backend-reader [etiquette]
+    roles.rbac.authorization.k8s.io/backend-reader [etiquette]
+    raisons: etiquette=29, evenement=84, systeme=2
+--- nereide-tests : 3 objets
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    serviceaccounts/default [systeme]
+    raisons: etiquette=1, systeme=2

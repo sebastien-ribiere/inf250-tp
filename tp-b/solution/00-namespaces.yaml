@@ -1,0 +1,19 @@
+# Namespaces propres au pack (fictif : societe Nereide). Ne jamais reutiliser des namespaces existants.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nereide-app
+  labels:
+    inf250.cesi/pack: tp-b-hardening
+    inf250.cesi/role: app
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nereide-tests
+  labels:
+    inf250.cesi/pack: tp-b-hardening
+    inf250.cesi/role: tests
+    # B4 (extension) : Pod Security Admission en mode restricted sur le namespace de tests
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.34

@@ -1,0 +1,22 @@
+DOCTOR_START 2026-12-20T09:51:52+01:00
+2026-12-20T09:51:52 [inf250] [INFO] === doctor: prerequisite & isolation check (instance='inf250', profile='minimal') ===
+2026-12-20T09:51:52 [inf250] [OK] PowerShell runtime: 7.7.1 (Ubuntu 24.04.5 LTS)
+2026-12-20T09:51:52 [inf250] [INFO] Host resources: 20 logical CPUs, 62.5 GB RAM | Configured profile: minimal (1 node(s), 4 vCPUs, 4096 MB)
+2026-12-20T09:51:53 [inf250] [OK] OK  git: git version 2.43.0
+2026-12-20T09:51:53 [inf250] [OK] OK  docker: Docker version 29.9.3, build 5457199
+2026-12-20T09:51:53 [inf250] [OK] OK  minikube: v1.39.0
+2026-12-20T09:51:53 [inf250] [OK] OK  kubectl: Client Version: v1.36.0
+2026-12-20T09:51:53 [inf250] [WARN] kubectl client minor version (1.36) differs from target Kubernetes v1.34.0 by 2 minor releases (Kubernetes policy recommends +/-1 minor skew).
+2026-12-20T09:51:53 [inf250] [OK] OK  helm: v3.16.4+g7877b45
+2026-12-20T09:51:53 [inf250] [OK] OK  tar: tar (GNU tar) 1.35
+2026-12-20T09:51:53 [inf250] [OK] OK  ss (listener ownership checks)
+2026-12-20T09:51:53 [inf250] [OK] Docker daemon reachable: Server=29.9.3 Cgroup=2 OS=Ubuntu 24.04.5 LTS
+2026-12-20T09:51:53 [inf250] [OK] Port 127.0.0.1:12643 (argocd) is free.
+2026-12-20T09:51:53 [inf250] [OK] Dependency lockfile 'dependencies.lock.json' validated.
+2026-12-20T09:51:53 [inf250] [OK] Dedicated kubeconfig for this instance: /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig (all kubectl/helm/minikube child processes run with KUBECONFIG set to it).
+2026-12-20T09:51:53 [inf250] [OK] doctor passed: all prerequisites and isolation checks satisfied.
+DOCTOR_EXIT 0
+DEPS_START 2026-12-20T09:51:53+01:00
+2026-12-20T09:51:54 [inf250] [INFO] === deps: resolving and verifying official upstream dependencies ===
+2026-12-20T09:51:54 [inf250] [OK] Upstream dependencies cached and SHA-256 verified under '/home/seb/src/INF250/base/private-cloud-lab/.work/cache/dependencies'.
+DEPS_EXIT 0 duree=1s

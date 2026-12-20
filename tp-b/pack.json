@@ -1,0 +1,24 @@
+{
+  "pack": "tp-b-hardening",
+  "course": "INF250 - Securite du cloud (CESI Dijon, MICSI 25-27)",
+  "scenario": "Nereide (societe de logistique fictive) - application de suivi de commandes",
+  "base": {
+    "repository": "private-cloud-lab",
+    "commit": "1a89797346a9c21337324fa838ecb510d1fa957d",
+    "status": "release candidate qualifiee Linux, non validee par le proprietaire",
+    "bundle_sha256": "4af212e64dda3bc7b12dbd83a5964acedffa2d3b959c3377e786eebd6e107d96",
+    "kubernetes": "v1.34.0",
+    "calico": "v3.31.7",
+    "profile": "minimal (4 vCPU / 4096 Mo / 20 Go)"
+  },
+  "image": {
+    "name": "docker.io/library/busybox",
+    "tag": "1.37.0 (glibc)",
+    "index_digest": "sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+    "reference": "busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+    "amd64_manifest_digest": "sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a",
+    "note": "index multi-architecture epingle (amd64/arm64...) ; version qualifiee sur amd64 seulement"
+  },
+  "namespaces": ["nereide-app", "nereide-tests"],
+  "label": "inf250.cesi/pack=tp-b-hardening"
+}

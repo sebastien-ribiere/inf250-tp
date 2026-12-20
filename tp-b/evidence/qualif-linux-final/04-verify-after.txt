@@ -1,0 +1,41 @@
+=== 04-verify-after debut 2026-12-20T08:57:24.1450039+01:00
+2026-12-20T08:57:24.400+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:57:24.575+01:00 [INFO] variante deployee : solution ; attendu : after
+2026-12-20T08:57:24.575+01:00 [INFO] --- B0 : instance, deploiement de depart, controles de base
+08:57:24 PASS B0.1  instance + kubeconfig dedie prouves (pas de contexte global) | attendu=VERIFIED observe=VERIFIED  (instance=inf250)
+08:57:24 PASS B0.2  workloads prets (frontend, backend, 2 clients) | attendu=READY observe=READY
+08:57:26 PASS B0.3  le frontend repond (depuis un client quelconque) | attendu=OK observe=OK  (1.5s)
+08:57:26 PASS B0.4  aucun Service expose (tous ClusterIP) | attendu=AUCUN-EXPOSE observe=AUCUN-EXPOSE
+08:57:26 PASS B0.5  aucun pod avec acces hote (hostPath, hostNetwork/PID, privileged, hostPort) | attendu=AUCUN observe=AUCUN
+08:57:26 PASS B0.6  images epinglees par digest (identique a pack.json) | attendu=EPINGLE observe=EPINGLE  (busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028)
+2026-12-20T08:57:26.616+01:00 [INFO] --- B1 : moindre privilege (identite = ServiceAccount backend, jeton propre)
+08:57:26 PASS B1.0  pod backend execute avec la ServiceAccount dediee | attendu=backend observe=backend
+08:57:26 PASS B1.1  lecture de la ConfigMap utile par l'API (droit requis) | attendu=ALLOW observe=ALLOW
+08:57:26 PASS B1.2  lecture d'un Secret par l'API (get) | attendu=DENY observe=DENY
+08:57:26 PASS B1.3  liste des Secrets par l'API (list) | attendu=DENY observe=DENY
+08:57:26 PASS B1.4  lecture d'une AUTRE ConfigMap (non necessaire) | attendu=DENY observe=DENY
+08:57:27 PASS B1.5  ecriture sur la ConfigMap (patch, dry-run serveur) | attendu=DENY observe=DENY
+08:57:27 PASS B1.6  depuis le pod backend (jeton monte) : ConfigMap utile | attendu=ALLOW observe=ALLOW  (TLS non verifie par busybox wget : sonde de lab)
+08:57:28 PASS B1.7  depuis le pod backend (jeton monte) : Secret (corps jete) | attendu=DENY observe=DENY
+2026-12-20T08:57:28.576+01:00 [INFO] --- B2 : segmentation reseau (sondes bornees ; un echec doit etre un TIMEOUT, pas une appli en panne)
+08:57:30 PASS B2.1  client AUTORISE -> backend :8080 | attendu=OK observe=OK  (1.4s)
+08:57:30 PASS B2.2  frontend -> backend :8080 (pod frontend reel) | attendu=OK observe=OK  (0.6s)
+08:57:32 PASS B2.3  client non autorise -> frontend -> backend (chemin applicatif complet) | attendu=OK observe=OK  (1.7s)
+08:57:40 PASS B2.4  client NON autorise -> backend :8080 | attendu=DENY-TIMEOUT observe=DENY-TIMEOUT  (4.7s ; controles: backend-pret=True client-autorise=True dns-ok=True frontend-joignable=True)
+08:57:40 PASS B2.5  borne : l'echec arrive avant 15 s (pas de blocage) | attendu=OK observe=OK  (4.7s)
+08:57:41 PASS B2.6  DNS depuis le frontend | attendu=OK observe=OK
+2026-12-20T08:57:41.005+01:00 [INFO] --- B3 : SecurityContext (frontend + backend)
+08:57:41 PASS B3.1  backend : UID effectif (id -u) | attendu=UID-NON-NUL observe=UID-NON-NUL  (uid=10001)
+08:57:41 PASS B3.2  runAsNonRoot=true et runAsUser non nul | attendu=OUI observe=OUI
+08:57:41 PASS B3.3  allowPrivilegeEscalation=false | attendu=OUI observe=OUI
+08:57:41 PASS B3.4  capabilities : drop ALL | attendu=OUI observe=OUI
+08:57:41 PASS B3.5  seccompProfile=RuntimeDefault | attendu=OUI observe=OUI
+08:57:43 PASS B3.6  workload fonctionnel (pret, sans CrashLoop, donnees servies de bout en bout) | attendu=OK observe=OK
+2026-12-20T08:57:43.411+01:00 [INFO] --- B4 (extension) : Pod Security Admission restricted, dry-run SERVEUR uniquement
+08:57:43 PASS B4.1  namespace de tests : label PSA enforce=restricted | attendu=restricted observe=restricted
+08:57:43 PASS B4.2  pod CONFORME (dry-run serveur) | attendu=ACCEPT observe=ACCEPT
+08:57:43 PASS B4.3  pod NON conforme (dry-run serveur) | attendu=REJECT observe=REJECT
+08:57:43 PASS B4.4  aucun pod de fixture reellement deploye | attendu=AUCUN observe=AUCUN
+2026-12-20T08:57:43.808+01:00 [OK] SYNTHESE (after) : MVP B0-B3 26/26 PASS ; extension B4 4/4 PASS ; echecs : aucun
+2026-12-20T08:57:43.811+01:00 [INFO] rapport JSON : /home/seb/src/INF250/tp-b-hardening/evidence/qualif-linux-final/04-verify-after.json
+=== 04-verify-after fin rc=0 duree=19.7s 2026-12-20T08:57:43.8120537+01:00

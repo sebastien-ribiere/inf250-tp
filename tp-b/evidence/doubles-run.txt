@@ -1,0 +1,372 @@
+09:33:09 === T1 matrice : install starter -> verify before -> install solution -> verify after -> reset simule
+09:33:10 PASS T1 install starter
+09:33:14 PASS T1 verify BEFORE : 26/26 (B0-B3) + 4/4 (B4)
+09:33:15 PASS T1 install solution (sur namespaces deja possedes)
+09:33:15 PASS T1 creations exclusives limitees a la 1re installation (2 namespaces + 2 marqueurs = 4 ; observe 4)
+09:33:23 PASS T1 verify AFTER : 26/26 (B0-B3) + 4/4 (B4)
+09:33:23 PASS T1 B2.4 : reponse autorisee prouvee DANS la fenetre du refus
+09:33:23 PASS T1 aucune valeur de Secret dans la sortie
+09:33:25 PASS T1 reset simule
+09:33:25 PASS T1 reset : les 2 namespaces du pack ont disparu
+09:33:25 PASS T1 reset : namespaces/objets tiers strictement preserves
+09:33:25 PASS T1 reset : 2 suppressions, toutes par API brute avec precondition (jamais "delete namespace <nom>")
+09:33:25 PASS T1 reset : les UID de precondition sont exactement ceux crees par l'installation
+09:33:25 PASS T1 tous les appels utilisent le kubeconfig canonique + contexte inf250 (hors jeton SA) ; kubeconfig global jamais utilise (0 ecart)
+09:33:26 PASS T1 reset idempotent quand les namespaces sont absents
+09:33:26 === T2 refus de ciblage : cause exacte + zero mutation
+09:33:26 PASS T2 kubeconfig-global -> cause exacte [TARGET_GLOBAL_KUBECONFIG]
+09:33:26 PASS T2 kubeconfig-global -> AUCUNE mutation (appels mutants : 0)
+09:33:26 PASS T2 kubeconfig-global -> namespaces et objets tiers preserves
+09:33:26 PASS T2 noncanonique -> cause exacte [TARGET_KUBECONFIG_NONCANONICAL]
+09:33:26 PASS T2 noncanonique -> AUCUNE mutation (appels mutants : 0)
+09:33:26 PASS T2 noncanonique -> namespaces et objets tiers preserves
+09:33:27 PASS T2 noncanonique-chemin-relatif-detourne -> cause exacte [TARGET_KUBECONFIG_NONCANONICAL]
+09:33:27 PASS T2 noncanonique-chemin-relatif-detourne -> AUCUNE mutation (appels mutants : 0)
+09:33:27 PASS T2 noncanonique-chemin-relatif-detourne -> namespaces et objets tiers preserves
+09:33:27 PASS T2 lien-symbolique -> cause exacte [TARGET_KUBECONFIG_SYMLINK]
+09:33:27 PASS T2 lien-symbolique -> AUCUNE mutation (appels mutants : 0)
+09:33:27 PASS T2 lien-symbolique -> namespaces et objets tiers preserves
+09:33:27 PASS T2 non-prive -> cause exacte [TARGET_KUBECONFIG_NOT_PRIVATE]
+09:33:27 PASS T2 non-prive -> AUCUNE mutation (appels mutants : 0)
+09:33:27 PASS T2 non-prive -> namespaces et objets tiers preserves
+09:33:27 PASS T2 kubeconfig-absent -> cause exacte [TARGET_KUBECONFIG_MISSING]
+09:33:27 PASS T2 kubeconfig-absent -> AUCUNE mutation (appels mutants : 0)
+09:33:27 PASS T2 kubeconfig-absent -> namespaces et objets tiers preserves
+09:33:28 PASS T2 instance-json-absent -> cause exacte [TARGET_INSTANCE_RECORD_MISSING]
+09:33:28 PASS T2 instance-json-absent -> AUCUNE mutation (appels mutants : 0)
+09:33:28 PASS T2 instance-json-absent -> namespaces et objets tiers preserves
+09:33:28 PASS T2 instance-pas-owned -> cause exacte [TARGET_INSTANCE_RECORD_INVALID]
+09:33:28 PASS T2 instance-pas-owned -> AUCUNE mutation (appels mutants : 0)
+09:33:28 PASS T2 instance-pas-owned -> namespaces et objets tiers preserves
+09:33:28 PASS T2 instance-json-autre-nom -> cause exacte [TARGET_INSTANCE_RECORD_INVALID]
+09:33:28 PASS T2 instance-json-autre-nom -> AUCUNE mutation (appels mutants : 0)
+09:33:28 PASS T2 instance-json-autre-nom -> namespaces et objets tiers preserves
+09:33:29 PASS T2 socle-invalide -> cause exacte [TARGET_SOCLE_INVALID]
+09:33:29 PASS T2 socle-invalide -> AUCUNE mutation (appels mutants : 0)
+09:33:29 PASS T2 socle-invalide -> namespaces et objets tiers preserves
+09:33:29 PASS T2 instance-protegee -> cause exacte [TARGET_INSTANCE_PROTECTED]
+09:33:29 PASS T2 instance-protegee -> AUCUNE mutation (appels mutants : 0)
+09:33:29 PASS T2 instance-protegee -> namespaces et objets tiers preserves
+09:33:29 PASS T2 instance-protegee-pcl-recette-linux -> cause exacte [TARGET_INSTANCE_PROTECTED]
+09:33:29 PASS T2 instance-protegee-pcl-recette-linux -> AUCUNE mutation (appels mutants : 0)
+09:33:29 PASS T2 instance-protegee-pcl-recette-linux -> namespaces et objets tiers preserves
+09:33:29 PASS T2 instance-autre -> cause exacte [TARGET_INSTANCE_NOT_ALLOWED]
+09:33:29 PASS T2 instance-autre -> AUCUNE mutation (appels mutants : 0)
+09:33:29 PASS T2 instance-autre -> namespaces et objets tiers preserves
+09:33:30 PASS T2 confirmation-divergente -> cause exacte [CONFIRM_MISMATCH]
+09:33:30 PASS T2 confirmation-divergente -> AUCUNE mutation (appels mutants : 0)
+09:33:30 PASS T2 confirmation-divergente -> namespaces et objets tiers preserves
+09:33:30 PASS T2 deux-contextes -> cause exacte [TARGET_KUBECONFIG_AMBIGUOUS]
+09:33:30 PASS T2 deux-contextes -> AUCUNE mutation (appels mutants : 0)
+09:33:30 PASS T2 deux-contextes -> namespaces et objets tiers preserves
+09:33:31 PASS T2 contexte-courant-autre -> cause exacte [TARGET_CONTEXT_MISMATCH]
+09:33:31 PASS T2 contexte-courant-autre -> AUCUNE mutation (appels mutants : 0)
+09:33:31 PASS T2 contexte-courant-autre -> namespaces et objets tiers preserves
+09:33:31 PASS T2 api-injoignable -> cause exacte [TARGET_API_UNREACHABLE]
+09:33:31 PASS T2 api-injoignable -> AUCUNE mutation (appels mutants : 0)
+09:33:31 PASS T2 api-injoignable -> namespaces et objets tiers preserves
+09:33:31 PASS T2 noeud-different -> cause exacte [TARGET_NODE_MISMATCH]
+09:33:31 PASS T2 noeud-different -> AUCUNE mutation (appels mutants : 0)
+09:33:31 PASS T2 noeud-different -> namespaces et objets tiers preserves
+09:33:32 PASS T2 marqueur-socle-absent -> cause exacte [TARGET_MARKER_MISSING]
+09:33:32 PASS T2 marqueur-socle-absent -> AUCUNE mutation (appels mutants : 0)
+09:33:32 PASS T2 marqueur-socle-absent -> namespaces et objets tiers preserves
+09:33:32 PASS T2 marqueur-autre-uid-instance -> cause exacte [TARGET_MARKER_MISMATCH]
+09:33:32 PASS T2 marqueur-autre-uid-instance -> AUCUNE mutation (appels mutants : 0)
+09:33:32 PASS T2 marqueur-autre-uid-instance -> namespaces et objets tiers preserves
+09:33:33 PASS T2 cluster-recree-uid-kube-system -> cause exacte [TARGET_CLUSTER_UID_MISMATCH]
+09:33:33 PASS T2 cluster-recree-uid-kube-system -> AUCUNE mutation (appels mutants : 0)
+09:33:33 PASS T2 cluster-recree-uid-kube-system -> namespaces et objets tiers preserves
+09:33:34 PASS T2 install-aussi-refuse -> cause exacte [TARGET_CLUSTER_UID_MISMATCH]
+09:33:34 PASS T2 install-aussi-refuse -> AUCUNE mutation (appels mutants : 0)
+09:33:34 PASS T2 install-aussi-refuse -> namespaces et objets tiers preserves
+09:33:34 === T3 namespaces : refus AVANT mutation, cause exacte, tiers et namespaces du pack preserves
+09:33:34 PASS T3 install/tests-etranger-install -> cause exacte [NS_FOREIGN]
+09:33:34 PASS T3 install/tests-etranger-install -> AUCUNE mutation (appels mutants : 0)
+09:33:34 PASS T3 install/tests-etranger-install -> namespaces et objets tiers preserves
+09:33:34 PASS T3 install/tests-etranger-install -> namespaces du pack inchanges (UID, marques, objets)
+09:33:35 PASS T3 reset/tests-etranger-reset -> cause exacte [NS_FOREIGN]
+09:33:35 PASS T3 reset/tests-etranger-reset -> AUCUNE mutation (appels mutants : 0)
+09:33:35 PASS T3 reset/tests-etranger-reset -> namespaces et objets tiers preserves
+09:33:35 PASS T3 reset/tests-etranger-reset -> namespaces du pack inchanges (UID, marques, objets)
+09:33:36 PASS T3 reset/app-possede-tests-etranger -> cause exacte [NS_FOREIGN]
+09:33:36 PASS T3 reset/app-possede-tests-etranger -> AUCUNE mutation (appels mutants : 0)
+09:33:36 PASS T3 reset/app-possede-tests-etranger -> namespaces et objets tiers preserves
+09:33:36 PASS T3 reset/app-possede-tests-etranger -> namespaces du pack inchanges (UID, marques, objets)
+09:33:38 PASS T3 install/app-possede-tests-etranger-install -> cause exacte [NS_FOREIGN]
+09:33:38 PASS T3 install/app-possede-tests-etranger-install -> AUCUNE mutation (appels mutants : 0)
+09:33:38 PASS T3 install/app-possede-tests-etranger-install -> namespaces et objets tiers preserves
+09:33:38 PASS T3 install/app-possede-tests-etranger-install -> namespaces du pack inchanges (UID, marques, objets)
+09:33:40 PASS T3 reset/marqueur-absent -> cause exacte [NS_MARKER_MISSING]
+09:33:40 PASS T3 reset/marqueur-absent -> AUCUNE mutation (appels mutants : 0)
+09:33:40 PASS T3 reset/marqueur-absent -> namespaces et objets tiers preserves
+09:33:40 PASS T3 reset/marqueur-absent -> namespaces du pack inchanges (UID, marques, objets)
+09:33:42 PASS T3 reset/namespace-recree-meme-annotations -> cause exacte [NS_MARKER_UID_MISMATCH]
+09:33:42 PASS T3 reset/namespace-recree-meme-annotations -> AUCUNE mutation (appels mutants : 0)
+09:33:42 PASS T3 reset/namespace-recree-meme-annotations -> namespaces et objets tiers preserves
+09:33:42 PASS T3 reset/namespace-recree-meme-annotations -> namespaces du pack inchanges (UID, marques, objets)
+09:33:44 PASS T3 install/namespace-recree-install -> cause exacte [NS_MARKER_UID_MISMATCH]
+09:33:44 PASS T3 install/namespace-recree-install -> AUCUNE mutation (appels mutants : 0)
+09:33:44 PASS T3 install/namespace-recree-install -> namespaces et objets tiers preserves
+09:33:44 PASS T3 install/namespace-recree-install -> namespaces du pack inchanges (UID, marques, objets)
+09:33:46 PASS T3 reset/annotation-autre-cluster -> cause exacte [NS_ANNOTATION_MISMATCH]
+09:33:46 PASS T3 reset/annotation-autre-cluster -> AUCUNE mutation (appels mutants : 0)
+09:33:46 PASS T3 reset/annotation-autre-cluster -> namespaces et objets tiers preserves
+09:33:46 PASS T3 reset/annotation-autre-cluster -> namespaces du pack inchanges (UID, marques, objets)
+09:33:48 PASS T3 reset/marqueur-autre-installation -> cause exacte [NS_MARKER_MISMATCH]
+09:33:48 PASS T3 reset/marqueur-autre-installation -> AUCUNE mutation (appels mutants : 0)
+09:33:48 PASS T3 reset/marqueur-autre-installation -> namespaces et objets tiers preserves
+09:33:48 PASS T3 reset/marqueur-autre-installation -> namespaces du pack inchanges (UID, marques, objets)
+09:33:49 PASS T3 reset/install-id-divergents -> cause exacte [NS_INSTALL_ID_MISMATCH]
+09:33:49 PASS T3 reset/install-id-divergents -> AUCUNE mutation (appels mutants : 0)
+09:33:49 PASS T3 reset/install-id-divergents -> namespaces et objets tiers preserves
+09:33:49 PASS T3 reset/install-id-divergents -> namespaces du pack inchanges (UID, marques, objets)
+09:33:51 PASS T3 reset/en-cours-de-suppression -> cause exacte [NS_TERMINATING]
+09:33:51 PASS T3 reset/en-cours-de-suppression -> AUCUNE mutation (appels mutants : 0)
+09:33:51 PASS T3 reset/en-cours-de-suppression -> namespaces et objets tiers preserves
+09:33:51 PASS T3 reset/en-cours-de-suppression -> namespaces du pack inchanges (UID, marques, objets)
+09:33:53 PASS T3 reset/un-seul-namespace-reset -> cause exacte [NS_PARTIAL]
+09:33:53 PASS T3 reset/un-seul-namespace-reset -> AUCUNE mutation (appels mutants : 0)
+09:33:53 PASS T3 reset/un-seul-namespace-reset -> namespaces et objets tiers preserves
+09:33:53 PASS T3 reset/un-seul-namespace-reset -> namespaces du pack inchanges (UID, marques, objets)
+09:33:55 PASS T3 install/un-seul-namespace-install -> cause exacte [NS_PARTIAL]
+09:33:55 PASS T3 install/un-seul-namespace-install -> AUCUNE mutation (appels mutants : 0)
+09:33:55 PASS T3 install/un-seul-namespace-install -> namespaces et objets tiers preserves
+09:33:55 PASS T3 install/un-seul-namespace-install -> namespaces du pack inchanges (UID, marques, objets)
+09:33:57 PASS T3 reset/lecture-namespace-en-echec -> cause exacte [NS_READ_FAILED]
+09:33:57 PASS T3 reset/lecture-namespace-en-echec -> AUCUNE mutation (appels mutants : 0)
+09:33:57 PASS T3 reset/lecture-namespace-en-echec -> namespaces et objets tiers preserves
+09:33:57 PASS T3 reset/lecture-namespace-en-echec -> namespaces du pack inchanges (UID, marques, objets)
+09:33:58 PASS T3 reset/lecture-marqueur-en-echec -> cause exacte [NS_READ_FAILED]
+09:33:58 PASS T3 reset/lecture-marqueur-en-echec -> AUCUNE mutation (appels mutants : 0)
+09:33:58 PASS T3 reset/lecture-marqueur-en-echec -> namespaces et objets tiers preserves
+09:33:58 PASS T3 reset/lecture-marqueur-en-echec -> namespaces du pack inchanges (UID, marques, objets)
+09:34:00 PASS T3 reset/inventaire-decouverte-en-echec -> cause exacte [INVENTORY_FAILED]
+09:34:00 PASS T3 reset/inventaire-decouverte-en-echec -> AUCUNE mutation (appels mutants : 0)
+09:34:00 PASS T3 reset/inventaire-decouverte-en-echec -> namespaces et objets tiers preserves
+09:34:00 PASS T3 reset/inventaire-decouverte-en-echec -> namespaces du pack inchanges (UID, marques, objets)
+09:34:02 PASS T3 reset/inventaire-lecture-type-en-echec -> cause exacte [INVENTORY_FAILED]
+09:34:02 PASS T3 reset/inventaire-lecture-type-en-echec -> AUCUNE mutation (appels mutants : 0)
+09:34:02 PASS T3 reset/inventaire-lecture-type-en-echec -> namespaces et objets tiers preserves
+09:34:02 PASS T3 reset/inventaire-lecture-type-en-echec -> namespaces du pack inchanges (UID, marques, objets)
+09:34:05 PASS T3 reset/objet-inconnu-pvc -> cause exacte [INVENTORY_UNKNOWN_OBJECT]
+09:34:05 PASS T3 reset/objet-inconnu-pvc -> AUCUNE mutation (appels mutants : 0)
+09:34:05 PASS T3 reset/objet-inconnu-pvc -> namespaces et objets tiers preserves
+09:34:05 PASS T3 reset/objet-inconnu-pvc -> namespaces du pack inchanges (UID, marques, objets)
+09:34:07 PASS T3 reset/objet-autre-pack -> cause exacte [INVENTORY_FOREIGN_LABEL]
+09:34:07 PASS T3 reset/objet-autre-pack -> AUCUNE mutation (appels mutants : 0)
+09:34:07 PASS T3 reset/objet-autre-pack -> namespaces et objets tiers preserves
+09:34:07 PASS T3 reset/objet-autre-pack -> namespaces du pack inchanges (UID, marques, objets)
+09:34:09 PASS T3 reset/objet-gere-par-autre-outil -> cause exacte [INVENTORY_FOREIGN_MANAGER]
+09:34:09 PASS T3 reset/objet-gere-par-autre-outil -> AUCUNE mutation (appels mutants : 0)
+09:34:09 PASS T3 reset/objet-gere-par-autre-outil -> namespaces et objets tiers preserves
+09:34:09 PASS T3 reset/objet-gere-par-autre-outil -> namespaces du pack inchanges (UID, marques, objets)
+09:34:09 === T3b course UID : suppression protegee par precondition serveur
+09:34:13 PASS T3b course sur nereide-app -> cause exacte [DELETE_PRECONDITION_FAILED]
+09:34:13 PASS T3b le namespace recree par le tiers (nouvel UID) est PRESERVE
+09:34:13 PASS T3b aucune suppression effectuee (le 2e namespace est preserve car le 1er a echoue)
+09:34:13 PASS T3b tiers preserves
+09:34:16 PASS T3b course sur nereide-tests -> cause exacte [DELETE_PRECONDITION_FAILED]
+09:34:16 PASS T3b nereide-tests (recree par un tiers) PRESERVE ; seul nereide-app, prouve et inventorie, a ete supprime par son UID
+09:34:19 PASS T3 suppression en echec cote serveur -> cause exacte [DELETE_FAILED]
+09:34:19 PASS T3 une seule tentative (precondition UID), rien supprime, namespaces du pack et tiers inchanges
+09:34:25 PASS T3b namespace bloque en Terminating -> cause exacte [DELETE_TIMEOUT] (pas de faux succes)
+09:34:25 === T4 install : creation exclusive et retour arriere limite a ce que CE lancement a cree (par UID)
+09:34:26 PASS T4 echec de pose du marqueur -> cause exacte [NS_MARKER_CREATE_FAILED]
+09:34:26 PASS T4 retour arriere : les 2 namespaces crees par ce lancement supprimes par UID (2 preconditions)
+09:34:26 PASS T4 tiers preserves
+09:34:28 PASS T4 echec apply -> [APPLY_FAILED] + retour arriere par UID de ce qui a ete cree
+09:34:28 PASS T4 tiers preserves
+09:34:30 PASS T4 reinstallation en echec -> aucun namespace supprime (rien cree par ce lancement)
+09:34:30 === T5 B2.4 : reponse autorisee exigee pendant la fenetre du refus
+09:34:37 PASS T5 cas nominal : B2.4 = DENY-TIMEOUT avec reponses autorisees dans la fenetre
+09:34:42 PASS T5 le client autorise echoue PENDANT la fenetre (alors qu'il repondait avant) -> B2.4 INVALIDE:fenetre-autorise-ko
+09:34:42 PASS T5 (controle) la sonde autorisee AVANT la fenetre passait : l'ancien test aurait conclu a tort
+09:34:51 PASS T5 fenetre trop courte, aucune reponse autorisee complete dedans -> INVALIDE:fenetre-sans-reponse-autorisee
+09:34:57 PASS T5 backend non pret -> INVALIDE:controles
+09:34:57 === T7.1 flux JSON : le double reproduit le format reel (un objet par ressource) ; types et noms prouves avant mutation
+09:34:57 PASS T7.1 le double imprime 2 objets JSON concatenes sans List (ConvertFrom-Json les refuse, comme avec le vrai kubectl)
+09:34:57 PASS T7.1 ConvertFrom-JsonStream : 2 objets, types Namespace, noms nereide-app + nereide-tests
+09:34:57 PASS T7.1 flux invalide (texte parasite, tronque, accolade orpheline, chaine hors objet) -> erreur
+09:34:57 PASS T7.1 accolades et guillemets echappes DANS une chaine ne coupent pas le flux
+09:34:58 PASS T7.1 install/objet-etranger -> cause exacte [MANIFEST_INVALID]
+09:34:58 PASS T7.1 install/objet-etranger -> message precis (exactement 2 objets)
+09:34:58 PASS T7.1 install/objet-etranger -> AUCUNE mutation (appels mutants : 0)
+09:34:58 PASS T7.1 install/objet-etranger -> namespaces et objets tiers preserves
+09:34:58 PASS T7.1 install/objet-etranger -> namespaces du pack inchanges (UID, marques, objets)
+09:34:59 PASS T7.1 install/nom-inattendu -> cause exacte [MANIFEST_INVALID]
+09:34:59 PASS T7.1 install/nom-inattendu -> message precis (noms de namespaces doivent etre exactement)
+09:34:59 PASS T7.1 install/nom-inattendu -> AUCUNE mutation (appels mutants : 0)
+09:34:59 PASS T7.1 install/nom-inattendu -> namespaces et objets tiers preserves
+09:34:59 PASS T7.1 install/nom-inattendu -> namespaces du pack inchanges (UID, marques, objets)
+09:34:59 PASS T7.1 install/sortie-tronquee -> cause exacte [MANIFEST_INVALID]
+09:34:59 PASS T7.1 install/sortie-tronquee -> message precis (sortie kubectl illisible)
+09:34:59 PASS T7.1 install/sortie-tronquee -> AUCUNE mutation (appels mutants : 0)
+09:34:59 PASS T7.1 install/sortie-tronquee -> namespaces et objets tiers preserves
+09:34:59 PASS T7.1 install/sortie-tronquee -> namespaces du pack inchanges (UID, marques, objets)
+09:35:00 PASS T7.1 install/enveloppe-list -> cause exacte [MANIFEST_INVALID]
+09:35:00 PASS T7.1 install/enveloppe-list -> message precis (exactement 2 objets|attendu Namespace/v1)
+09:35:00 PASS T7.1 install/enveloppe-list -> AUCUNE mutation (appels mutants : 0)
+09:35:00 PASS T7.1 install/enveloppe-list -> namespaces et objets tiers preserves
+09:35:00 PASS T7.1 install/enveloppe-list -> namespaces du pack inchanges (UID, marques, objets)
+09:35:00 === T7.2 attribution POSITIVE : tout objet (connu ou inconnu) non attribue => refus sans mutation
+09:35:03 PASS T3 reset/tiers-sans-label-configmaps-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:03 PASS T3 reset/tiers-sans-label-configmaps-nereide-tests -> message precis (configmaps/tiers-configmaps)
+09:35:03 PASS T3 reset/tiers-sans-label-configmaps-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:03 PASS T3 reset/tiers-sans-label-configmaps-nereide-tests -> namespaces et objets tiers preserves
+09:35:03 PASS T3 reset/tiers-sans-label-configmaps-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:06 PASS T3 reset/tiers-sans-label-secrets-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:06 PASS T3 reset/tiers-sans-label-secrets-nereide-tests -> message precis (secrets/tiers-secrets)
+09:35:06 PASS T3 reset/tiers-sans-label-secrets-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:06 PASS T3 reset/tiers-sans-label-secrets-nereide-tests -> namespaces et objets tiers preserves
+09:35:06 PASS T3 reset/tiers-sans-label-secrets-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:09 PASS T3 reset/tiers-sans-label-secrets-nereide-app -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:09 PASS T3 reset/tiers-sans-label-secrets-nereide-app -> message precis (secrets/tiers-secrets)
+09:35:09 PASS T3 reset/tiers-sans-label-secrets-nereide-app -> AUCUNE mutation (appels mutants : 0)
+09:35:09 PASS T3 reset/tiers-sans-label-secrets-nereide-app -> namespaces et objets tiers preserves
+09:35:09 PASS T3 reset/tiers-sans-label-secrets-nereide-app -> namespaces du pack inchanges (UID, marques, objets)
+09:35:12 PASS T3 reset/tiers-sans-label-serviceaccounts-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:12 PASS T3 reset/tiers-sans-label-serviceaccounts-nereide-tests -> message precis (serviceaccounts/tiers-serviceaccounts)
+09:35:12 PASS T3 reset/tiers-sans-label-serviceaccounts-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:12 PASS T3 reset/tiers-sans-label-serviceaccounts-nereide-tests -> namespaces et objets tiers preserves
+09:35:12 PASS T3 reset/tiers-sans-label-serviceaccounts-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:15 PASS T3 reset/tiers-sans-label-services-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:15 PASS T3 reset/tiers-sans-label-services-nereide-tests -> message precis (services/tiers-services)
+09:35:15 PASS T3 reset/tiers-sans-label-services-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:15 PASS T3 reset/tiers-sans-label-services-nereide-tests -> namespaces et objets tiers preserves
+09:35:15 PASS T3 reset/tiers-sans-label-services-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:17 PASS T3 reset/tiers-sans-label-services-nereide-app -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:17 PASS T3 reset/tiers-sans-label-services-nereide-app -> message precis (services/tiers-services)
+09:35:17 PASS T3 reset/tiers-sans-label-services-nereide-app -> AUCUNE mutation (appels mutants : 0)
+09:35:17 PASS T3 reset/tiers-sans-label-services-nereide-app -> namespaces et objets tiers preserves
+09:35:17 PASS T3 reset/tiers-sans-label-services-nereide-app -> namespaces du pack inchanges (UID, marques, objets)
+09:35:20 PASS T3 reset/tiers-sans-label-endpoints-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:20 PASS T3 reset/tiers-sans-label-endpoints-nereide-tests -> message precis (endpoints/tiers-endpoints)
+09:35:20 PASS T3 reset/tiers-sans-label-endpoints-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:20 PASS T3 reset/tiers-sans-label-endpoints-nereide-tests -> namespaces et objets tiers preserves
+09:35:20 PASS T3 reset/tiers-sans-label-endpoints-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:24 PASS T3 reset/tiers-sans-label-pods-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:24 PASS T3 reset/tiers-sans-label-pods-nereide-tests -> message precis (pods/tiers-pods)
+09:35:24 PASS T3 reset/tiers-sans-label-pods-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:24 PASS T3 reset/tiers-sans-label-pods-nereide-tests -> namespaces et objets tiers preserves
+09:35:24 PASS T3 reset/tiers-sans-label-pods-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:26 PASS T3 reset/tiers-sans-label-pods-nereide-app -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:26 PASS T3 reset/tiers-sans-label-pods-nereide-app -> message precis (pods/tiers-pods)
+09:35:26 PASS T3 reset/tiers-sans-label-pods-nereide-app -> AUCUNE mutation (appels mutants : 0)
+09:35:26 PASS T3 reset/tiers-sans-label-pods-nereide-app -> namespaces et objets tiers preserves
+09:35:26 PASS T3 reset/tiers-sans-label-pods-nereide-app -> namespaces du pack inchanges (UID, marques, objets)
+09:35:29 PASS T3 reset/tiers-sans-label-events-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:29 PASS T3 reset/tiers-sans-label-events-nereide-tests -> message precis (events/tiers-events)
+09:35:29 PASS T3 reset/tiers-sans-label-events-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:29 PASS T3 reset/tiers-sans-label-events-nereide-tests -> namespaces et objets tiers preserves
+09:35:29 PASS T3 reset/tiers-sans-label-events-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:32 PASS T3 reset/tiers-sans-label-replicasets.apps-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:32 PASS T3 reset/tiers-sans-label-replicasets.apps-nereide-tests -> message precis (replicasets\.apps/tiers-replicasets)
+09:35:32 PASS T3 reset/tiers-sans-label-replicasets.apps-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:32 PASS T3 reset/tiers-sans-label-replicasets.apps-nereide-tests -> namespaces et objets tiers preserves
+09:35:32 PASS T3 reset/tiers-sans-label-replicasets.apps-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:35 PASS T3 reset/tiers-sans-label-deployments.apps-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:35 PASS T3 reset/tiers-sans-label-deployments.apps-nereide-tests -> message precis (deployments\.apps/tiers-deployments)
+09:35:35 PASS T3 reset/tiers-sans-label-deployments.apps-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:35 PASS T3 reset/tiers-sans-label-deployments.apps-nereide-tests -> namespaces et objets tiers preserves
+09:35:35 PASS T3 reset/tiers-sans-label-deployments.apps-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:38 PASS T3 reset/tiers-sans-label-roles.rbac.authorization.k8s.io-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:38 PASS T3 reset/tiers-sans-label-roles.rbac.authorization.k8s.io-nereide-tests -> message precis (roles\.rbac\.authorization\.k8s\.io/tiers-roles)
+09:35:38 PASS T3 reset/tiers-sans-label-roles.rbac.authorization.k8s.io-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:38 PASS T3 reset/tiers-sans-label-roles.rbac.authorization.k8s.io-nereide-tests -> namespaces et objets tiers preserves
+09:35:38 PASS T3 reset/tiers-sans-label-roles.rbac.authorization.k8s.io-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:41 PASS T3 reset/tiers-sans-label-rolebindings.rbac.authorization.k8s.io-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:41 PASS T3 reset/tiers-sans-label-rolebindings.rbac.authorization.k8s.io-nereide-tests -> message precis (rolebindings\.rbac\.authorization\.k8s\.io/tiers-rolebindings)
+09:35:41 PASS T3 reset/tiers-sans-label-rolebindings.rbac.authorization.k8s.io-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:41 PASS T3 reset/tiers-sans-label-rolebindings.rbac.authorization.k8s.io-nereide-tests -> namespaces et objets tiers preserves
+09:35:41 PASS T3 reset/tiers-sans-label-rolebindings.rbac.authorization.k8s.io-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:45 PASS T3 reset/tiers-sans-label-networkpolicies.networking.k8s.io-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:45 PASS T3 reset/tiers-sans-label-networkpolicies.networking.k8s.io-nereide-tests -> message precis (networkpolicies\.networking\.k8s\.io/tiers-networkpolicies)
+09:35:45 PASS T3 reset/tiers-sans-label-networkpolicies.networking.k8s.io-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:45 PASS T3 reset/tiers-sans-label-networkpolicies.networking.k8s.io-nereide-tests -> namespaces et objets tiers preserves
+09:35:45 PASS T3 reset/tiers-sans-label-networkpolicies.networking.k8s.io-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:48 PASS T3 reset/tiers-sans-label-endpointslices.discovery.k8s.io-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:48 PASS T3 reset/tiers-sans-label-endpointslices.discovery.k8s.io-nereide-tests -> message precis (endpointslices\.discovery\.k8s\.io/tiers-endpointslices)
+09:35:48 PASS T3 reset/tiers-sans-label-endpointslices.discovery.k8s.io-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:48 PASS T3 reset/tiers-sans-label-endpointslices.discovery.k8s.io-nereide-tests -> namespaces et objets tiers preserves
+09:35:48 PASS T3 reset/tiers-sans-label-endpointslices.discovery.k8s.io-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:51 PASS T3 reset/tiers-sans-label-events.events.k8s.io-nereide-tests -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:35:51 PASS T3 reset/tiers-sans-label-events.events.k8s.io-nereide-tests -> message precis (events\.events\.k8s\.io/tiers-events)
+09:35:51 PASS T3 reset/tiers-sans-label-events.events.k8s.io-nereide-tests -> AUCUNE mutation (appels mutants : 0)
+09:35:51 PASS T3 reset/tiers-sans-label-events.events.k8s.io-nereide-tests -> namespaces et objets tiers preserves
+09:35:51 PASS T3 reset/tiers-sans-label-events.events.k8s.io-nereide-tests -> namespaces du pack inchanges (UID, marques, objets)
+09:35:53 PASS T3 reset/type-inconnu-persistentvolumeclaims -> cause exacte [INVENTORY_UNKNOWN_OBJECT]
+09:35:53 PASS T3 reset/type-inconnu-persistentvolumeclaims -> message precis (persistentvolumeclaims/inconnu-tiers)
+09:35:53 PASS T3 reset/type-inconnu-persistentvolumeclaims -> AUCUNE mutation (appels mutants : 0)
+09:35:53 PASS T3 reset/type-inconnu-persistentvolumeclaims -> namespaces et objets tiers preserves
+09:35:53 PASS T3 reset/type-inconnu-persistentvolumeclaims -> namespaces du pack inchanges (UID, marques, objets)
+09:35:56 PASS T3 reset/type-inconnu-resourcequotas -> cause exacte [INVENTORY_UNKNOWN_OBJECT]
+09:35:56 PASS T3 reset/type-inconnu-resourcequotas -> message precis (resourcequotas/inconnu-tiers)
+09:35:56 PASS T3 reset/type-inconnu-resourcequotas -> AUCUNE mutation (appels mutants : 0)
+09:35:56 PASS T3 reset/type-inconnu-resourcequotas -> namespaces et objets tiers preserves
+09:35:56 PASS T3 reset/type-inconnu-resourcequotas -> namespaces du pack inchanges (UID, marques, objets)
+09:35:59 PASS T3 reset/type-inconnu-limitranges -> cause exacte [INVENTORY_UNKNOWN_OBJECT]
+09:35:59 PASS T3 reset/type-inconnu-limitranges -> message precis (limitranges/inconnu-tiers)
+09:35:59 PASS T3 reset/type-inconnu-limitranges -> AUCUNE mutation (appels mutants : 0)
+09:35:59 PASS T3 reset/type-inconnu-limitranges -> namespaces et objets tiers preserves
+09:35:59 PASS T3 reset/type-inconnu-limitranges -> namespaces du pack inchanges (UID, marques, objets)
+09:36:02 PASS T3 reset/type-inconnu-statefulsets.apps -> cause exacte [INVENTORY_UNKNOWN_OBJECT]
+09:36:02 PASS T3 reset/type-inconnu-statefulsets.apps -> message precis (statefulsets\.apps/inconnu-tiers)
+09:36:02 PASS T3 reset/type-inconnu-statefulsets.apps -> AUCUNE mutation (appels mutants : 0)
+09:36:02 PASS T3 reset/type-inconnu-statefulsets.apps -> namespaces et objets tiers preserves
+09:36:02 PASS T3 reset/type-inconnu-statefulsets.apps -> namespaces du pack inchanges (UID, marques, objets)
+09:36:05 PASS T3 reset/type-inconnu-ingresses.networking.k8s.io -> cause exacte [INVENTORY_UNKNOWN_OBJECT]
+09:36:05 PASS T3 reset/type-inconnu-ingresses.networking.k8s.io -> message precis (ingresses\.networking\.k8s\.io/inconnu-tiers)
+09:36:05 PASS T3 reset/type-inconnu-ingresses.networking.k8s.io -> AUCUNE mutation (appels mutants : 0)
+09:36:05 PASS T3 reset/type-inconnu-ingresses.networking.k8s.io -> namespaces et objets tiers preserves
+09:36:05 PASS T3 reset/type-inconnu-ingresses.networking.k8s.io -> namespaces du pack inchanges (UID, marques, objets)
+09:36:08 PASS T3 reset/secret-nomme-comme-objet-systeme -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:36:08 PASS T3 reset/secret-nomme-comme-objet-systeme -> message precis (secrets/kube-root-ca.crt)
+09:36:08 PASS T3 reset/secret-nomme-comme-objet-systeme -> AUCUNE mutation (appels mutants : 0)
+09:36:08 PASS T3 reset/secret-nomme-comme-objet-systeme -> namespaces et objets tiers preserves
+09:36:08 PASS T3 reset/secret-nomme-comme-objet-systeme -> namespaces du pack inchanges (UID, marques, objets)
+09:36:12 PASS T3 reset/pod-fils-dun-replicaset-tiers -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:36:12 PASS T3 reset/pod-fils-dun-replicaset-tiers -> message precis (pods/pod-du-rs-tiers)
+09:36:12 PASS T3 reset/pod-fils-dun-replicaset-tiers -> AUCUNE mutation (appels mutants : 0)
+09:36:12 PASS T3 reset/pod-fils-dun-replicaset-tiers -> namespaces et objets tiers preserves
+09:36:12 PASS T3 reset/pod-fils-dun-replicaset-tiers -> namespaces du pack inchanges (UID, marques, objets)
+09:36:15 PASS T3 reset/pod-proprietaire-introuvable -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:36:15 PASS T3 reset/pod-proprietaire-introuvable -> message precis (pods/pod-orphelin)
+09:36:15 PASS T3 reset/pod-proprietaire-introuvable -> AUCUNE mutation (appels mutants : 0)
+09:36:15 PASS T3 reset/pod-proprietaire-introuvable -> namespaces et objets tiers preserves
+09:36:15 PASS T3 reset/pod-proprietaire-introuvable -> namespaces du pack inchanges (UID, marques, objets)
+09:36:18 PASS T3 reset/evenement-sans-objet-concerne -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:36:18 PASS T3 reset/evenement-sans-objet-concerne -> message precis (events/evt-anonyme)
+09:36:18 PASS T3 reset/evenement-sans-objet-concerne -> AUCUNE mutation (appels mutants : 0)
+09:36:18 PASS T3 reset/evenement-sans-objet-concerne -> namespaces et objets tiers preserves
+09:36:18 PASS T3 reset/evenement-sans-objet-concerne -> namespaces du pack inchanges (UID, marques, objets)
+09:36:21 PASS T3 reset/evenement-dun-autre-namespace -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:36:21 PASS T3 reset/evenement-dun-autre-namespace -> message precis (events/evt-ailleurs)
+09:36:21 PASS T3 reset/evenement-dun-autre-namespace -> AUCUNE mutation (appels mutants : 0)
+09:36:21 PASS T3 reset/evenement-dun-autre-namespace -> namespaces et objets tiers preserves
+09:36:21 PASS T3 reset/evenement-dun-autre-namespace -> namespaces du pack inchanges (UID, marques, objets)
+09:36:24 PASS T3 reset/evenement-dun-objet-tiers-vivant -> cause exacte [INVENTORY_UNATTRIBUTED]
+09:36:24 PASS T3 reset/evenement-dun-objet-tiers-vivant -> message precis (events/evt-svc)
+09:36:24 PASS T3 reset/evenement-dun-objet-tiers-vivant -> AUCUNE mutation (appels mutants : 0)
+09:36:24 PASS T3 reset/evenement-dun-objet-tiers-vivant -> namespaces et objets tiers preserves
+09:36:24 PASS T3 reset/evenement-dun-objet-tiers-vivant -> namespaces du pack inchanges (UID, marques, objets)
+09:36:27 PASS T7.2 positifs : etiquette, filiation UID (Deployment->ReplicaSet->Pod), objet systeme, evenements -> attribues et journalises avec leur raison ; reset accepte
+09:36:27 PASS T7.2 positifs : namespaces du pack supprimes, tiers preserves
+09:36:27 === T7.3 UID kube-system illisible ; echec du 2e DELETE et reprise manuelle
+09:36:28 PASS T2 uid-kube-system-illisible-reset -> cause exacte [TARGET_CLUSTER_UID_UNREADABLE]
+09:36:28 PASS T2 uid-kube-system-illisible-reset -> AUCUNE mutation (appels mutants : 0)
+09:36:28 PASS T2 uid-kube-system-illisible-reset -> namespaces et objets tiers preserves
+09:36:28 PASS T2 uid-kube-system-illisible-install -> cause exacte [TARGET_CLUSTER_UID_UNREADABLE]
+09:36:28 PASS T2 uid-kube-system-illisible-install -> AUCUNE mutation (appels mutants : 0)
+09:36:28 PASS T2 uid-kube-system-illisible-install -> namespaces et objets tiers preserves
+09:36:32 PASS T7.3 echec du 2e DELETE : cause [DELETE_FAILED], 1er namespace supprime, 2e preserve
+09:36:32 PASS T7.3 le script imprime l'etat partiel, l'UID prouve et la commande de reprise manuelle
+09:36:32 PASS T7.3 tiers preserves
+09:36:32 PASS T7.3 relancer reset sur l'etat partiel : refus [NS_PARTIAL] (reprise manuelle requise, documentee)
+09:36:32 PASS T7.3 reprise manuelle avec un MAUVAIS UID : refusee par le serveur, namespace preserve
+09:36:32 PASS T7.3 commande de reprise manuelle documentee (UID prouve) : supprime le namespace restant
+09:36:32 PASS T7.3 docs/reprise-manuelle.md present et decrit la precondition UID
+09:36:32 === T6 scripts/test-refusals.ps1 sur double : lecture seule, causes exactes
+09:36:32 PASS T6 test-refusals.ps1 : 8/8 refus avec cause exacte
+09:36:32 PASS T6 test-refusals.ps1 ne mute rien (aucune creation de namespace d'essai)
+09:36:32 SYNTHESE DOUBLES : 361 PASS / 0 FAIL

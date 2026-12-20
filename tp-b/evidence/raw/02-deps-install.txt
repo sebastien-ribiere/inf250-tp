@@ -1,0 +1,56 @@
+DEPS_START 2026-12-20T08:43:10+01:00
+2026-12-20T08:43:11 [inf250] [INFO] === deps: resolving and verifying official upstream dependencies ===
+2026-12-20T08:43:11 [inf250] [INFO] Downloading upstream dependency 'calico' (v3.31.7) from https://raw.githubusercontent.com/projectcalico/calico/v3.31.7/manifests/calico.yaml...
+2026-12-20T08:43:11 [inf250] [OK] Verified 'calico' (v3.31.7) SHA-256 = d6d8a489a4ed8e5b...
+2026-12-20T08:43:11 [inf250] [INFO] Downloading upstream dependency 'argo-cd' (10.20.4) from https://github.com/argoproj/argo-helm/releases/download/argo-cd-10.20.4/argo-cd-10.20.4.tgz...
+2026-12-20T08:43:12 [inf250] [OK] Verified 'argo-cd' (10.20.4) SHA-256 = e4bff97cb24481fd...
+2026-12-20T08:43:12 [inf250] [OK] Upstream dependencies cached and SHA-256 verified under '/home/seb/src/INF250/base/private-cloud-lab/.work/cache/dependencies'.
+DEPS_EXIT 0 duree=2s
+INSTALL_START 2026-12-20T08:43:12+01:00
+2026-12-20T08:43:12 [inf250] [INFO] === install: Private Cloud Lab foundation bootstrap (instance='inf250', profile='minimal') ===
+2026-12-20T08:43:12 [inf250] [INFO] === doctor: prerequisite & isolation check (instance='inf250', profile='minimal') ===
+2026-12-20T08:43:12 [inf250] [OK] PowerShell runtime: 7.7.1 (Ubuntu 24.04.5 LTS)
+2026-12-20T08:43:12 [inf250] [INFO] Host resources: 20 logical CPUs, 62.5 GB RAM | Configured profile: minimal (1 node(s), 4 vCPUs, 4096 MB)
+2026-12-20T08:43:13 [inf250] [OK] OK  git: git version 2.43.0
+2026-12-20T08:43:13 [inf250] [OK] OK  docker: Docker version 29.9.3, build 5457199
+2026-12-20T08:43:13 [inf250] [OK] OK  minikube: v1.39.0
+2026-12-20T08:43:13 [inf250] [OK] OK  kubectl: Client Version: v1.36.0
+2026-12-20T08:43:13 [inf250] [WARN] kubectl client minor version (1.36) differs from target Kubernetes v1.34.0 by 2 minor releases (Kubernetes policy recommends +/-1 minor skew).
+2026-12-20T08:43:13 [inf250] [OK] OK  helm: v3.16.4+g7877b45
+2026-12-20T08:43:13 [inf250] [OK] OK  tar: tar (GNU tar) 1.35
+2026-12-20T08:43:13 [inf250] [OK] OK  ss (listener ownership checks)
+2026-12-20T08:43:13 [inf250] [OK] Docker daemon reachable: Server=29.9.3 Cgroup=2 OS=Ubuntu 24.04.5 LTS
+2026-12-20T08:43:13 [inf250] [OK] Port 127.0.0.1:12643 (argocd) is free.
+2026-12-20T08:43:13 [inf250] [OK] Dependency lockfile 'dependencies.lock.json' validated.
+2026-12-20T08:43:13 [inf250] [OK] Dedicated kubeconfig for this instance: /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig (all kubectl/helm/minikube child processes run with KUBECONFIG set to it).
+2026-12-20T08:43:13 [inf250] [OK] doctor passed: all prerequisites and isolation checks satisfied.
+2026-12-20T08:43:13 [inf250] [INFO] Creating Minikube instance 'inf250' (profile=minimal, nodes=1, cpus=4, memory=4096MB, disk=20g, k8s=v1.34.0, CNI=Calico)...
+2026-12-20T08:44:04 [inf250] [OK] Runtime cluster 'inf250' created and ready with Calico CNI (ownership recorded).
+2026-12-20T08:44:09 [inf250] [OK] git-source image pcl/git-source:2.49.1-97240d38f28d2ff4 loaded and verified in node (content 97240d38f28d, local sha256:f8cf857761d8, node sha256:f8cf857761d8).
+2026-12-20T08:44:10 [inf250] [OK] Internal GitOps source service ('git-source') ready on image pcl/git-source:2.49.1-97240d38f28d2ff4 (sha256:f8cf857761d8).
+2026-12-20T08:44:11 [inf250] [OK] Published isolated snapshot (commit@1a89797346a9c21337324fa838ecb510d1fa957d -> pinned 476c8a3f9138, content aacfa8645c98) to internal git-source (user Git repository untouched).
+2026-12-20T08:44:11 [inf250] [INFO] Installing/upgrading Argo CD (chart 10.20.4 / app v3.6.4) with values from snapshot aacfa8645c98...
+2026-12-20T08:44:43 [inf250] [OK] Argo CD admin credential reference recorded in protected local store (omitted from logs/output).
+2026-12-20T08:44:43 [inf250] [INFO] Waiting for Argo CD Applications to converge on the published revisions (private-cloud-lab, argocd)...
+2026-12-20T08:45:04 [inf250] [OK] All active Argo CD Applications are Synced, Healthy, and reconciled at the published revisions.
+
+== Instance: inf250 (profile=minimal, k8s=v1.34.0)
+   Enabled capability modules : none (minimal core)
+   Enabled example packs      : none
+
+== Nodes
+NAME     STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION      CONTAINER-RUNTIME
+inf250   Ready    control-plane   96s   v1.34.0   192.168.85.2   <none>        Debian GNU/Linux 12 (bookworm)   6.8.0-155-generic   containerd://2.3.4
+
+== Argo CD Applications
+
+Name              Sync   Health  Revision                                 SyncedRevisions
+----              ----   ------  --------                                 ---------------                               
+argocd            Synced Healthy                                          {557670422cb23a240f0321bb837c948b997b99b1, aa…
+private-cloud-lab Synced Healthy 476c8a3f91386c408ea481e39561ecb918153652 476c8a3f91386c408ea481e39561ecb918153652      
+
+
+== Non-Running Pods (excluding Succeeded)
+No resources found
+INSTALL_EXIT 0 duree=112s
+END 2026-12-20T08:45:04+01:00

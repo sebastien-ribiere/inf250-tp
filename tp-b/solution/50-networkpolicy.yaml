@@ -1,0 +1,44 @@
+# B2 : segmentation. Politiques ADDITIVES (Kubernetes : pas de regle "deny" explicite ; un pod selectionne par une
+# politique ne recoit/emet que ce qui est autorise). Necessite un CNI qui applique les NetworkPolicy (Calico ici).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-ingress-frontend-only
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi}
+spec:
+  podSelector:
+    matchLabels: {nereide.inf250.cesi/tier: backend}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {nereide.inf250.cesi/tier: frontend}
+      ports:
+        - {protocol: TCP, port: 8080}
+---
+# Bonus : le frontend ne peut sortir que vers le backend (8080) et le DNS du cluster (sinon la resolution casse).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-egress-backend-and-dns
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi}
+spec:
+  podSelector:
+    matchLabels: {nereide.inf250.cesi/tier: frontend}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {nereide.inf250.cesi/tier: backend}
+      ports:
+        - {protocol: TCP, port: 8080}
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}

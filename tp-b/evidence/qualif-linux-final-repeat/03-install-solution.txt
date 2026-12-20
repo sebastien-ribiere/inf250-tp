@@ -1,0 +1,29 @@
+=== 03-install-solution debut 2026-12-20T08:58:47.9731322+01:00
+2026-12-20T08:58:48.215+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:58:48.328+01:00 [INFO] variante 'solution' : application des namespaces
+2026-12-20T08:58:48.622+01:00 [INFO] application des manifestes de solution/
+namespace/nereide-app unchanged
+namespace/nereide-tests unchanged
+configmap/nereide-backend-config unchanged
+configmap/nereide-frontend-site unchanged
+secret/nereide-fake-credentials configured
+serviceaccount/backend unchanged
+role.rbac.authorization.k8s.io/backend-reader configured
+rolebinding.rbac.authorization.k8s.io/backend-reader unchanged
+deployment.apps/backend configured
+service/backend unchanged
+deployment.apps/frontend configured
+service/frontend unchanged
+deployment.apps/client-allowed unchanged
+deployment.apps/client-denied unchanged
+networkpolicy.networking.k8s.io/backend-ingress-frontend-only created
+networkpolicy.networking.k8s.io/frontend-egress-backend-and-dns created
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "client-allowed" successfully rolled out
+deployment "client-denied" successfully rolled out
+2026-12-20T08:58:51.504+01:00 [OK] pack 'tp-b-hardening' (solution) deploye sur 'inf250' en 3.2 s.
+2026-12-20T08:58:51.504+01:00 [INFO] etape suivante : pwsh ./scripts/verify.ps1 -Kubeconfig '/home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig' -Instance inf250 -Expect after
+=== 03-install-solution fin rc=0 duree=3.6s 2026-12-20T08:58:51.5336941+01:00

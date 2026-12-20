@@ -1,0 +1,9 @@
+== avant destroy 2026-12-20T09:01:24+01:00
+│ chaos-lab         │ docker │ containerd │ 192.168.67.2 │ v1.34.0 │ Stopped │ 3     │                │                    │
+│ [32minf250[0m            │ [32mdocker[0m │ [32mcontainerd[0m │ [32m192.168.85.2[0m │ [32mv1.34.0[0m │ [32mOK[0m      │ [32m1[0m     │ [32m[0m               │ [32m[0m                   │
+│ [31mopsboard-lab[0m      │ [31mdocker[0m │ [31mcontainerd[0m │ [31m192.168.49.2[0m │ [31mv1.37.0[0m │ [31m[0m        │ [31m2[0m     │ [31m[0m               │ [31m*[0m                  │
+│ [32mpcl-recette-linux[0m │ [32mdocker[0m │ [32mcontainerd[0m │ [32m192.168.76.2[0m │ [32mv1.34.0[0m │ [32mOK[0m      │ [32m1[0m     │ [32m[0m               │ [32m[0m                   │
+1
+2026-12-20T09:01:25 [inf250] [INFO] === destroy: removing instance 'inf250' ===
+2026-12-20T09:01:35 [inf250] [OK] Instance 'inf250' destroyed and instance state directory removed.
+DESTROY_EXIT 0 duree=10s

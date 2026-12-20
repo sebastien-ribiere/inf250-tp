@@ -1,0 +1,16 @@
+# Namespaces propres au pack (fictif : societe Nereide). Ne jamais reutiliser des namespaces existants.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nereide-app
+  labels:
+    inf250.cesi/pack: tp-b-hardening
+    inf250.cesi/role: app
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nereide-tests
+  labels:
+    inf250.cesi/pack: tp-b-hardening
+    inf250.cesi/role: tests

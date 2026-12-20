@@ -1,0 +1,173 @@
+=== 01-install-starter debut 2026-12-20T08:57:05.1206131+01:00
+2026-12-20T08:57:05.426+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:57:05.534+01:00 [INFO] variante 'starter' : application des namespaces
+2026-12-20T08:57:05.715+01:00 [INFO] application des manifestes de starter/
+namespace/nereide-app unchanged
+namespace/nereide-tests unchanged
+configmap/nereide-backend-config created
+configmap/nereide-frontend-site created
+secret/nereide-fake-credentials created
+serviceaccount/backend created
+role.rbac.authorization.k8s.io/backend-reader created
+rolebinding.rbac.authorization.k8s.io/backend-reader created
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+deployment.apps/client-allowed created
+deployment.apps/client-denied created
+Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+Waiting for deployment "client-allowed" rollout to finish: 0 of 1 updated replicas are available...
+deployment "client-allowed" successfully rolled out
+deployment "client-denied" successfully rolled out
+2026-12-20T08:57:09.910+01:00 [OK] pack 'tp-b-hardening' (starter) deploye sur 'inf250' en 4.4 s.
+2026-12-20T08:57:09.911+01:00 [INFO] etape suivante : pwsh ./scripts/verify.ps1 -Kubeconfig '/home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig' -Instance inf250 -Expect before
+=== 01-install-starter fin rc=0 duree=4.8s 2026-12-20T08:57:09.9243125+01:00
+=== 02-verify-before debut 2026-12-20T08:57:09.9266350+01:00
+2026-12-20T08:57:10.232+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:57:10.416+01:00 [INFO] variante deployee : starter ; attendu : before
+2026-12-20T08:57:10.421+01:00 [INFO] --- B0 : instance, deploiement de depart, controles de base
+08:57:10 PASS B0.1  instance + kubeconfig dedie prouves (pas de contexte global) | attendu=VERIFIED observe=VERIFIED  (instance=inf250)
+08:57:10 PASS B0.2  workloads prets (frontend, backend, 2 clients) | attendu=READY observe=READY
+08:57:11 PASS B0.3  le frontend repond (depuis un client quelconque) | attendu=OK observe=OK  (0.6s)
+08:57:11 PASS B0.4  aucun Service expose (tous ClusterIP) | attendu=AUCUN-EXPOSE observe=AUCUN-EXPOSE
+08:57:11 PASS B0.5  aucun pod avec acces hote (hostPath, hostNetwork/PID, privileged, hostPort) | attendu=AUCUN observe=AUCUN
+08:57:11 PASS B0.6  images epinglees par digest (identique a pack.json) | attendu=EPINGLE observe=EPINGLE  (busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028)
+2026-12-20T08:57:11.658+01:00 [INFO] --- B1 : moindre privilege (identite = ServiceAccount backend, jeton propre)
+08:57:11 PASS B1.0  pod backend execute avec la ServiceAccount dediee | attendu=backend observe=backend
+08:57:11 PASS B1.1  lecture de la ConfigMap utile par l'API (droit requis) | attendu=ALLOW observe=ALLOW
+08:57:11 PASS B1.2  lecture d'un Secret par l'API (get) | attendu=ALLOW observe=ALLOW
+08:57:12 PASS B1.3  liste des Secrets par l'API (list) | attendu=ALLOW observe=ALLOW
+08:57:12 PASS B1.4  lecture d'une AUTRE ConfigMap (non necessaire) | attendu=ALLOW observe=ALLOW
+08:57:12 PASS B1.5  ecriture sur la ConfigMap (patch, dry-run serveur) | attendu=DENY observe=DENY
+08:57:12 PASS B1.6  depuis le pod backend (jeton monte) : ConfigMap utile | attendu=ALLOW observe=ALLOW  (TLS non verifie par busybox wget : sonde de lab)
+08:57:12 PASS B1.7  depuis le pod backend (jeton monte) : Secret (corps jete) | attendu=ALLOW observe=ALLOW
+2026-12-20T08:57:12.785+01:00 [INFO] --- B2 : segmentation reseau (sondes bornees ; un echec doit etre un TIMEOUT, pas une appli en panne)
+08:57:13 PASS B2.1  client AUTORISE -> backend :8080 | attendu=OK observe=OK  (0.6s)
+08:57:13 PASS B2.2  frontend -> backend :8080 (pod frontend reel) | attendu=OK observe=OK  (0.1s)
+08:57:14 PASS B2.3  client non autorise -> frontend -> backend (chemin applicatif complet) | attendu=OK observe=OK  (0.9s)
+08:57:18 PASS B2.4  client NON autorise -> backend :8080 | attendu=OK observe=OK  (0.9s ; controles: backend-pret=True client-autorise=True dns-ok=True frontend-joignable=True)
+08:57:18 PASS B2.5  borne : l'echec arrive avant 15 s (pas de blocage) | attendu=OK observe=OK  (0.9s)
+08:57:19 PASS B2.6  DNS depuis le frontend | attendu=OK observe=OK
+2026-12-20T08:57:19.010+01:00 [INFO] --- B3 : SecurityContext (frontend + backend)
+08:57:19 PASS B3.1  backend : UID effectif (id -u) | attendu=UID0 observe=UID0  (uid=0)
+08:57:19 PASS B3.2  runAsNonRoot=true et runAsUser non nul | attendu=NON observe=NON
+08:57:19 PASS B3.3  allowPrivilegeEscalation=false | attendu=NON observe=NON
+08:57:19 PASS B3.4  capabilities : drop ALL | attendu=NON observe=NON
+08:57:19 PASS B3.5  seccompProfile=RuntimeDefault | attendu=NON observe=NON
+08:57:20 PASS B3.6  workload fonctionnel (pret, sans CrashLoop, donnees servies de bout en bout) | attendu=OK observe=OK
+2026-12-20T08:57:20.255+01:00 [INFO] --- B4 (extension) : Pod Security Admission restricted, dry-run SERVEUR uniquement
+08:57:20 PASS B4.1  namespace de tests : label PSA enforce=restricted | attendu=ABSENT observe=ABSENT
+08:57:20 PASS B4.2  pod CONFORME (dry-run serveur) | attendu=ACCEPT observe=ACCEPT
+08:57:20 PASS B4.3  pod NON conforme (dry-run serveur) | attendu=ACCEPT observe=ACCEPT
+08:57:20 PASS B4.4  aucun pod de fixture reellement deploye | attendu=AUCUN observe=AUCUN
+2026-12-20T08:57:20.604+01:00 [OK] SYNTHESE (before) : MVP B0-B3 26/26 PASS ; extension B4 4/4 PASS ; echecs : aucun
+2026-12-20T08:57:20.617+01:00 [INFO] rapport JSON : /home/seb/src/INF250/tp-b-hardening/evidence/qualif-linux-final/02-verify-before.json
+=== 02-verify-before fin rc=0 duree=10.7s 2026-12-20T08:57:20.6189341+01:00
+=== 03-install-solution debut 2026-12-20T08:57:20.6194390+01:00
+2026-12-20T08:57:20.834+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:57:20.936+01:00 [INFO] variante 'solution' : application des namespaces
+2026-12-20T08:57:21.238+01:00 [INFO] application des manifestes de solution/
+namespace/nereide-app unchanged
+namespace/nereide-tests unchanged
+configmap/nereide-backend-config unchanged
+configmap/nereide-frontend-site unchanged
+secret/nereide-fake-credentials configured
+serviceaccount/backend unchanged
+role.rbac.authorization.k8s.io/backend-reader configured
+rolebinding.rbac.authorization.k8s.io/backend-reader unchanged
+deployment.apps/backend configured
+service/backend unchanged
+deployment.apps/frontend configured
+service/frontend unchanged
+deployment.apps/client-allowed unchanged
+deployment.apps/client-denied unchanged
+networkpolicy.networking.k8s.io/backend-ingress-frontend-only created
+networkpolicy.networking.k8s.io/frontend-egress-backend-and-dns created
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "client-allowed" successfully rolled out
+deployment "client-denied" successfully rolled out
+2026-12-20T08:57:24.123+01:00 [OK] pack 'tp-b-hardening' (solution) deploye sur 'inf250' en 3.2 s.
+2026-12-20T08:57:24.124+01:00 [INFO] etape suivante : pwsh ./scripts/verify.ps1 -Kubeconfig '/home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig' -Instance inf250 -Expect after
+=== 03-install-solution fin rc=0 duree=3.5s 2026-12-20T08:57:24.1244466+01:00
+=== 04-verify-after debut 2026-12-20T08:57:24.1450039+01:00
+2026-12-20T08:57:24.400+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:57:24.575+01:00 [INFO] variante deployee : solution ; attendu : after
+2026-12-20T08:57:24.575+01:00 [INFO] --- B0 : instance, deploiement de depart, controles de base
+08:57:24 PASS B0.1  instance + kubeconfig dedie prouves (pas de contexte global) | attendu=VERIFIED observe=VERIFIED  (instance=inf250)
+08:57:24 PASS B0.2  workloads prets (frontend, backend, 2 clients) | attendu=READY observe=READY
+08:57:26 PASS B0.3  le frontend repond (depuis un client quelconque) | attendu=OK observe=OK  (1.5s)
+08:57:26 PASS B0.4  aucun Service expose (tous ClusterIP) | attendu=AUCUN-EXPOSE observe=AUCUN-EXPOSE
+08:57:26 PASS B0.5  aucun pod avec acces hote (hostPath, hostNetwork/PID, privileged, hostPort) | attendu=AUCUN observe=AUCUN
+08:57:26 PASS B0.6  images epinglees par digest (identique a pack.json) | attendu=EPINGLE observe=EPINGLE  (busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028)
+2026-12-20T08:57:26.616+01:00 [INFO] --- B1 : moindre privilege (identite = ServiceAccount backend, jeton propre)
+08:57:26 PASS B1.0  pod backend execute avec la ServiceAccount dediee | attendu=backend observe=backend
+08:57:26 PASS B1.1  lecture de la ConfigMap utile par l'API (droit requis) | attendu=ALLOW observe=ALLOW
+08:57:26 PASS B1.2  lecture d'un Secret par l'API (get) | attendu=DENY observe=DENY
+08:57:26 PASS B1.3  liste des Secrets par l'API (list) | attendu=DENY observe=DENY
+08:57:26 PASS B1.4  lecture d'une AUTRE ConfigMap (non necessaire) | attendu=DENY observe=DENY
+08:57:27 PASS B1.5  ecriture sur la ConfigMap (patch, dry-run serveur) | attendu=DENY observe=DENY
+08:57:27 PASS B1.6  depuis le pod backend (jeton monte) : ConfigMap utile | attendu=ALLOW observe=ALLOW  (TLS non verifie par busybox wget : sonde de lab)
+08:57:28 PASS B1.7  depuis le pod backend (jeton monte) : Secret (corps jete) | attendu=DENY observe=DENY
+2026-12-20T08:57:28.576+01:00 [INFO] --- B2 : segmentation reseau (sondes bornees ; un echec doit etre un TIMEOUT, pas une appli en panne)
+08:57:30 PASS B2.1  client AUTORISE -> backend :8080 | attendu=OK observe=OK  (1.4s)
+08:57:30 PASS B2.2  frontend -> backend :8080 (pod frontend reel) | attendu=OK observe=OK  (0.6s)
+08:57:32 PASS B2.3  client non autorise -> frontend -> backend (chemin applicatif complet) | attendu=OK observe=OK  (1.7s)
+08:57:40 PASS B2.4  client NON autorise -> backend :8080 | attendu=DENY-TIMEOUT observe=DENY-TIMEOUT  (4.7s ; controles: backend-pret=True client-autorise=True dns-ok=True frontend-joignable=True)
+08:57:40 PASS B2.5  borne : l'echec arrive avant 15 s (pas de blocage) | attendu=OK observe=OK  (4.7s)
+08:57:41 PASS B2.6  DNS depuis le frontend | attendu=OK observe=OK
+2026-12-20T08:57:41.005+01:00 [INFO] --- B3 : SecurityContext (frontend + backend)
+08:57:41 PASS B3.1  backend : UID effectif (id -u) | attendu=UID-NON-NUL observe=UID-NON-NUL  (uid=10001)
+08:57:41 PASS B3.2  runAsNonRoot=true et runAsUser non nul | attendu=OUI observe=OUI
+08:57:41 PASS B3.3  allowPrivilegeEscalation=false | attendu=OUI observe=OUI
+08:57:41 PASS B3.4  capabilities : drop ALL | attendu=OUI observe=OUI
+08:57:41 PASS B3.5  seccompProfile=RuntimeDefault | attendu=OUI observe=OUI
+08:57:43 PASS B3.6  workload fonctionnel (pret, sans CrashLoop, donnees servies de bout en bout) | attendu=OK observe=OK
+2026-12-20T08:57:43.411+01:00 [INFO] --- B4 (extension) : Pod Security Admission restricted, dry-run SERVEUR uniquement
+08:57:43 PASS B4.1  namespace de tests : label PSA enforce=restricted | attendu=restricted observe=restricted
+08:57:43 PASS B4.2  pod CONFORME (dry-run serveur) | attendu=ACCEPT observe=ACCEPT
+08:57:43 PASS B4.3  pod NON conforme (dry-run serveur) | attendu=REJECT observe=REJECT
+08:57:43 PASS B4.4  aucun pod de fixture reellement deploye | attendu=AUCUN observe=AUCUN
+2026-12-20T08:57:43.808+01:00 [OK] SYNTHESE (after) : MVP B0-B3 26/26 PASS ; extension B4 4/4 PASS ; echecs : aucun
+2026-12-20T08:57:43.811+01:00 [INFO] rapport JSON : /home/seb/src/INF250/tp-b-hardening/evidence/qualif-linux-final/04-verify-after.json
+=== 04-verify-after fin rc=0 duree=19.7s 2026-12-20T08:57:43.8120537+01:00
+=== 05-reset debut 2026-12-20T08:57:43.8126659+01:00
+2026-12-20T08:57:44.031+01:00 [OK] cible verifiee : instance 'inf250', kubeconfig dedie /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur de propriete du socle present.
+2026-12-20T08:57:44.188+01:00 [INFO] inventaire de 'nereide-app' avant suppression :
+    deployment.apps/backend
+    deployment.apps/client-allowed
+    deployment.apps/client-denied
+    deployment.apps/frontend
+    service/backend
+    service/frontend
+    configmap/kube-root-ca.crt
+    configmap/nereide-backend-config
+    configmap/nereide-frontend-site
+    secret/nereide-fake-credentials
+    serviceaccount/backend
+    serviceaccount/default
+    role.rbac.authorization.k8s.io/backend-reader
+    rolebinding.rbac.authorization.k8s.io/backend-reader
+    networkpolicy.networking.k8s.io/backend-ingress-frontend-only
+    networkpolicy.networking.k8s.io/frontend-egress-backend-and-dns
+    pod/backend-554b6559d8-d6wfn
+    pod/backend-877b5dbb-7phwz
+    pod/client-allowed-7c97cc5bb6-tll9t
+    pod/client-denied-955f65bd6-wcct6
+    pod/frontend-65c84ff89d-dwqcp
+    pod/frontend-75b4fc9984-fggdh
+2026-12-20T08:57:44.294+01:00 [INFO] inventaire de 'nereide-tests' avant suppression :
+    configmap/kube-root-ca.crt
+    serviceaccount/default
+2026-12-20T08:57:44.294+01:00 [INFO] suppression du namespace 'nereide-app' (propriete prouvee)
+namespace "nereide-app" deleted
+2026-12-20T08:58:27.137+01:00 [INFO] suppression du namespace 'nereide-tests' (propriete prouvee)
+namespace "nereide-tests" deleted
+2026-12-20T08:58:32.521+01:00 [OK] reset termine : namespaces du pack absents ; instance 'inf250' conservee (aucun destroy).
+=== 05-reset fin rc=0 duree=48.7s 2026-12-20T08:58:32.5219201+01:00
+QUALIFICATION: TOUTES ETAPES OK

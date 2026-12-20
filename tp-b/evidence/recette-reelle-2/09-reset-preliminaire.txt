@@ -1,0 +1,3 @@
+TEMOIN OK (immediatement-avant-reset, 2026-12-20T14:04:15+01:00) : tiers-demo/tiers-cm present, uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5 (== attendu)
+2026-12-20T14:05:09.616+01:00 [OK] reset termine : namespaces du pack supprimes (par UID) ; instance 'inf250' conservee (aucun destroy).
+rc=0

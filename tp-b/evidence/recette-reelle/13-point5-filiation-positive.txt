@@ -1,0 +1,10 @@
+== 2026-12-20T10:01:31+01:00 filiation positive reelle (meme namespace)
+configmap/tiers-child-of-pack created
+NAME                  DATA   AGE   LABELS
+tiers-child-of-pack   1      2s    <none>
+2026-12-20T10:01:34.050+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    configmaps/tiers-child-of-pack [filiation]
+    serviceaccounts/default [systeme]
+configmap "tiers-child-of-pack" deleted from nereide-tests namespace

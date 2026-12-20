@@ -1,0 +1,21 @@
+# Fixture B4 : pod conforme au profil "restricted". Utilise UNIQUEMENT en dry-run serveur (jamais deploye).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: b4-conforme
+  namespace: nereide-tests
+  labels: {inf250.cesi/pack: tp-b-hardening}
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: c
+      image: busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+      command: ["sleep", "60"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: ["ALL"]}

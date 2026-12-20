@@ -1,0 +1,49 @@
+== 2026-12-20T14:01:14+01:00 cible
+{
+  "schemaVersion": 2,
+  "managedBy": "private-cloud-lab",
+  "instanceName": "inf250",
+  "instanceUid": "a98e76a5-0ce8-4941-877c-f12fa4d68675",
+  "profile": "minimal",
+  "nodes": 1,
+  "kubernetesVersion": "v1.34.0",
+  "ports": {
+    "ArgoCd": 12643,
+    "Litmus": 13291,
+    "ExampleApp": 12280,
+    "Registry": 9250,
+    "Gateway": 12288
+  },
+  "createdAtUtc": "2026-12-20T12:59:00.9170229Z",
+  "ownership": {
+    "state": "owned",
+    "runtimeDriver": "docker",
+    "creationStartedAtUtc": "2026-12-20T12:59:00.919917Z",
+    "containerId": "60246d55f5b49288cf714301bba4ffcd0f98a2305c921da17384fded9f747743",
+    "kubeSystemUid": "0653ebef-b96f-4d3a-88f0-eb6ef04c527d",
+    "provenAtUtc": "2026-12-20T12:59:21.7367757Z"
+  }
+}
+
+600 /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig
+CURRENT   NAME     CLUSTER   AUTHINFO   NAMESPACE
+*         inf250   inf250    inf250     default
+NAME     STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION      CONTAINER-RUNTIME
+inf250   Ready    control-plane   118s   v1.34.0   192.168.85.2   <none>        Debian GNU/Linux 12 (bookworm)   6.8.0-155-generic   containerd://2.3.4
+kube-system uid=0653ebef-b96f-4d3a-88f0-eb6ef04c527d
+== 2026-12-20T14:01:14+01:00 creation tiers factices (dont temoin tiers-demo/tiers-cm)
+namespace/tiers-demo created
+configmap/tiers-cm created
+secret/tiers-secret created
+serviceaccount/tiers-sa created
+deployment.apps/tiers-dep created
+service/tiers-svc exposed
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com created
+widget.tiers.example.com/tiers-widget created
+Waiting for deployment "tiers-dep" rollout to finish: 0 of 1 updated replicas are available...
+deployment "tiers-dep" successfully rolled out
+TEMOIN enregistre : tiers-demo/tiers-cm uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5
+nereide-app uid=ABSENT objets=0 hashUID=e3b0c44298fc1c14
+nereide-tests uid=ABSENT objets=0 hashUID=e3b0c44298fc1c14
+tiers-demo uid=323d98ba-3f75-4643-b6ef-2085e23c4b99 objets=9 hashUID=50ca580fcf1eb331
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com

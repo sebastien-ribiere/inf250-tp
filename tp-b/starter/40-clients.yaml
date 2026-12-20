@@ -1,0 +1,69 @@
+# Clients de test (deja durcis, hors perimetre B3). Ils servent aux sondes reseau de verify.ps1.
+# client-allowed porte la meme etiquette de tier que le frontend (identite reseau autorisee); client-denied non.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-allowed
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi, app.kubernetes.io/name: client-allowed}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: client-allowed, inf250.cesi/pack: tp-b-hardening}
+  template:
+    metadata:
+      labels:
+        inf250.cesi/pack: tp-b-hardening
+        app.kubernetes.io/part-of: nereide-suivi
+        app.kubernetes.io/name: client-allowed
+        nereide.inf250.cesi/tier: frontend     # meme identite reseau que le frontend (autorise)
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: client
+          image: busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+          command: ["sleep", "86400"]
+          resources: {requests: {cpu: 5m, memory: 4Mi}, limits: {cpu: 50m, memory: 16Mi}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-denied
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi, app.kubernetes.io/name: client-denied}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: client-denied, inf250.cesi/pack: tp-b-hardening}
+  template:
+    metadata:
+      labels:
+        inf250.cesi/pack: tp-b-hardening
+        app.kubernetes.io/part-of: nereide-suivi
+        app.kubernetes.io/name: client-denied
+        nereide.inf250.cesi/tier: external     # client NON autorise
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: client
+          image: busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+          command: ["sleep", "86400"]
+          resources: {requests: {cpu: 5m, memory: 4Mi}, limits: {cpu: 50m, memory: 16Mi}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}

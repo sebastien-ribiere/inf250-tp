@@ -1,0 +1,58 @@
+== 2026-12-20T14:06:06+01:00 P2A-3 cas inter-namespace REEL
+temoin attendu : tiers-demo/tiers-cm uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5
+configmap/tiers-child-cross-ns created
+-- etat AVANT
+nereide-app uid=8173c7cc-0410-4dea-a94d-ab4106f66104 objets=27 hashUID=103ce9d2fa1838ad
+nereide-tests uid=581ccf59-0c91-432b-88d5-b6bef34d0c79 objets=3 hashUID=4e9e186c4a5d7d06
+tiers-demo uid=323d98ba-3f75-4643-b6ef-2085e23c4b99 objets=9 hashUID=50ca580fcf1eb331
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+-- enfant present juste avant le reset ?
+Error from server (NotFound): configmaps "tiers-child-cross-ns" not found
+-- reset avec garde du temoin (garde = derniere operation avant reset.ps1)
+TEMOIN OK (immediatement-avant-reset, 2026-12-20T14:06:07+01:00) : tiers-demo/tiers-cm present, uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5 (== attendu)
+2026-12-20T14:06:08.262+01:00 [OK] cible prouvee : instance 'inf250', kubeconfig canonique prive /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig, noeud node/inf250, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T14:06:13.889+01:00 [INFO] inventaire complet de 'nereide-app' (UID 8173c7cc-0410-4dea-a94d-ab4106f66104) avant suppression : 115 objet(s)
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    configmaps/nereide-backend-config [etiquette]
+    configmaps/nereide-frontend-site [etiquette]
+    pods/backend-877b5dbb-2fcdt [etiquette]
+    pods/client-allowed-7c97cc5bb6-mdx68 [etiquette]
+    pods/client-denied-955f65bd6-m8sj5 [etiquette]
+    pods/frontend-75b4fc9984-5qvkf [etiquette]
+    secrets/nereide-fake-credentials [etiquette]
+    serviceaccounts/backend [etiquette]
+    serviceaccounts/default [systeme]
+    services/backend [etiquette]
+    services/frontend [etiquette]
+    deployments.apps/backend [etiquette]
+    deployments.apps/client-allowed [etiquette]
+    deployments.apps/client-denied [etiquette]
+    deployments.apps/frontend [etiquette]
+    replicasets.apps/backend-554b6559d8 [etiquette]
+    replicasets.apps/backend-877b5dbb [etiquette]
+    replicasets.apps/client-allowed-7c97cc5bb6 [etiquette]
+    replicasets.apps/client-denied-955f65bd6 [etiquette]
+    replicasets.apps/frontend-65c84ff89d [etiquette]
+    replicasets.apps/frontend-75b4fc9984 [etiquette]
+    networkpolicies.networking.k8s.io/backend-ingress-frontend-only [etiquette]
+    networkpolicies.networking.k8s.io/frontend-egress-backend-and-dns [etiquette]
+    rolebindings.rbac.authorization.k8s.io/backend-reader [etiquette]
+    roles.rbac.authorization.k8s.io/backend-reader [etiquette]
+2026-12-20T14:06:13.891+01:00 [INFO] inventaire complet de 'nereide-tests' (UID 581ccf59-0c91-432b-88d5-b6bef34d0c79) avant suppression : 5 objet(s)
+    configmaps/inf250-pack-ownership [etiquette]
+    configmaps/kube-root-ca.crt [systeme]
+    serviceaccounts/default [systeme]
+2026-12-20T14:06:14.034+01:00 [INFO] suppression du namespace 'nereide-app' (UID 8173c7cc-0410-4dea-a94d-ab4106f66104, precondition serveur)
+2026-12-20T14:06:57.078+01:00 [INFO] suppression du namespace 'nereide-tests' (UID 581ccf59-0c91-432b-88d5-b6bef34d0c79, precondition serveur)
+2026-12-20T14:07:02.462+01:00 [OK] reset termine : namespaces du pack supprimes (par UID) ; instance 'inf250' conservee (aucun destroy).
+rc=0
+-- PRESERVATION apres reset
+TEMOIN OK (apres-reset, 2026-12-20T14:07:02+01:00) : tiers-demo/tiers-cm present, uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5 (== attendu)
+rc=0
+-- etat APRES
+nereide-app uid=ABSENT objets=0 hashUID=e3b0c44298fc1c14
+nereide-tests uid=ABSENT objets=0 hashUID=e3b0c44298fc1c14
+tiers-demo uid=323d98ba-3f75-4643-b6ef-2085e23c4b99 objets=9 hashUID=50ca580fcf1eb331
+customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+Error from server (NotFound): namespaces "nereide-tests" not found

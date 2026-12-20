@@ -1,0 +1,40 @@
+== date 2026-12-20T08:43:01+01:00
+== sha256 bundle
+4af212e64dda3bc7b12dbd83a5964acedffa2d3b959c3377e786eebd6e107d96  /home/seb/src/INFAL112/recette-j1-linux/rc-j1-evidence/rc-linux-01-j1.bundle
+== kube config sha
+db5c46ff73f4fb075e3015a165be820a8f24a840fd4f2905012ae141719afadb  /home/seb/.kube/config
+== docker ps -a
+326bcbeb222d infal105-hosting-lab-api-1 Created
+[ligne redigee : element hors perimetre du pack]
+3f00a6b892ed forge-zulip-database-1 Up 13 hours
+4e60ab48730e pcl-recette-linux Up About an hour
+577b4d9e49ff chaos-lab Exited (130) 2 weeks ago
+5b80e9836077 chaos-lab-m02 Exited (137) 2 weeks ago
+5c0fb7c98bb5 forge-zulip-memcached-1 Up 13 hours
+5c9a9d8d1d4a infal105-registry Exited (2) 2 weeks ago
+67badea4b94f forge-zulip-rabbitmq-1 Up 13 hours
+[ligne redigee : element hors perimetre du pack]
+de23f70f9840 chaos-lab-m03 Exited (130) 2 weeks ago
+e4f9d88d45c9 forge-zulip-redis-1 Up 13 hours
+== minikube profiles dir
+total 20
+drwxr-xr-x  5 seb seb 4096 déc.  20 08:24 .
+drwxr-xr-x 10 seb seb 4096 déc.  20 08:23 ..
+drwxr-xr-x  2 seb seb 4096 déc.   3 17:09 chaos-lab
+drwxr-xr-x  2 seb seb 4096 nov.  19 15:20 opsboard-lab
+drwxr-xr-x  2 seb seb 4096 déc.  20 07:23 pcl-recette-linux
+== INFAL112 repos
+-- /home/seb/src/INFAL112/recette-j1-linux/private-cloud-lab
+d760f1bea81811a461b80715f2b5045b6edc3e73
+366a66b8e1372ba742800f517d36bd171488a0d5f2786e0a3ac9be3db3ecf31b  -
+-- /home/seb/src/INFAL112/recette-j1-linux/rc-linux-01-j1
+1a89797346a9c21337324fa838ecb510d1fa957d
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  -
+[ligne redigee : element hors perimetre du pack]
+99ca338633252d0db123107a7c57b369f507732d
+f5be038ad791bff941900666960c1dd826ed830ac96d154dcd185915f837486a  -
+== INFAL112 evidence tree hash
+b0e23ce79fd6cd63ee18e515743ffe906654d54d71b44bddbe0f4bc7c6c4b3e1  -
+== base clone
+1a89797346a9c21337324fa838ecb510d1fa957d
+== ps minikube/pwsh

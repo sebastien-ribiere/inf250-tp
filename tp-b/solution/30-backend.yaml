@@ -1,0 +1,56 @@
+# Backend HTTP interne (ClusterIP uniquement, aucun acces depuis l'exterieur). Donnees fictives.
+# B3 applique : non-root, sans escalade, capabilities retirees, seccomp RuntimeDefault.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi, app.kubernetes.io/name: backend}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: backend, inf250.cesi/pack: tp-b-hardening}
+  template:
+    metadata:
+      labels:
+        inf250.cesi/pack: tp-b-hardening
+        app.kubernetes.io/part-of: nereide-suivi
+        app.kubernetes.io/name: backend
+        nereide.inf250.cesi/tier: backend
+    spec:
+      serviceAccountName: backend
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: backend
+          image: busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+          command: ["sh", "-c"]
+          args:
+            - |
+              printf '{"service":"nereide-backend","status":"ok"}\n' > /www/health
+              printf '{"service":"nereide-backend","orders":[{"id":"NRD-1001","statut":"en transit"},{"id":"NRD-1002","statut":"livre"}]}\n' > /www/orders.json
+              exec httpd -f -v -p 8080 -h /www
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 5}
+          resources: {requests: {cpu: 10m, memory: 8Mi}, limits: {cpu: 100m, memory: 32Mi}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts: [{name: www, mountPath: /www}]
+      volumes:
+        - {name: www, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: nereide-app
+  labels: {inf250.cesi/pack: tp-b-hardening, app.kubernetes.io/part-of: nereide-suivi}
+spec:
+  type: ClusterIP
+  selector: {app.kubernetes.io/name: backend, inf250.cesi/pack: tp-b-hardening}
+  ports: [{name: http, port: 8080, targetPort: http}]

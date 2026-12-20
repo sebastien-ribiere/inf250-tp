@@ -1,0 +1,16 @@
+== 2026-12-20T14:05:59+01:00 P2A-1 refus du banc : UID attendu errone (reset NON appele)
+etat pack avant :
+nereide-app uid=8173c7cc-0410-4dea-a94d-ab4106f66104 objets=29 hashUID=a89b624d138fdf02
+nereide-tests uid=581ccf59-0c91-432b-88d5-b6bef34d0c79 objets=3 hashUID=4e9e186c4a5d7d06
+BANC REFUS[TEMOIN_UID_DIFFERENT] (immediatement-avant-reset, 2026-12-20T14:06:00+01:00) : tiers-demo/tiers-cm uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5 attendu=00000000-0000-0000-0000-000000000000
+RESET NON LANCE (refus du banc)
+rc=3
+== P2A-2 refus du banc : temoin ABSENT (nom inexistant)
+BANC REFUS[TEMOIN_ABSENT] (immediatement-avant-reset, 2026-12-20T14:06:00+01:00) : tiers-demo/tiers-cm-inexistant introuvable
+rc=1
+== P2A-2b refus du banc : namespace du temoin absent
+BANC REFUS[TEMOIN_ABSENT] (immediatement-avant-reset, 2026-12-20T14:06:00+01:00) : tiers-absent/tiers-cm introuvable
+rc=1
+etat pack apres refus (inchange) :
+nereide-app uid=8173c7cc-0410-4dea-a94d-ab4106f66104 objets=29 hashUID=a89b624d138fdf02
+nereide-tests uid=581ccf59-0c91-432b-88d5-b6bef34d0c79 objets=3 hashUID=4e9e186c4a5d7d06

@@ -1,0 +1,15 @@
+# Fixture B4 : pod NON conforme (privilegie, root). Utilise UNIQUEMENT en dry-run serveur (jamais deploye).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: b4-non-conforme
+  namespace: nereide-tests
+  labels: {inf250.cesi/pack: tp-b-hardening}
+spec:
+  containers:
+    - name: c
+      image: busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+      command: ["sleep", "60"]
+      securityContext:
+        privileged: true
+        runAsUser: 0

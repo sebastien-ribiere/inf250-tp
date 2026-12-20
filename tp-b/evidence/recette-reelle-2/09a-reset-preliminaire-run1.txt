@@ -1,0 +1,7 @@
+TEMOIN OK (immediatement-avant-reset, 2026-12-20T14:02:23+01:00) : tiers-demo/tiers-cm present, uid=d4cfe2fe-8365-4ec3-bac9-639e1db8ddc5 (== attendu)
+2026-12-20T14:02:29.282+01:00 [INFO] inventaire complet de 'nereide-app' (UID ed55960f-8633-4200-804b-a1d880ba9b81) avant suppression : 117 objet(s)
+2026-12-20T14:02:29.291+01:00 [INFO] inventaire complet de 'nereide-tests' (UID b59846da-4013-4855-bd63-f7ef659b5334) avant suppression : 3 objet(s)
+2026-12-20T14:02:29.420+01:00 [INFO] suppression du namespace 'nereide-app' (UID ed55960f-8633-4200-804b-a1d880ba9b81, precondition serveur)
+2026-12-20T14:03:12.811+01:00 [INFO] suppression du namespace 'nereide-tests' (UID b59846da-4013-4855-bd63-f7ef659b5334, precondition serveur)
+2026-12-20T14:03:17.979+01:00 [OK] reset termine : namespaces du pack supprimes (par UID) ; instance 'inf250' conservee (aucun destroy).
+rc=0

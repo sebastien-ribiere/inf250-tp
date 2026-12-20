@@ -1,0 +1,11 @@
+== 2026-12-20T10:03:12+01:00 precondition UID de delete --raw (namespace jetable tiers-uidtest)
+namespace/tiers-uidtest created
+UID reel=0ecc32b2-918e-4c3b-9312-462b23b73247
+-- DELETE avec MAUVAIS UID
+Error from server (Conflict): Operation cannot be fulfilled on namespaces "tiers-uidtest": Precondition failed: UID in precondition: 00000000-0000-0000-0000-000000000000, UID in object meta: 0ecc32b2-918e-4c3b-9312-462b23b73247
+rc=1
+present, phase=Active
+-- DELETE avec BON UID
+{"kind":"Namespace","apiVersion":"v1","metadata":{"name":"tiers-uidtest","uid":"0ecc32b2-918e-4c3b-9312-462b23b73247","resourceVersion":"2179","creationTimestamp":"2026-12-20T09:03:12Z","deletionTimes
+rc=0
+namespace supprime apres ~6s

@@ -1,0 +1,22 @@
+{
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+        "labels": {
+            "inf250.cesi/pack": "tp-b-hardening",
+            "inf250.cesi/role": "app"
+        },
+        "name": "nereide-app"
+    }
+}
+{
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+        "labels": {
+            "inf250.cesi/pack": "tp-b-hardening",
+            "inf250.cesi/role": "tests"
+        },
+        "name": "nereide-tests"
+    }
+}

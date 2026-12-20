@@ -1,0 +1,59 @@
+
+######## CAS objet-de-type-INCONNU Widget CR (nereide-app) : attendu REFUS[INVENTORY_UNKNOWN_OBJECT] (2026-12-20T10:00:38+01:00)
+  creation tiers: widget.tiers.example.com/tiers-widget-in-pack created
+-- etat AVANT
+   nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=25 hashUID=3f0acab60a870b8f
+   nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+   tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+   customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+-- sortie reset (rc=1) :
+   2026-12-20T10:00:44.141+01:00 [REFUS] REFUS[INVENTORY_UNKNOWN_OBJECT]: objet de type non prevu dans 'nereide-app' : widgets.tiers.example.com/tiers-widget-in-pack ; aucune mutation.
+   [36;1m[36;1m  31 | [0m … Step "REFUS[$Code]: $Message" 'REFUS'; [36;1mthrow "REFUS[$Code]: $Message"[0m
+   [36;1m[31;1m[31;1m[36;1m     | [31;1mREFUS[INVENTORY_UNKNOWN_OBJECT]: objet de type non prevu dans[0m
+   => RESULTAT: PASS (cause exacte REFUS[INVENTORY_UNKNOWN_OBJECT])
+-- etat APRES
+   nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=25 hashUID=3f0acab60a870b8f
+   nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+   tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+   customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+  nettoyage: widget.tiers.example.com "tiers-widget-in-pack" deleted from nereide-app namespace
+
+######## CAS etiquette-autre-pack (nereide-app) : attendu REFUS[INVENTORY_FOREIGN_LABEL] (2026-12-20T10:00:45+01:00)
+  creation tiers: configmap/tiers-other-pack created
+-- etat AVANT
+   nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=26 hashUID=12857a6567039768
+   nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+   tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+   customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+-- sortie reset (rc=1) :
+   2026-12-20T10:00:48.908+01:00 [REFUS] REFUS[INVENTORY_FOREIGN_LABEL]: objet configmaps/tiers-other-pack dans 'nereide-app' etiquete pour un autre pack ; aucune mutation.
+   [36;1m[36;1m  31 | [0m … Step "REFUS[$Code]: $Message" 'REFUS'; [36;1mthrow "REFUS[$Code]: $Message"[0m
+   [36;1m[31;1m[31;1m[36;1m     | [31;1mREFUS[INVENTORY_FOREIGN_LABEL]: objet configmaps/tiers-other-pack dans[0m
+   => RESULTAT: PASS (cause exacte REFUS[INVENTORY_FOREIGN_LABEL])
+-- etat APRES
+   nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=26 hashUID=12857a6567039768
+   nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+   tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+   customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+  nettoyage: configmap "tiers-other-pack" deleted from nereide-app namespace
+
+######## CAS gere-par-autre-outil managed-by (nereide-app) : attendu REFUS[INVENTORY_FOREIGN_MANAGER] (2026-12-20T10:00:49+01:00)
+  creation tiers: configmap/tiers-managed created
+-- etat AVANT
+   nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=26 hashUID=46e54ae4ccdf3ca0
+   nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+   tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+   customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+-- sortie reset (rc=1) :
+   2026-12-20T10:00:53.595+01:00 [REFUS] REFUS[INVENTORY_FOREIGN_MANAGER]: objet configmaps/tiers-managed dans 'nereide-app' gere par un autre outil ; aucune mutation.
+   [36;1m[36;1m  31 | [0m … Step "REFUS[$Code]: $Message" 'REFUS'; [36;1mthrow "REFUS[$Code]: $Message"[0m
+   [36;1m[31;1m[31;1m[36;1m     | [31;1mREFUS[INVENTORY_FOREIGN_MANAGER]: objet configmaps/tiers-managed dans[0m
+   => RESULTAT: PASS (cause exacte REFUS[INVENTORY_FOREIGN_MANAGER])
+-- etat APRES
+   nereide-app uid=43efff41-d130-4e81-a394-444c440051fa objets=26 hashUID=46e54ae4ccdf3ca0
+   nereide-tests uid=e54797d6-27c5-41ad-ae38-5b1e295982e9 objets=3 hashUID=def00ee1852a2317
+   tiers-demo uid=e461ca99-40e6-45f1-9c21-1718a94878c8 objets=9 hashUID=d194ef2f6180ac09
+   customresourcedefinition.apiextensions.k8s.io/widgets.tiers.example.com
+  nettoyage: configmap "tiers-managed" deleted from nereide-app namespace
+
+######## FIN 2026-12-20T10:00:54+01:00

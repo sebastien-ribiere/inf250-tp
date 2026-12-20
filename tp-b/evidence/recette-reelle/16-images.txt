@@ -1,0 +1,12 @@
+== 2026-12-20T10:02:01+01:00 identite des images
+-- manifeste pack.json
+9:    "bundle_sha256": "4af212e64dda3bc7b12dbd83a5964acedffa2d3b959c3377e786eebd6e107d96",
+15:    "name": "docker.io/library/busybox",
+17:    "index_digest": "sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+18:    "reference": "busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+19:    "amd64_manifest_digest": "sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a",
+-- imageID reels des conteneurs en cours
+nereide-app/backend-877b5dbb-fk4mk	sha256:6829467b9c16a1c6e24da47133fdfd63f0a297a39d39e3d642c3454b2d03ceb2 => docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+nereide-app/client-allowed-7c97cc5bb6-675f9	sha256:6829467b9c16a1c6e24da47133fdfd63f0a297a39d39e3d642c3454b2d03ceb2 => docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+nereide-app/client-denied-955f65bd6-h2jdx	sha256:6829467b9c16a1c6e24da47133fdfd63f0a297a39d39e3d642c3454b2d03ceb2 => docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+nereide-app/frontend-75b4fc9984-ntx4l	sha256:6829467b9c16a1c6e24da47133fdfd63f0a297a39d39e3d642c3454b2d03ceb2 => docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028

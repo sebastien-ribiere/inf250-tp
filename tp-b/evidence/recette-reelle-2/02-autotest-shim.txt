@@ -1,0 +1,25 @@
+1) sans --kubeconfig :
+BANC REFUS[KUBECONFIG_ABSENT]: kubectl sans --kubeconfig explicite (le contexte global est interdit)
+rc=97
+2) KUBECONFIG global exporte, sans --kubeconfig :
+BANC REFUS[KUBECONFIG_ABSENT]: kubectl sans --kubeconfig explicite (le contexte global est interdit)
+rc=97
+3) --kubeconfig = ~/.kube/config :
+BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/.kube/config' different du kubeconfig prive canonique
+rc=98
+4) kubeconfig canonique mais sans --context :
+BANC REFUS[CONTEXT_ABSENT_OU_ERRONE]: --context '' attendu 'inf250'
+rc=99
+5) bk sans BENCH_KUBECONFIG :
+/home/seb/src/INF250/tp-b-hardening/evidence/recette-reelle-2/bench/bk: line 3: BENCH_KUBECONFIG: parameter null or not set
+rc=1
+2026-12-20T13:58:52+01:00 REFUS(KUBECONFIG_ABSENT) kubectl sans --kubeconfig explicite (le contexte global est interdit) | get ns
+2026-12-20T13:58:52+01:00 REFUS(KUBECONFIG_ABSENT) kubectl sans --kubeconfig explicite (le contexte global est interdit) | get ns
+2026-12-20T13:58:52+01:00 REFUS(KUBECONFIG_NON_CANONIQUE) kubeconfig '/home/seb/.kube/config' different du kubeconfig prive canonique | --kubeconfig /home/seb/.kube/config --context inf250 get ns
+2026-12-20T13:58:52+01:00 REFUS(CONTEXT_ABSENT_OU_ERRONE) --context '' attendu 'inf250' | --kubeconfig /home/seb/src/INF250/base/private-cloud-lab/.work/instances/inf250/kubeconfig get ns
+BANC REFUS[CONTEXT_ABSENT_OU_ERRONE]: --context '' attendu 'inf250'
+rc=99
+(attendu 99: sans --context)
+BANC REFUS[KUBECONFIG_NON_CANONIQUE]: kubeconfig '/home/seb/.kube/config' different du kubeconfig prive canonique
+rc=98
+(attendu 98)
