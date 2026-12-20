@@ -1,0 +1,39 @@
+PASS OPA repond 'true' : DELETE | attendu 200 obtenu 200
+PASS OPA 'true' : action executee | attendu 1 obtenu 1
+PASS OPA repond 'false' : DELETE | attendu 403 obtenu 403
+PASS OPA 'false' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'undefined' : DELETE | attendu 503 obtenu 503
+PASS OPA 'undefined' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'empty' : DELETE | attendu 503 obtenu 503
+PASS OPA 'empty' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'string' : DELETE | attendu 503 obtenu 503
+PASS OPA 'string' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'extra' : DELETE | attendu 503 obtenu 503
+PASS OPA 'extra' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'null' : DELETE | attendu 503 obtenu 503
+PASS OPA 'null' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'garbage' : DELETE | attendu 503 obtenu 503
+PASS OPA 'garbage' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond 'list' : DELETE | attendu 503 obtenu 503
+PASS OPA 'list' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA repond '500' : DELETE | attendu 503 obtenu 503
+PASS OPA '500' : aucune action executee | attendu (7, 1) obtenu (7, 1)
+PASS OPA lent (>2 s) : 503 | attendu 503 obtenu 503
+PASS duree reelle du timeout PEP entre 1,8 et 4,5 s | attendu True obtenu True
+   duree mesuree: 2004 ms
+PASS jeton signature falsifiee (payload modifie) => 401 | attendu 401 obtenu 401
+PASS jeton expire => 401 | attendu 401 obtenu 401
+PASS jeton mauvaise audience => 401 | attendu 401 obtenu 401
+PASS jeton mauvais issuer => 401 | attendu 401 obtenu 401
+PASS jeton kid inconnu => 401 | attendu 401 obtenu 401
+PASS jeton alg none => 401 | attendu 401 obtenu 401
+PASS jeton jeton illisible => 401 | attendu 401 obtenu 401
+PASS anonyme => 401 | attendu 401 obtenu 401
+PASS en-tetes d'identite client : entree PDP issue du jeton seul | attendu ('lea.lecteur', ['reader']) obtenu ('lea.lecteur', ['reader'])
+PASS en-tetes forges + decision deny => 403 | attendu 403 obtenu 403
+PASS identite non conforme (injection CRLF dans le nom) => 401 | attendu 401 obtenu 401
+PASS IdP arrete, cle en cache : jeton valide accepte | attendu 200 obtenu 200
+PASS IdP arrete, kid inconnu : refus (503 ou 401, jamais 200) | attendu True obtenu True
+PASS PDP arrete : 503 | attendu 503 obtenu 503
+
+36/36 PASS (SIMULE : doubles, hors cluster)

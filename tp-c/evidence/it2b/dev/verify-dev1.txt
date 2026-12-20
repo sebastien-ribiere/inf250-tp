@@ -1,0 +1,9 @@
+2026-12-20T15:14:39.043+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T15:14:39.503+01:00 [INFO] ressources suivies : backend pod backend-5cfd698c67-vpr5f UID f0669657-647f-4b97-a45c-d258d6bc1ef1 (generation 1) ; client pod client-6bddd76669-56llg UID b19b1255-90b8-47dc-836b-ebdb650554a3
+2026-12-20T15:14:39.571+01:00 [INFO] variante attendue : after ; politique initiale : 424 caracteres
+2026-12-20T15:14:43.535+01:00 [INFO] --- S0 : refus effectif sans politique et au demarrage du PDP (la readiness ne prouve rien)
+15:14:45 PASS S0.1   PDP 'pret' (readiness) alors qu'aucune politique n'est chargee | attendu=PDP_READY observe=PDP_READY
+15:14:49 PASS S0.2   gestionnaire DELETE sans politique => refus 503 (jamais 200) | attendu=503 observe=503  (why=pdp-error-no-result)
+15:14:53 PASS S0.3   lecteur GET sans politique => 503 | attendu=503 observe=503  (why=pdp-error-no-result)
+2026-12-20T15:14:58.423+01:00 [INFO] restauration de la politique initiale
+[31;1mverify.ps1: [31;1mThe property 'Count' cannot be found on this object. Verify that the property exists.[0m

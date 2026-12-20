@@ -1,0 +1,21 @@
+# Politique PDP (Kyverno ValidatingPolicy, mode HTTP). SPIKE.
+# NB: sans policy qui matche, kyverno-authz v0.4.0 AUTORISE (source=default) => deny catch-all explicite ici.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: orders-authz
+spec:
+  evaluation:
+    mode: HTTP
+  variables:
+  - name: roles
+    expression: |
+      size(object.attributes.Header("x-authz-roles")) > 0 ? object.attributes.Header("x-authz-roles")[0].split(",") : []
+  validations:
+  - expression: >
+      (object.attributes.method == "GET" && object.attributes.path.startsWith("/orders/")
+        && (variables.roles.exists(r, r == "reader") || variables.roles.exists(r, r == "manager")))
+      || (object.attributes.method == "DELETE" && object.attributes.path.startsWith("/orders/")
+        && variables.roles.exists(r, r == "manager"))
+      ? http.Allowed().Response()
+      : http.Denied("not allowed").Response()

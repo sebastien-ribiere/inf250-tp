@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-20T16:01:47.6927530+01:00",
+  "pdp": "OPA 1.23.3-static",
+  "cases": [
+    {
+      "status": 200,
+      "body": "{}",
+      "case": "A_politique_absente"
+    },
+    {
+      "status": 200,
+      "body": "{\"result\":false}",
+      "case": "B_default_false_sans_regle"
+    },
+    {
+      "status": 200,
+      "body": "{\"result\":false}",
+      "case": "C_corrige_lecteur_DELETE"
+    },
+    {
+      "status": 200,
+      "body": "{\"result\":true}",
+      "case": "D_corrige_gestionnaire_DELETE"
+    }
+  ],
+  "verdict": {
+    "absence_de_decision": "{}",
+    "deny_explicite": "{\"result\":false}",
+    "allow_explicite": "{\"result\":true}",
+    "trois_reponses_distinctes": true,
+    "absence_n_est_pas_allow": true,
+    "pep_n_accepte_que": "{\"result\": true} exact"
+  }
+}

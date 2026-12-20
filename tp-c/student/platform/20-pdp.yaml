@@ -1,0 +1,37 @@
+# PDP : Open Policy Agent (OPA) en mode serveur HTTP. Politique Rego lue depuis la ConfigMap 'opa-policy' (cle policy.rego, montee par subPath :
+# un montage de dossier ConfigMap expose des liens '..data' qui feraient charger le fichier en double), chargee AVANT l'ecoute.
+# La readiness (/health) NE prouve PAS qu'une politique est chargee : c'est le PEP qui exige un {"result": true} explicite.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: pdp}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/name: pdp, inf250.cesi/pack: tp-c-zerotrust}}
+  template:
+    metadata: {labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: pdp}}
+    spec:
+      serviceAccountName: pdp
+      automountServiceAccountToken: false
+      containers:
+      - name: opa
+        image: openpolicyagent/opa:1.23.3-static@sha256:897ef5d4b6620fdefbf24cc2bcb82d1fddc66d0f89235f4ca723710b722323a2
+        args: [run, --server, "--addr=0.0.0.0:8181", --log-level=info, --skip-version-check, /policies/policy.rego]
+        ports: [{name: opa, containerPort: 8181}]
+        readinessProbe: {httpGet: {path: /health, port: opa}, periodSeconds: 2, failureThreshold: 30}
+        livenessProbe: {httpGet: {path: /health, port: opa}, periodSeconds: 10}
+        resources: {requests: {cpu: 50m, memory: 32Mi}, limits: {cpu: 500m, memory: 128Mi}}
+        securityContext: {runAsNonRoot: true, runAsUser: 1000, privileged: false, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, seccompProfile: {type: RuntimeDefault}}
+        volumeMounts: [{name: policies, mountPath: /policies/policy.rego, subPath: policy.rego, readOnly: true}]
+      volumes: [{name: policies, configMap: {name: opa-policy}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+spec:
+  selector: {app.kubernetes.io/name: pdp, inf250.cesi/pack: tp-c-zerotrust}
+  ports: [{name: opa, port: 8181, targetPort: opa}]

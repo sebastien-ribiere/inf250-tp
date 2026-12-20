@@ -1,0 +1,14 @@
+# VARIANTE DE DEMONSTRATION : policy qui ne matche que /orders/* (pas de deny catch-all).
+# Montre le piege : aucune policy ne matche => kyverno-authz v0.4.0 repond ALLOW (source=default).
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: orders-authz
+spec:
+  evaluation:
+    mode: HTTP
+  matchConditions:
+  - name: only-orders
+    expression: object.attributes.path.startsWith("/orders/")
+  validations:
+  - expression: http.Denied("not allowed").Response()

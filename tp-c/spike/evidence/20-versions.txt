@@ -1,0 +1,9 @@
+# versions/digests relevés 2026-12-20T14:40:47+01:00 sur inf250-c
+    "gitVersion": "v1.36.0",
+    "gitVersion": "v1.34.0",
+kyverno/kyverno-authz-server-789cc5b86b-9g7tv	ghcr.io/kyverno/kyverno-authz:v0.4.0 ghcr.io/kyverno/kyverno-authz@sha256:6e0f0f57e557357929570f3329557029e659ce82ccab58cb04c4fbb115d9680d
+kyverno/kyverno-authz-server-validation-667dc7fdb4-6crrq	ghcr.io/kyverno/kyverno-authz:v0.4.0 ghcr.io/kyverno/kyverno-authz@sha256:6e0f0f57e557357929570f3329557029e659ce82ccab58cb04c4fbb115d9680d
+orders/orders-backend-6b88f76cf9-sw6v4	sha256:89566be1960185b4cdb3d5c2173d134ad681de75909305f41d554cfeca76aa13 docker.io/library/python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+NAME                	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART                      	APP VERSION
+kyverno-authz-server	kyverno  	2       	2026-12-20 14:35:44.050251568 +0100 CET	deployed	kyverno-authz-server-v0.4.0	v0.4.0     
+v1 v1alpha1 v1beta1

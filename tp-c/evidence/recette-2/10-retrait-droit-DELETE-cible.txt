@@ -1,0 +1,8 @@
+2026-12-20T16:01:48.287+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+PASS R.1 avant retrait : gestionnaire DELETE NRD-1004 | attendu=200 observe=200 
+PASS R.2 apres retrait de la regle DELETE : gestionnaire DELETE NRD-1005 | attendu=403 observe=403 why=pdp-deny ; PDP recharge en 1.9s
+PASS R.3 lecture inchangee (gestionnaire GET) | attendu=200 observe=200 
+PASS R.4 lecteur GET inchange | attendu=200 observe=200 
+PASS R.5 meme pod backend (UID) et meme generation : aucun redeploiement | attendu=a47ac729-7a6d-49f2-aeb1-fc24b6846f99/1 observe=a47ac729-7a6d-49f2-aeb1-fc24b6846f99/1 
+PASS R.6 la commande NRD-1005 existe toujours | attendu=True observe=True 
+PASS R.7 droit retabli : gestionnaire DELETE NRD-1005 | attendu=200 observe=200 

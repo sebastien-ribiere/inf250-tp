@@ -1,0 +1,14 @@
+# kubeconfig utilisateur AVANT (2026-12-20T14:32:36+01:00)
+db5c46ff73f4fb075e3015a165be820a8f24a840fd4f2905012ae141719afadb  /home/seb/.kube/config
+mtime_epoch=1797751232 mtime=2026-12-20 08:20:32.672665971 +0100 size=2505
+# docker ps AVANT
+pcl-recette-linux Up 7 hours
+guildops-tp01-app-1 Up 19 hours (healthy)
+guildops-tp01-db-1 Up 19 hours (healthy)
+forge-zulip-database-1 Up 19 hours
+forge-zulip-rabbitmq-1 Up 19 hours
+forge-zulip-redis-1 Up 19 hours
+forge-zulip-memcached-1 Up 19 hours
+{"invalid":[],"valid":[{"Name":"chaos-lab","Status":"Stopped","Config":{"Name":"chaos-lab","KeepContext":false,"EmbedCerts":false,"MinikubeISO":"","KicBaseImage":"gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24","Memory":6144,"CPUs":4,"DiskSize":30720,"Driver":"docker","HyperkitVpnKitSock":"","HyperkitVSockPorts":[],"DockerEnv":null,"ContainerVolumeMounts":null,"InsecureRegistry":null,"RegistryMirror":[],"HostOnlyCIDR":"192.168.59.1/24","HypervVirtualSwitch":"","HypervUseExternalSwitch":false,"HypervExternalAdapter":"","KVMNetwork":"d
+# socle SHA
+1a89797346a9c21337324fa838ecb510d1fa957d

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "R.1",
+    "title": "avant retrait : gestionnaire DELETE NRD-1004",
+    "expected": "200",
+    "observed": "200",
+    "pass": true,
+    "detail": "",
+    "at": "2026-12-20T16:01:57.2406472+01:00"
+  },
+  {
+    "id": "R.2",
+    "title": "apres retrait de la regle DELETE : gestionnaire DELETE NRD-1005",
+    "expected": "403",
+    "observed": "403",
+    "pass": true,
+    "detail": "why=pdp-deny ; PDP recharge en 1.9s",
+    "at": "2026-12-20T16:02:02.5833200+01:00"
+  },
+  {
+    "id": "R.3",
+    "title": "lecture inchangee (gestionnaire GET)",
+    "expected": "200",
+    "observed": "200",
+    "pass": true,
+    "detail": "",
+    "at": "2026-12-20T16:02:06.1314905+01:00"
+  },
+  {
+    "id": "R.4",
+    "title": "lecteur GET inchange",
+    "expected": "200",
+    "observed": "200",
+    "pass": true,
+    "detail": "",
+    "at": "2026-12-20T16:02:09.6291856+01:00"
+  },
+  {
+    "id": "R.5",
+    "title": "meme pod backend (UID) et meme generation : aucun redeploiement",
+    "expected": "a47ac729-7a6d-49f2-aeb1-fc24b6846f99/1",
+    "observed": "a47ac729-7a6d-49f2-aeb1-fc24b6846f99/1",
+    "pass": true,
+    "detail": "",
+    "at": "2026-12-20T16:02:09.7706175+01:00"
+  },
+  {
+    "id": "R.6",
+    "title": "la commande NRD-1005 existe toujours",
+    "expected": "True",
+    "observed": "True",
+    "pass": true,
+    "detail": "",
+    "at": "2026-12-20T16:02:13.0534055+01:00"
+  },
+  {
+    "id": "R.7",
+    "title": "droit retabli : gestionnaire DELETE NRD-1005",
+    "expected": "200",
+    "observed": "200",
+    "pass": true,
+    "detail": "",
+    "at": "2026-12-20T16:02:17.4155444+01:00"
+  }
+]

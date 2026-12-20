@@ -1,0 +1,12 @@
+# Objets a portee CLUSTER du pack (le CRD est vendu dans crds/ et cree par install.ps1). Suivis par UID dans le marqueur.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: nereide-pdp-policies-reader, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+rules:
+- {apiGroups: [policies.kyverno.io], resources: [validatingpolicies], verbs: [get, list, watch]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: nereide-pdp-policies-reader, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: nereide-pdp-policies-reader}
+subjects: [{kind: ServiceAccount, name: pdp, namespace: nereide-pdp}]

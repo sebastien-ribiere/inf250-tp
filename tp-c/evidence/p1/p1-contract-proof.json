@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-20T14:58:48.1907346+01:00",
+  "pdp": "kyverno-authz v0.4.0 (HTTP, nestedRequest)",
+  "cases": [
+    {
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "0"
+        ]
+      ],
+      "body_hex": "",
+      "body_text": "",
+      "digest": "ab0b74adec1ed1d16bb4bb83ee3438fb3441c0655c87ba3449c806ca10f74060",
+      "case": "A_aucune_politique"
+    },
+    {
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "0"
+        ]
+      ],
+      "body_hex": "",
+      "body_text": "",
+      "digest": "ab0b74adec1ed1d16bb4bb83ee3438fb3441c0655c87ba3449c806ca10f74060",
+      "case": "B_allow_explicite_Allowed()"
+    },
+    {
+      "status": 200,
+      "headers": [
+        [
+          "content-length",
+          "0"
+        ]
+      ],
+      "body_hex": "",
+      "body_text": "",
+      "digest": "ab0b74adec1ed1d16bb4bb83ee3438fb3441c0655c87ba3449c806ca10f74060",
+      "case": "D_politique_sans_correspondance"
+    },
+    {
+      "status": 403,
+      "headers": [
+        [
+          "content-length",
+          "11"
+        ],
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ]
+      ],
+      "body_hex": "6e6f7420616c6c6f776564",
+      "body_text": "not allowed",
+      "digest": "9b784df72fb841e127f73fe7a398ab069508a3b4b24320e68bf7ec4a776b194a",
+      "case": "C_deny_explicite"
+    },
+    {
+      "status": 500,
+      "headers": [
+        [
+          "content-length",
+          "22"
+        ],
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ]
+      ],
+      "body_hex": "696e646578206f7574206f6620626f756e64733a2030",
+      "body_text": "index out of bounds: 0",
+      "digest": "c8378b26f717a2fedfd74f47469041fc991b62a0c71f0d2070aecc521dfd71cb",
+      "case": "E_erreur_CEL_a_l_execution"
+    }
+  ],
+  "verdict": {
+    "absence_de_decision_identique_a_allow_explicite": true,
+    "comparaisons": {
+      "A==B": true,
+      "A==D": true,
+      "B==D": true
+    },
+    "deny_distinguable": true,
+    "erreur_distinguable": true
+  },
+  "startup": {
+    "probes": 1040,
+    "afterPodDeletion": "403=1000, ConnectionRefusedError=13, TimeoutError=8",
+    "okWhileDenyAllLoaded": 0,
+    "firstOkAt": null,
+    "podDeletedAt": 1797775088.822
+  }
+}

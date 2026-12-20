@@ -1,0 +1,4 @@
+nereide-app/backend-5f46ff7d4f-ll5d8	docker.io/library/python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+nereide-app/client-6bddd76669-rvg86	docker.io/library/python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+nereide-idp/keycloak-c6c5c98bc-wtckf	quay.io/keycloak/keycloak@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+nereide-pdp/pdp-6b7b594744-b6kpm	ghcr.io/kyverno/kyverno-authz@sha256:6e0f0f57e557357929570f3329557029e659ce82ccab58cb04c4fbb115d9680d

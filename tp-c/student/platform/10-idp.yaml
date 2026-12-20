@@ -1,0 +1,38 @@
+# IdP : Keycloak (mode DEV, H2 en memoire/emptyDir : jetable). Realm importe depuis un fichier ; AUCUN compte administrateur cree.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: keycloak, namespace: nereide-idp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: keycloak, namespace: nereide-idp, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: keycloak}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/name: keycloak, inf250.cesi/pack: tp-c-zerotrust}}
+  template:
+    metadata: {labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: keycloak}}
+    spec:
+      serviceAccountName: keycloak
+      automountServiceAccountToken: false
+      containers:
+      - name: keycloak
+        image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+        args: [start-dev, --import-realm]
+        env:
+        - {name: KC_HOSTNAME, value: "http://keycloak.nereide-idp.svc.cluster.local:8080"}
+        - {name: KC_HTTP_ENABLED, value: "true"}
+        - {name: JAVA_OPTS_KC_HEAP, value: "-Xms256m -Xmx640m"}
+        ports: [{name: http, containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /realms/nereide, port: http}, periodSeconds: 5, failureThreshold: 60}
+        resources: {requests: {cpu: 200m, memory: 512Mi}, limits: {cpu: "1", memory: 1Gi}}
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}, seccompProfile: {type: RuntimeDefault}}
+        volumeMounts: [{name: realm, mountPath: /opt/keycloak/data/import, readOnly: true}]
+      volumes: [{name: realm, configMap: {name: keycloak-realm}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: keycloak, namespace: nereide-idp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+spec:
+  selector: {app.kubernetes.io/name: keycloak, inf250.cesi/pack: tp-c-zerotrust}
+  ports: [{name: http, port: 8080, targetPort: http}]

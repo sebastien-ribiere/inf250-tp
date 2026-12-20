@@ -1,0 +1,26 @@
+2026-12-20T15:47:40.702+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T15:47:40.952+01:00 [INFO] creation exclusive des namespaces (installId e5e6c05b-84ac-4f96-a707-a51144010cf8)
+2026-12-20T15:47:41.843+01:00 [INFO] ConfigMaps (realm Keycloak, code du PEP, sonde de test) et politique initiale VIDE (aucune regle chargee)
+2026-12-20T15:47:42.280+01:00 [INFO] application des manifestes de platform/ (hors namespaces)
+serviceaccount/keycloak created
+deployment.apps/keycloak created
+service/keycloak created
+serviceaccount/pdp created
+deployment.apps/pdp created
+service/pdp created
+serviceaccount/backend created
+deployment.apps/backend created
+service/backend created
+deployment.apps/client created
+networkpolicy.networking.k8s.io/default-deny-ingress created
+networkpolicy.networking.k8s.io/allow-keycloak-from-app created
+networkpolicy.networking.k8s.io/default-deny-ingress created
+networkpolicy.networking.k8s.io/allow-pdp-from-backend-only created
+networkpolicy.networking.k8s.io/default-deny-ingress created
+networkpolicy.networking.k8s.io/allow-backend-from-client created
+Waiting for deployment "keycloak" rollout to finish: 0 of 1 updated replicas are available...
+deployment "keycloak" successfully rolled out
+deployment "pdp" successfully rolled out
+deployment "backend" successfully rolled out
+deployment "client" successfully rolled out
+2026-12-20T15:48:45.023+01:00 [OK] plateforme 'tp-c-zerotrust' deployee sur 'inf250-c' en 64.1 s. AUCUNE politique chargee : tout acces authentifie est refuse (503) tant qu'une politique n'est pas appliquee avec apply-policy.ps1.

@@ -1,0 +1,2 @@
+2026-12-20T15:26:46.201+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T15:26:48.172+01:00 [OK] politique appliquee en 1.6 s (PDP redemarre ; backend non redeploye).

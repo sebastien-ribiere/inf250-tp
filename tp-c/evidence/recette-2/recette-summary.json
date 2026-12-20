@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-20T16:03:30.5260157+01:00",
+  "instance": "inf250-c",
+  "allOk": true,
+  "kubeconfigGlobalUnchanged": true,
+  "steps": [
+    {
+      "step": "doubles-pep-SIMULE",
+      "exit": 0,
+      "ok": true,
+      "seconds": 3.2,
+      "log": "01-doubles-pep-SIMULE.txt",
+      "at": "2026-12-20T15:47:36.3677172+01:00"
+    },
+    {
+      "step": "test-fuite",
+      "exit": 0,
+      "ok": true,
+      "seconds": 0.4,
+      "log": "02-test-fuite.txt",
+      "at": "2026-12-20T15:47:39.6011070+01:00"
+    },
+    {
+      "step": "test-refus-ciblage",
+      "exit": 0,
+      "ok": true,
+      "seconds": 0.3,
+      "log": "03-test-refus-ciblage.txt",
+      "at": "2026-12-20T15:47:39.9643855+01:00"
+    },
+    {
+      "step": "install-plateforme",
+      "exit": 0,
+      "ok": true,
+      "seconds": 64.8,
+      "log": "04-install-plateforme.txt",
+      "at": "2026-12-20T15:47:40.2208826+01:00"
+    },
+    {
+      "step": "apply-starter",
+      "exit": 0,
+      "ok": true,
+      "seconds": 1.9,
+      "log": "05-apply-starter.txt",
+      "at": "2026-12-20T15:48:45.0604034+01:00"
+    },
+    {
+      "step": "verify-AVANT-starter",
+      "exit": 0,
+      "ok": true,
+      "seconds": 373.4,
+      "log": "06-verify-AVANT-starter.txt",
+      "at": "2026-12-20T15:48:46.9420829+01:00"
+    },
+    {
+      "step": "apply-corrige",
+      "exit": 0,
+      "ok": true,
+      "seconds": 2.1,
+      "log": "07-apply-corrige.txt",
+      "at": "2026-12-20T15:55:00.3563982+01:00"
+    },
+    {
+      "step": "verify-APRES-corrige",
+      "exit": 0,
+      "ok": true,
+      "seconds": 388.3,
+      "log": "08-verify-APRES-corrige.txt",
+      "at": "2026-12-20T15:55:02.4100231+01:00"
+    },
+    {
+      "step": "preuve-contrat-OPA-P1",
+      "exit": 0,
+      "ok": true,
+      "seconds": 17.1,
+      "log": "09-preuve-contrat-OPA-P1.txt",
+      "at": "2026-12-20T16:01:30.7354701+01:00"
+    },
+    {
+      "step": "retrait-droit-DELETE-cible",
+      "exit": 0,
+      "ok": true,
+      "seconds": 29.7,
+      "log": "10-retrait-droit-DELETE-cible.txt",
+      "at": "2026-12-20T16:01:47.8280127+01:00"
+    },
+    {
+      "step": "reset-par-UID",
+      "exit": 0,
+      "ok": true,
+      "seconds": 73.0,
+      "log": "11-reset-par-UID.txt",
+      "at": "2026-12-20T16:02:17.5221033+01:00"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+2026-12-20T16:01:31.244+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T16:01:35.091+01:00 [INFO] [A_politique_absente] statut=200 corps={}
+2026-12-20T16:01:39.947+01:00 [INFO] [B_default_false_sans_regle] statut=200 corps={"result":false}
+2026-12-20T16:01:44.896+01:00 [INFO] [C_corrige_lecteur_DELETE] statut=200 corps={"result":false}
+2026-12-20T16:01:47.690+01:00 [INFO] [D_corrige_gestionnaire_DELETE] statut=200 corps={"result":true}
+2026-12-20T16:01:47.692+01:00 [OK] VERDICT : absence de decision ({}) != allow explicite ({"result":true}) : True ; 3 reponses distinctes : True

@@ -1,0 +1,119 @@
+##### 2026-12-20T14:37:56+01:00 avant reset backend
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=GET path=/orders/2 sub=alice roles=['reader'] decision=allow
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=DELETE path=/orders/2 sub=bob roles=['manager'] decision=error
+ACCESS 127.0.0.1 "DELETE /orders/2 HTTP/1.1" 503 -
+PDP method=GET path=/orders/2 sub=alice roles=['reader'] decision=error
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 503 -
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 401 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=GET path=/orders/2 sub=alice roles=['reader'] decision=allow
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+##### 2026-12-20T14:38:42+01:00 avant reset backend
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=GET path=/orders/1 sub=alice roles=['reader'] decision=allow
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 200 -
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 401 -
+PDP method=DELETE path=/orders/1 sub=alice roles=['reader'] decision=deny
+ACCESS 127.0.0.1 "DELETE /orders/1 HTTP/1.1" 403 -
+PDP method=DELETE path=/orders/2 sub=bob roles=['manager'] decision=allow
+PROTECTED_ACTION_EXECUTED DELETE order=2 by=bob
+ACCESS 127.0.0.1 "DELETE /orders/2 HTTP/1.1" 200 -
+PDP method=PATCH path=/orders/1 sub=alice roles=['reader'] decision=deny
+ACCESS 127.0.0.1 "PATCH /orders/1 HTTP/1.1" 403 -
+PDP method=GET path=/admin/secrets sub=bob roles=['manager'] decision=deny
+ACCESS 127.0.0.1 "GET /admin/secrets HTTP/1.1" 403 -
+PDP method=GET path=/orders/1 sub=eve roles=['intern'] decision=deny
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 403 -
+PDP method=GET path=/orders/1 sub=zed roles=[] decision=deny
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 403 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=PATCH path=/unknown/x sub=alice roles=['reader'] decision=allow
+ACCESS 127.0.0.1 "PATCH /unknown/x HTTP/1.1" 404 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=PATCH path=/unknown/x sub=alice roles=['reader'] decision=deny
+ACCESS 127.0.0.1 "PATCH /unknown/x HTTP/1.1" 403 -
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 401 -
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 401 -
+ACCESS 127.0.0.1 "GET /orders/1 HTTP/1.1" 401 -
+PDP method=DELETE path=/orders/1 sub=alice roles=['reader'] decision=deny
+ACCESS 127.0.0.1 "DELETE /orders/1 HTTP/1.1" 403 -
+ACCESS 127.0.0.1 "DELETE /orders/1 HTTP/1.1" 401 -
+PDP method=DELETE path=/orders/1 sub=bob roles=['manager'] decision=allow
+PROTECTED_ACTION_EXECUTED DELETE order=1 by=bob
+ACCESS 127.0.0.1 "DELETE /orders/1 HTTP/1.1" 200 -
+##### 2026-12-20T14:39:27+01:00 avant reset backend
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=DELETE path=/orders/1 sub=bob roles=['manager'] decision=deny
+ACCESS 127.0.0.1 "DELETE /orders/1 HTTP/1.1" 403 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=DELETE path=/orders/1 sub=bob roles=['manager'] decision=allow
+PROTECTED_ACTION_EXECUTED DELETE order=1 by=bob
+ACCESS 127.0.0.1 "DELETE /orders/1 HTTP/1.1" 200 -
+##### 2026-12-20T14:40:21+01:00 fin
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=GET path=/orders/2 sub=alice roles=['reader'] decision=allow
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=DELETE path=/orders/2 sub=bob roles=['manager'] decision=error
+ACCESS 127.0.0.1 "DELETE /orders/2 HTTP/1.1" 503 -
+PDP method=GET path=/orders/2 sub=alice roles=['reader'] decision=error
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 503 -
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 401 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+ACCESS 10.244.147.0 "GET /healthz HTTP/1.1" 200 -
+PDP method=GET path=/orders/2 sub=alice roles=['reader'] decision=allow
+ACCESS 127.0.0.1 "GET /orders/2 HTTP/1.1" 200 -

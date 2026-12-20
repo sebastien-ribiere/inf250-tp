@@ -1,0 +1,58 @@
+[2026-12-20T14:37:51+01:00] === contexte : node/inf250-c ; PDP image: ghcr.io/kyverno/kyverno-authz:v0.4.0
+[2026-12-20T14:38:32+01:00] === 1. decision fondee sur identite ET action
+[2026-12-20T14:38:32+01:00]   lecteur alice : GET /orders/1 -> HTTP 200 {"id": "1", "item": "epee"}
+[2026-12-20T14:38:32+01:00]   => PASS (attendu 200)
+[2026-12-20T14:38:32+01:00]   anonyme : GET /orders/1 -> HTTP 401 {"error": "authentification requise ou jeton invalide"}
+[2026-12-20T14:38:32+01:00]   => PASS (attendu 401)
+[2026-12-20T14:38:32+01:00] === 2. action non autorisee refusee (lecteur DELETE)
+[2026-12-20T14:38:32+01:00]   lecteur alice : DELETE /orders/1 -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:32+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:32+01:00]   => PASS : aucune execution protegee pour alice (log backend)
+[2026-12-20T14:38:32+01:00]   gestionnaire bob (controle positif) : DELETE /orders/2 -> HTTP 200 {"deleted": "2"}
+[2026-12-20T14:38:33+01:00]   => PASS (attendu 200)
+[2026-12-20T14:38:33+01:00] === 3. refus par defaut
+[2026-12-20T14:38:33+01:00]   lecteur PATCH (aucune regle) : PATCH /orders/1 -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:33+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:33+01:00]   gestionnaire GET chemin hors regles : GET /admin/secrets -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:33+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:33+01:00]   role inconnu GET : GET /orders/1 -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:33+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:33+01:00]   aucun role GET : GET /orders/1 -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:33+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:33+01:00] --- piege : policy SANS catch-all (aucune policy ne matche) => ALLOW par defaut cote PDP
+[2026-12-20T14:38:37+01:00]   lecteur PATCH /unknown, policy partielle : PATCH /unknown/x -> HTTP 404 {"error": "inconnu"}
+[2026-12-20T14:38:37+01:00]   (backend: PDP method=PATCH path=/unknown/x sub=alice roles=['reader'] decision=allow) => ALLOW par defaut observe si decision=allow
+[2026-12-20T14:38:41+01:00]   idem apres restauration du catch-all : PATCH /unknown/x -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:41+01:00] === criteres voisins (preuves de faisabilite, criteres du TP NON acquis a ce stade)
+[2026-12-20T14:38:41+01:00]   jeton expire : GET /orders/1 -> HTTP 401 {"error": "authentification requise ou jeton invalide"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 401)
+[2026-12-20T14:38:41+01:00]   jeton signature alteree : GET /orders/1 -> HTTP 401 {"error": "authentification requise ou jeton invalide"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 401)
+[2026-12-20T14:38:41+01:00]   jeton alg=none : GET /orders/1 -> HTTP 401 {"error": "authentification requise ou jeton invalide"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 401)
+[2026-12-20T14:38:41+01:00]   usurpation en-tetes (lecteur + x-authz-roles: manager) : DELETE /orders/1 -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 403)
+[2026-12-20T14:38:41+01:00]   usurpation en-tetes (anonyme + x-authz-roles: manager) : DELETE /orders/1 -> HTTP 401 {"error": "authentification requise ou jeton invalide"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 401)
+[2026-12-20T14:38:41+01:00]   gestionnaire DELETE avant retrait de droit : DELETE /orders/1 -> HTTP 200 {"deleted": "1"}
+[2026-12-20T14:38:41+01:00]   => PASS (attendu 200)
+[2026-12-20T14:39:23+01:00]   gestionnaire DELETE apres retrait du droit dans la policy (backend NON redeploye : pod 90a7d26b-a958-4d4f-8532-4998c26f7a9c == 90a7d26b-a958-4d4f-8532-4998c26f7a9c) : DELETE /orders/1 -> HTTP 403 {"error": "action non autorisee"}
+[2026-12-20T14:39:23+01:00]   => PASS (attendu 403)
+[2026-12-20T14:39:23+01:00]   => PASS : meme pod backend avant/apres changement de policy
+[2026-12-20T14:39:27+01:00]   gestionnaire DELETE apres restauration : DELETE /orders/1 -> HTTP 200 {"deleted": "1"}
+[2026-12-20T14:39:27+01:00]   => PASS (attendu 200)
+[2026-12-20T14:39:27+01:00] === 4. fail closed : PDP arrete
+[2026-12-20T14:40:06+01:00]   PDP up : lecteur GET /orders/2 : GET /orders/2 -> HTTP 200 {"id": "2", "item": "bouclier"}
+[2026-12-20T14:40:06+01:00]   => PASS (attendu 200)
+[2026-12-20T14:40:07+01:00]   PDP arrete : No resources found in kyverno namespace.
+[2026-12-20T14:40:08+01:00]   gestionnaire DELETE /orders/2 (PDP arrete) : DELETE /orders/2 -> HTTP 503 {"error": "PDP indisponible : refus (fail closed)"}
+[2026-12-20T14:40:08+01:00]   => PASS (attendu 503)
+[2026-12-20T14:40:08+01:00]   lecteur GET /orders/2 (PDP arrete) : GET /orders/2 -> HTTP 503 {"error": "PDP indisponible : refus (fail closed)"}
+[2026-12-20T14:40:08+01:00]   => PASS (attendu 503)
+[2026-12-20T14:40:08+01:00]   anonyme (PDP arrete) : GET /orders/2 -> HTTP 401 {"error": "authentification requise ou jeton invalide"}
+[2026-12-20T14:40:08+01:00]   => PASS (attendu 401)
+[2026-12-20T14:40:08+01:00]   => PASS : aucune action protegee executee pendant l'indisponibilite (log backend)
+[2026-12-20T14:40:21+01:00]   PDP restaure : lecteur GET /orders/2 (la commande 2 existe toujours) : GET /orders/2 -> HTTP 200 {"id": "2", "item": "bouclier"}
+[2026-12-20T14:40:21+01:00]   => PASS (attendu 200)
+[2026-12-20T14:40:21+01:00] === bilan : 0 echec(s)

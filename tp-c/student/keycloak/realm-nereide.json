@@ -1,0 +1,23 @@
+{
+  "realm": "nereide", "enabled": true, "sslRequired": "none", "accessTokenLifespan": 300,
+  "registrationAllowed": false, "bruteForceProtected": false,
+  "roles": { "realm": [ {"name": "reader", "description": "Lecteur de commandes"}, {"name": "manager", "description": "Gestionnaire de commandes"} ] },
+  "users": [
+    { "username": "lea.lecteur", "enabled": true, "emailVerified": true, "firstName": "Lea", "lastName": "Lecteur", "email": "lea.lecteur@nereide.invalid",
+      "credentials": [ {"type": "password", "value": "lea-tp-only", "temporary": false} ], "realmRoles": ["reader"] },
+    { "username": "marc.gestionnaire", "enabled": true, "emailVerified": true, "firstName": "Marc", "lastName": "Gestionnaire", "email": "marc.gestionnaire@nereide.invalid",
+      "credentials": [ {"type": "password", "value": "marc-tp-only", "temporary": false} ], "realmRoles": ["reader", "manager"] },
+    { "username": "sam.sansrole", "enabled": true, "emailVerified": true, "firstName": "Sam", "lastName": "Sansrole", "email": "sam.sansrole@nereide.invalid",
+      "credentials": [ {"type": "password", "value": "sam-tp-only", "temporary": false} ], "realmRoles": [] }
+  ],
+  "clients": [
+    { "clientId": "nereide-web", "enabled": true, "publicClient": true, "directAccessGrantsEnabled": true, "standardFlowEnabled": false,
+      "protocolMappers": [ { "name": "aud-nereide-api", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+        "config": { "included.custom.audience": "nereide-api", "access.token.claim": "true", "id.token.claim": "false" } } ] },
+    { "clientId": "nereide-short", "enabled": true, "publicClient": true, "directAccessGrantsEnabled": true, "standardFlowEnabled": false,
+      "attributes": { "access.token.lifespan": "5" },
+      "protocolMappers": [ { "name": "aud-nereide-api", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+        "config": { "included.custom.audience": "nereide-api", "access.token.claim": "true", "id.token.claim": "false" } } ] },
+    { "clientId": "nereide-noaud", "enabled": true, "publicClient": true, "directAccessGrantsEnabled": true, "standardFlowEnabled": false }
+  ]
+}

@@ -1,0 +1,46 @@
+# PDP : Kyverno Authz Server v0.4.0, mode HTTP, source de politiques = ValidatingPolicy (mode HTTP) du cluster.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+rules:
+- {apiGroups: [""], resources: [events], verbs: [create]}
+- {apiGroups: [""], resources: [secrets], verbs: [get, list, watch]}
+- {apiGroups: [coordination.k8s.io], resources: [leases], verbs: [create, get, update]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: pdp}
+subjects: [{kind: ServiceAccount, name: pdp, namespace: nereide-pdp}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: pdp}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/name: pdp, inf250.cesi/pack: tp-c-zerotrust}}
+  template:
+    metadata: {labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: pdp}}
+    spec:
+      serviceAccountName: pdp
+      containers:
+      - name: server
+        image: ghcr.io/kyverno/kyverno-authz@sha256:6e0f0f57e557357929570f3329557029e659ce82ccab58cb04c4fbb115d9680d
+        args: [serve, http, authz-server, --probes-address=:9080, --metrics-address=:9082, --kube-policy-source=true,
+               --server-address=:9081, --nested-request=true, --allow-insecure-registry=false]
+        ports: [{name: authz, containerPort: 9081}, {name: probes, containerPort: 9080}]
+        startupProbe: {httpGet: {path: /livez, port: 9080}, failureThreshold: 20, periodSeconds: 3}
+        readinessProbe: {httpGet: {path: /readyz, port: 9080}, periodSeconds: 5}
+        resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 384Mi}}
+        securityContext: {runAsNonRoot: true, privileged: false, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, seccompProfile: {type: RuntimeDefault}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pdp, namespace: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+spec:
+  selector: {app.kubernetes.io/name: pdp, inf250.cesi/pack: tp-c-zerotrust}
+  ports: [{name: authz, port: 9081, targetPort: authz}]

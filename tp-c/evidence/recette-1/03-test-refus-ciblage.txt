@@ -1,0 +1,9 @@
+2026-12-20T15:25:05.394+01:00 [PASS] PASS refus [TARGET_GLOBAL_KUBECONFIG] : kubeconfig GLOBAL
+2026-12-20T15:25:05.396+01:00 [PASS] PASS refus [TARGET_INSTANCE_PROTECTED] : instance protegee 'chaos-lab'
+2026-12-20T15:25:05.398+01:00 [PASS] PASS refus [TARGET_INSTANCE_PROTECTED] : instance protegee 'opsboard-lab'
+2026-12-20T15:25:05.399+01:00 [PASS] PASS refus [TARGET_INSTANCE_PROTECTED] : instance protegee 'pcl-recette-linux'
+2026-12-20T15:25:05.400+01:00 [PASS] PASS refus [TARGET_INSTANCE_PROTECTED] : instance protegee 'pcl'
+2026-12-20T15:25:05.402+01:00 [PASS] PASS refus [TARGET_INSTANCE_NOT_ALLOWED] : instance inconnue 'autre'
+2026-12-20T15:25:05.403+01:00 [PASS] PASS refus [CONFIRM_MISMATCH] : confirmation divergente
+2026-12-20T15:25:05.416+01:00 [PASS] PASS refus [TARGET_KUBECONFIG_NONCANONICAL] : kubeconfig non canonique (autre chemin)
+2026-12-20T15:25:05.418+01:00 [OK] refus de ciblage : 8 PASS / 0 FAIL

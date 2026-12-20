@@ -1,0 +1,11 @@
+2026-12-20T13:40:09Z	INFO	controller-runtime.metrics	Starting metrics server
+2026-12-20T13:40:09Z	INFO	controller-runtime.metrics	Serving metrics server	{"bindAddress": ":9082", "secure": false}
+2026-12-20T13:40:09Z	INFO	HTTP Server starting...	{"address": ":9080", "cert": "", "key": ""}
+2026-12-20T13:40:09Z	INFO	Starting EventSource	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "source": "kind source: *v1alpha1.ValidatingPolicy"}
+2026-12-20T13:40:09Z	INFO	controller-runtime.cache	Warning: policies.kyverno.io/v1alpha1 ValidatingPolicy is deprecated; use policies.kyverno.io/v1 ValidatingPolicy
+2026-12-20T13:40:09Z	INFO	controller-runtime.cache	Warning: policies.kyverno.io/v1alpha1 ValidatingPolicy is deprecated; use policies.kyverno.io/v1 ValidatingPolicy
+2026-12-20T13:40:09Z	INFO	HTTP Server starting...	{"address": ":9081", "cert": "", "key": ""}
+2026-12-20T13:40:09Z	INFO	Starting Controller	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy"}
+2026-12-20T13:40:09Z	INFO	Starting workers	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "worker count": 1}
+2026-12-20T13:40:09Z	INFO	Reconcile triggered	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "ValidatingPolicy": {"name":"orders-authz"}, "namespace": "", "name": "orders-authz", "reconcileID": "6ad32d27-8c20-4963-9f4a-b551dab4eeb4", "object": "/orders-authz"}
+2026-12-20T13:40:21Z	INFO	received request	{"from": "10.244.147.23:40156"}

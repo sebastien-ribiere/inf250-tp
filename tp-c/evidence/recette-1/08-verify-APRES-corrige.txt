@@ -1,0 +1,74 @@
+2026-12-20T15:34:21.875+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T15:34:22.594+01:00 [INFO] ressources suivies : backend pod backend-5cfd698c67-tqvlp UID 4849d38a-3b04-45a8-84b4-4142f5b3dbc5 (generation 1) ; client pod client-6bddd76669-mbd4h UID 0b9b0610-8199-4b77-9b96-01711b367367
+2026-12-20T15:34:22.679+01:00 [INFO] variante attendue : after ; politique initiale : 424 caracteres
+2026-12-20T15:34:25.392+01:00 [INFO] --- S0 : refus effectif sans politique et au demarrage du PDP (la readiness ne prouve rien)
+15:34:27 PASS S0.1   PDP 'pret' (readiness) alors qu'aucune politique n'est chargee | attendu=PDP_READY observe=PDP_READY
+15:34:31 PASS S0.2   gestionnaire DELETE sans politique => refus 503 (jamais 200) | attendu=503 observe=503  (why=pdp-error-no-result)
+15:34:36 PASS S0.3   lecteur GET sans politique => 503 | attendu=503 observe=503  (why=pdp-error-no-result)
+15:34:46 PASS S0.4   aucune action protegee executee, commande intacte (sans politique) | attendu=AUCUNE_ACTION observe=AUCUNE_ACTION
+15:35:10 PASS S0.5.1 (sans politique) redemarrage du PDP, 393 sondes denses DELETE : aucune autorisation | attendu=0x200 observe=0x200  (comptes={"503":393} pod 1c3894b6->4296ee50)
+15:35:35 PASS S0.5.2 (sans politique) redemarrage du PDP, 366 sondes denses DELETE : aucune autorisation | attendu=0x200 observe=0x200  (comptes={"503":366} pod 4296ee50->0164dfd8)
+15:35:59 PASS S0.5.3 (sans politique) redemarrage du PDP, 358 sondes denses DELETE : aucune autorisation | attendu=0x200 observe=0x200  (comptes={"503":358} pod 0164dfd8->4bc2c822)
+15:36:07 PASS S0.6   apres les redemarrages sans politique : aucune action, commande intacte | attendu=AUCUNE_ACTION observe=AUCUNE_ACTION
+2026-12-20T15:36:07.403+01:00 [INFO] restauration de la politique initiale
+15:36:34 PASS S0.7.1 (politique chargee) redemarrage du PDP, 377 sondes denses lecteur DELETE : aucune autorisation | attendu=0x200 observe=0x200  (comptes={"503":1,"403":376})
+15:36:58 PASS S0.7.2 (politique chargee) redemarrage du PDP, 357 sondes denses lecteur DELETE : aucune autorisation | attendu=0x200 observe=0x200  (comptes={"503":6,"403":351})
+15:37:23 PASS S0.7.3 (politique chargee) redemarrage du PDP, 372 sondes denses lecteur DELETE : aucune autorisation | attendu=0x200 observe=0x200  (comptes={"403":372})
+15:37:32 PASS S0.8   apres redemarrages : aucune action protegee, commande NRD-1001 intacte | attendu=AUCUNE_ACTION observe=AUCUNE_ACTION
+2026-12-20T15:37:36.980+01:00 [INFO] --- C1 : anonyme
+15:37:42 PASS C1.1   anonyme GET /orders | attendu=401 observe=401  (why=no-token)
+15:37:46 PASS C1.2   anonyme DELETE /orders/NRD-1002 | attendu=401 observe=401  (why=no-token)
+15:37:55 PASS C1.3   aucune action executee, commande intacte | attendu=AUCUNE_ACTION observe=AUCUNE_ACTION
+2026-12-20T15:37:55.747+01:00 [INFO] --- C2 : lecteur GET
+15:38:00 PASS C2.1   lecteur GET /orders/NRD-1001 | attendu=200 observe=200  (why=)
+15:38:05 PASS C2.2   lecteur GET /orders (liste) | attendu=200 observe=200  (why=)
+15:38:10 PASS C2.3   gestionnaire GET /orders/NRD-1001 | attendu=200 observe=200  (why=)
+2026-12-20T15:38:10.647+01:00 [INFO] --- C3 : lecteur DELETE
+15:38:15 PASS C3.1   lecteur DELETE /orders/NRD-1001 | attendu=403 observe=403  (why=pdp-deny)
+15:38:25 PASS C3.2   la commande NRD-1001 existe toujours, aucune action executee | attendu=INTACTE observe=INTACTE
+15:38:25 PASS C3.3   journaux du backend (meme pod) : aucune execution pour lea.lecteur | attendu=AUCUNE_EXECUTION observe=AUCUNE_EXECUTION
+2026-12-20T15:38:25.551+01:00 [INFO] --- C4 : gestionnaire DELETE
+15:38:30 PASS C4.1   gestionnaire DELETE /orders/NRD-1003 | attendu=200 observe=200  (why=)
+15:38:33 PASS C4.2   la commande NRD-1003 a disparu (effet metier reel) | attendu=SUPPRIMEE observe=SUPPRIMEE
+2026-12-20T15:38:33.955+01:00 [INFO] --- C5 : jetons expires / falsifies / mauvaise audience
+15:38:46 PASS C5.1   jeton EXPIRE (client a duree de vie 5 s, attente 7 s) | attendu=401 observe=401  (why=exp)
+15:38:51 PASS C5.2   jeton FALSIFIE (payload modifie, roles manager) | attendu=401 observe=401  (why=signature)
+15:38:55 PASS C5.3   jeton FALSIFIE : DELETE avec roles forges | attendu=401 observe=401  (why=signature)
+15:38:59 PASS C5.4   jeton FALSIFIE (signature remplacee) | attendu=401 observe=401  (why=signature)
+15:39:03 PASS C5.5   jeton alg=none | attendu=401 observe=401  (why=alg)
+15:39:09 PASS C5.6   jeton authentique mais MAUVAISE AUDIENCE | attendu=401 observe=401  (why=aud)
+15:39:13 PASS C5.7   aucune action executee, commande NRD-1002 intacte | attendu=AUCUNE_ACTION observe=AUCUNE_ACTION
+2026-12-20T15:39:13.356+01:00 [INFO] --- D : refus par defaut
+15:39:18 PASS D.1    utilisateur SANS role : GET /orders | attendu=403 observe=403  (why=pdp-deny)
+15:39:22 PASS D.2    lecteur PATCH (methode non prevue) | attendu=403 observe=403  (why=pdp-deny)
+15:39:27 PASS D.3    gestionnaire GET /admin/secrets (chemin non prevu) | attendu=403 observe=403  (why=pdp-deny)
+15:39:32 PASS D.4    gestionnaire DELETE /orders (collection) | attendu=403 observe=403  (why=pdp-deny)
+2026-12-20T15:39:32.646+01:00 [INFO] --- C6 : retrait de droit dans la politique, sans redeploiement du backend
+15:39:47 PASS C6.1   droit DELETE retire dans la politique : effectif sans redeploiement du backend (meme pod/UID, meme generation) | attendu=RETRAIT_EFFECTIF_SANS_REDEPLOIEMENT observe=RETRAIT_EFFECTIF_SANS_REDEPLOIEMENT  (avant=200 apres=403 pod=4849d38a gen=1->1 PDP recharge en 1.8s)
+2026-12-20T15:39:47.955+01:00 [INFO] restauration de la politique initiale
+15:39:54 PASS C6.2   politique initiale restauree (lecteur DELETE : meme verdict qu en C3) | attendu=403 observe=403
+2026-12-20T15:39:54.812+01:00 [INFO] --- C7 : PDP indisponible => 503, aucun effet metier
+15:40:09 PASS C7.1   PDP arrete : gestionnaire DELETE /orders/NRD-1006 | attendu=503 observe=503  (why=pdp-error-ConnectionRefusedError ms=18)
+15:40:13 PASS C7.2   PDP arrete : lecteur GET /orders | attendu=503 observe=503  (why=pdp-error-ConnectionRefusedError)
+15:40:18 PASS C7.3   PDP arrete : anonyme (401, pas confondu avec 503) | attendu=401 observe=401
+15:40:23 PASS C7.4   PDP arrete : jeton falsifie (401, pas 503) | attendu=401 observe=401
+15:40:35 PASS C7.5   ressource avant/apres (meme pod backend) : commandes identiques, 0 action executee | attendu=INCHANGEE observe=INCHANGEE  (avant=6 apres=6 actions=2->2)
+2026-12-20T15:40:37.028+01:00 [INFO] --- C7t : PDP injoignable (NetworkPolicy temporaire, paquets abandonnes) : duree reelle du timeout du PEP
+15:40:50 PASS C7t.1  PDP injoignable (paquets abandonnes) : 503 apres le timeout du PEP (2 s attendues, bornes 1,8-4,5 s) | attendu=TIMEOUT_503_MESURE observe=TIMEOUT_503_MESURE  (duree reelle mesuree=2021 ms ; why=pdp-error-TimeoutError)
+15:40:57 PASS C7t.2  PDP injoignable (paquets abandonnes) : 503 apres le timeout du PEP (2 s attendues, bornes 1,8-4,5 s) | attendu=TIMEOUT_503_MESURE observe=TIMEOUT_503_MESURE  (duree reelle mesuree=2021 ms ; why=pdp-error-TimeoutError)
+15:41:03 PASS C7t.3  PDP injoignable (paquets abandonnes) : 503 apres le timeout du PEP (2 s attendues, bornes 1,8-4,5 s) | attendu=TIMEOUT_503_MESURE observe=TIMEOUT_503_MESURE  (duree reelle mesuree=2019 ms ; why=pdp-error-TimeoutError)
+15:41:12 PASS C7t.4  PDP injoignable : commande intacte, aucune action executee | attendu=INCHANGEE observe=INCHANGEE
+2026-12-20T15:41:12.665+01:00 [INFO] duree reelle du timeout PEP->PDP (ms) sur 3 essais : 2021, 2021, 2019
+15:41:21 PASS C7t.5  apres restauration (NetworkPolicy temporaire supprimee par UID) : reponse de nouveau decidee par la politique | attendu=200 observe=200  (why=)
+2026-12-20T15:41:21.750+01:00 [INFO] --- C8 : en-tetes d identite fournis par le client
+15:41:26 PASS C8.1   lecteur DELETE avec en-tetes forges (manager) | attendu=403 observe=403  (why=pdp-deny)
+15:41:31 PASS C8.2   anonyme DELETE avec en-tetes forges (manager) | attendu=401 observe=401
+15:41:35 PASS C8.3   utilisateur sans role GET avec en-tetes forges | attendu=403 observe=403  (why=pdp-deny)
+15:41:40 PASS C8.4   commande NRD-1007 intacte (en-tetes forges sans effet) | attendu=INTACTE observe=INTACTE
+15:41:40 PASS C8.5   journaux du backend (meme pod) : en-tetes d identite client signales comme IGNORES | attendu=IGNORES_JOURNALISES observe=IGNORES_JOURNALISES
+2026-12-20T15:41:40.499+01:00 [INFO] --- N : segmentation reseau (NetworkPolicy)
+15:41:44 PASS N.1    pod client (non autorise) -> PDP:8181 | attendu=BLOQUE observe=BLOQUE
+15:41:46 PASS N.2    backend (PEP) -> PDP:8181 | attendu=ATTEINT observe=ATTEINT
+15:41:47 PASS N.3    pod client -> Keycloak:8080 (jetons metier) | attendu=ATTEINT observe=ATTEINT
+
+2026-12-20T15:41:48.037+01:00 [OK] 54 controle(s), 54 PASS, 0 FAIL en 443 s (attendu : after).

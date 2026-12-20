@@ -1,0 +1,10 @@
+2026-12-20T14:59:53.428+01:00 [OK] cible prouvee : instance 'inf250-c', kubeconfig canonique prive /home/seb/src/INF250/tp-c-spike/socle/.work/instances/inf250-c/kubeconfig, noeud node/inf250-c, marqueur + UID kube-system conformes a instance.json.
+2026-12-20T14:59:53.957+01:00 [REFUS] REFUS[CLUSTER_OBJECT_NOT_LABELED]: customresourcedefinition/validatingpolicies.policies.kyverno.io ne porte plus l'etiquette du pack ; aucune mutation.
+[31;1mException: [0m/home/seb/orca/workspaces/inf250-tp/penguin/tp-c/student/scripts/lib.ps1:33
+[36;1mLine |[0m
+[36;1m[36;1m  33 | [0m … Step "REFUS[$Code]: $Message" 'REFUS'; [36;1mthrow "REFUS[$Code]: $Message"[0m
+[36;1m     | [31;1m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mREFUS[CLUSTER_OBJECT_NOT_LABELED]:[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mcustomresourcedefinition/validatingpolicies.policies.kyverno.io ne porte[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mplus l'etiquette du pack ; aucune mutation.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[36;1m[31;1m[0m

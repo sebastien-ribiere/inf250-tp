@@ -1,0 +1,61 @@
+# Backend Nereide = PEP. Image Python epinglee ; code dans la ConfigMap 'pep-app' (generee par install.ps1 depuis app/pep.py).
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: backend, namespace: nereide-app, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend, namespace: nereide-app, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: backend}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/name: backend, inf250.cesi/pack: tp-c-zerotrust}}
+  template:
+    metadata: {labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: backend}}
+    spec:
+      serviceAccountName: backend
+      automountServiceAccountToken: false
+      containers:
+      - name: backend
+        image: python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+        command: [python, -I, /app/pep.py]
+        env:
+        - {name: OIDC_ISSUER, value: "http://keycloak.nereide-idp.svc.cluster.local:8080/realms/nereide"}
+        - {name: OIDC_AUDIENCE, value: nereide-api}
+        - {name: OIDC_JWKS_URL, value: "http://keycloak.nereide-idp.svc.cluster.local:8080/realms/nereide/protocol/openid-connect/certs"}
+        - {name: PDP_HOST, value: pdp.nereide-pdp.svc.cluster.local}
+        - {name: PDP_PORT, value: "8181"}
+        - {name: PDP_TIMEOUT, value: "2"}
+        ports: [{name: http, containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 3}
+        resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 200m, memory: 96Mi}}
+        securityContext: {runAsNonRoot: true, runAsUser: 10001, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, seccompProfile: {type: RuntimeDefault}}
+        volumeMounts: [{name: app, mountPath: /app, readOnly: true}]
+      volumes: [{name: app, configMap: {name: pep-app}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: backend, namespace: nereide-app, labels: {inf250.cesi/pack: tp-c-zerotrust}}
+spec:
+  selector: {app.kubernetes.io/name: backend, inf250.cesi/pack: tp-c-zerotrust}
+  ports: [{name: http, port: 8080, targetPort: http}]
+---
+# Client de test (dans le cluster) : obtient des jetons METIER aupres de Keycloak et appelle le backend. Aucune identite d'administration.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: client, namespace: nereide-app, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: client}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/name: client, inf250.cesi/pack: tp-c-zerotrust}}
+  template:
+    metadata: {labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/name: client}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: client
+        image: python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+        command: [python, -I, -c, "import time; time.sleep(10**9)"]
+        resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 200m, memory: 96Mi}}
+        securityContext: {runAsNonRoot: true, runAsUser: 10001, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, seccompProfile: {type: RuntimeDefault}}
+        volumeMounts: [{name: probe, mountPath: /probe, readOnly: true}]
+      volumes: [{name: probe, configMap: {name: client-probe}}]

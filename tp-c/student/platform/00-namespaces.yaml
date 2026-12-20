@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: nereide-idp, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/part-of: nereide-zerotrust}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: nereide-pdp, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/part-of: nereide-zerotrust}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: nereide-app, labels: {inf250.cesi/pack: tp-c-zerotrust, app.kubernetes.io/part-of: nereide-zerotrust}}

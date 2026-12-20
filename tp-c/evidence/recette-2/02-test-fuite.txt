@@ -1,0 +1,6 @@
+PASS aucun fichier de solution (empreinte sha256) sous student/ (23 fichiers examines)
+PASS 8 lignes de regle du corrige absentes de student/
+PASS aucun mot-cle de corrige hors mentions documentees (2)
+PASS le starter ne contient aucune regle allow ni default (travail etudiant intact)
+PASS pas de dossier 'instructor' sous student/
+Aucune fuite detectee.

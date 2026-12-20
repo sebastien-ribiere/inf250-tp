@@ -1,0 +1,34 @@
+{
+  "pack": "tp-c-zerotrust",
+  "course": "INF250 - Securite du cloud (CESI Dijon, MICSI 25-27)",
+  "scenario": "Nereide - Zero Trust : une identite autorisee a communiquer avec un service n'a pas forcement le droit d'y effectuer toutes les operations (PDP/PEP)",
+  "base": {
+    "repository": "private-cloud-lab",
+    "commit": "1a89797346a9c21337324fa838ecb510d1fa957d",
+    "status": "release candidate qualifiee Linux, non validee par le proprietaire",
+    "kubernetes": "v1.34.0",
+    "calico": "v3.31.7",
+    "profile": "minimal (4 vCPU / 4096 Mo / 20 Go)",
+    "bundle": "voir base/LISEZ-MOI.md (meme bundle que le TP B)"
+  },
+  "instance": "inf250-c",
+  "images": {
+    "keycloak": "quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+    "python": "docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "pdp": "docker.io/openpolicyagent/opa:1.23.3-static@sha256:897ef5d4b6620fdefbf24cc2bcb82d1fddc66d0f89235f4ca723710b722323a2"
+  },
+  "namespaces": [
+    "nereide-idp",
+    "nereide-pdp",
+    "nereide-app"
+  ],
+  "label": "inf250.cesi/pack=tp-c-zerotrust",
+  "policy": {
+    "configmap": "opa-policy (namespace nereide-pdp)",
+    "file": "policies/10-orders.rego",
+    "package": "nereide.authz",
+    "query": "/v1/data/nereide/authz/allow",
+    "contract": "le PEP n'accepte que {\"result\": true} ; {\"result\": false} => 403 ; tout autre cas => 503"
+  },
+  "pdp_note": "Kyverno Authz Server v0.4.0 abandonne (contrat de reponse indistinguable : voir DECISION-P1.md)"
+}

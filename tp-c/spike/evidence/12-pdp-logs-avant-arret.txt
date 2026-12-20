@@ -1,0 +1,29 @@
+2026-12-20T13:37:18Z	INFO	controller-runtime.metrics	Starting metrics server
+2026-12-20T13:37:18Z	INFO	Starting EventSource	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "source": "kind source: *v1alpha1.ValidatingPolicy"}
+2026-12-20T13:37:18Z	INFO	controller-runtime.metrics	Serving metrics server	{"bindAddress": ":9082", "secure": false}
+2026-12-20T13:37:18Z	INFO	HTTP Server starting...	{"address": ":9080", "cert": "", "key": ""}
+2026-12-20T13:37:18Z	INFO	controller-runtime.cache	Warning: policies.kyverno.io/v1alpha1 ValidatingPolicy is deprecated; use policies.kyverno.io/v1 ValidatingPolicy
+2026-12-20T13:37:18Z	INFO	controller-runtime.cache	Warning: policies.kyverno.io/v1alpha1 ValidatingPolicy is deprecated; use policies.kyverno.io/v1 ValidatingPolicy
+2026-12-20T13:37:18Z	INFO	HTTP Server starting...	{"address": ":9081", "cert": "", "key": ""}
+2026-12-20T13:37:18Z	INFO	Starting Controller	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy"}
+2026-12-20T13:37:18Z	INFO	Starting workers	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "worker count": 1}
+2026-12-20T13:37:18Z	INFO	Reconcile triggered	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "ValidatingPolicy": {"name":"orders-authz"}, "namespace": "", "name": "orders-authz", "reconcileID": "c1f2beab-11bb-4fb8-9d31-acbe4bac5a59", "object": "/orders-authz"}
+2026-12-20T13:37:30Z	INFO	received request	{"from": "10.244.147.19:47642"}
+2026-12-20T13:38:32Z	INFO	received request	{"from": "10.244.147.21:59562"}
+2026-12-20T13:38:32Z	INFO	received request	{"from": "10.244.147.21:59566"}
+2026-12-20T13:38:32Z	INFO	received request	{"from": "10.244.147.21:59574"}
+2026-12-20T13:38:33Z	INFO	received request	{"from": "10.244.147.21:59584"}
+2026-12-20T13:38:33Z	INFO	received request	{"from": "10.244.147.21:59600"}
+2026-12-20T13:38:33Z	INFO	received request	{"from": "10.244.147.21:59610"}
+2026-12-20T13:38:33Z	INFO	received request	{"from": "10.244.147.21:59622"}
+2026-12-20T13:38:33Z	INFO	Reconcile triggered	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "ValidatingPolicy": {"name":"orders-authz"}, "namespace": "", "name": "orders-authz", "reconcileID": "c2573cca-bf0f-4180-8cb6-e027949ac939", "object": "/orders-authz"}
+2026-12-20T13:38:37Z	INFO	received request	{"from": "10.244.147.21:57138"}
+2026-12-20T13:38:37Z	INFO	Reconcile triggered	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "ValidatingPolicy": {"name":"orders-authz"}, "namespace": "", "name": "orders-authz", "reconcileID": "51717525-27e4-4897-952c-d0167c02e417", "object": "/orders-authz"}
+2026-12-20T13:38:41Z	INFO	received request	{"from": "10.244.147.21:57148"}
+2026-12-20T13:38:41Z	INFO	received request	{"from": "10.244.147.21:57156"}
+2026-12-20T13:38:41Z	INFO	received request	{"from": "10.244.147.21:57158"}
+2026-12-20T13:39:18Z	INFO	Reconcile triggered	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "ValidatingPolicy": {"name":"orders-authz"}, "namespace": "", "name": "orders-authz", "reconcileID": "96db48d4-2d4f-48d4-a6bb-f95b73e23ae1", "object": "/orders-authz"}
+2026-12-20T13:39:23Z	INFO	received request	{"from": "10.244.147.22:52914"}
+2026-12-20T13:39:23Z	INFO	Reconcile triggered	{"controller": "http", "controllerGroup": "policies.kyverno.io", "controllerKind": "ValidatingPolicy", "ValidatingPolicy": {"name":"orders-authz"}, "namespace": "", "name": "orders-authz", "reconcileID": "fc6943f0-937e-4f29-8c97-00566d521c72", "object": "/orders-authz"}
+2026-12-20T13:39:27Z	INFO	received request	{"from": "10.244.147.22:35770"}
+2026-12-20T13:40:06Z	INFO	received request	{"from": "10.244.147.23:38634"}

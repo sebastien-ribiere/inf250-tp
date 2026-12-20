@@ -1,0 +1,2 @@
+2026-12-20T16:04:57 [inf250-c] [INFO] === destroy: removing instance 'inf250-c' ===
+2026-12-20T16:05:06 [inf250-c] [OK] Instance 'inf250-c' destroyed and instance state directory removed.

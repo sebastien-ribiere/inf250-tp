@@ -1,0 +1,18 @@
+# Keycloak REEL (26.8.3, mode dev, realm importe, AUCUN compte admin) - criteres independants du PDP (rejet 401 AVANT tout appel PDP) - 2026-12-20T14:59:03+01:00
+# aucune politique chargee (PDP => absence de decision)
+-- C1 anonyme
+{"method": "GET", "path": "/orders", "user": "(anonyme)", "status": 401, "why": "no-token", "elapsed_ms": 17}
+-- C5 falsifie (payload modifie, signature d'origine)
+{"method": "GET", "path": "/orders", "user": "lea.lecteur", "status": 401, "why": "signature", "elapsed_ms": 100}
+-- C5 falsifie (signature remplacee)
+{"method": "GET", "path": "/orders", "user": "lea.lecteur", "status": 401, "why": "signature", "elapsed_ms": 7}
+-- C5 falsifie (alg=none)
+{"method": "GET", "path": "/orders", "user": "lea.lecteur", "status": 401, "why": "alg", "elapsed_ms": 8}
+-- C5 expire (client nereide-short, lifespan 5 s, attente 7 s)
+{"method": "GET", "path": "/orders", "user": "lea.lecteur", "status": 401, "why": "exp", "elapsed_ms": 19}
+-- audience incorrecte (client nereide-noaud)
+{"method": "GET", "path": "/orders", "user": "lea.lecteur", "status": 401, "why": "aud", "elapsed_ms": 9}
+-- jeton valide, SANS politique chargee : le PEP actuel refuse via le canari (mitigation rejetee, voir DECISION-P1.md)
+{"method": "DELETE", "path": "/orders/NRD-1002", "user": "marc.gestionnaire", "status": 503, "why": "pdp-sans-politique-effective", "elapsed_ms": 24}
+-- etat du backend apres ces essais (aucune action protegee)
+{"orders": ["NRD-1001", "NRD-1002", "NRD-1003", "NRD-1004", "NRD-1005", "NRD-1006", "NRD-1007", "NRD-1008"], "protected_actions": [], "decisions": 7, "boot": 1797774882.0833616}
